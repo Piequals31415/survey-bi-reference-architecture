@@ -10,6 +10,8 @@ Das Projekt zeigt, wie sich Befragungsdaten (Surveys) und Unternehmensdaten (CRM
 
 Methodisch folgt die Arbeit dem Ansatz der **Design Science Research**: Die Referenzarchitektur ist das Artefakt, dieser Prototyp ihre Instanziierung.
 
+Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben.
+
 ## Status
 
 Frühe Projektphase – aktuell existiert nur ein minimales Grundgerüst.
