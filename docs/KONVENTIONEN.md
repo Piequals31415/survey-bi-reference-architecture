@@ -24,7 +24,7 @@
 
 ## Lokale Dateien
 
-- Das Repository enthält **keine** `.gitignore`. Ignore-Regeln werden lokal in `.git/info/exclude` gepflegt.
+- Die `.gitignore` ist rein lokal: Sie führt sich selbst als Eintrag und wird daher nicht versioniert.
 - Editor- und Werkzeugkonfigurationen bleiben lokal und werden nicht versioniert.
 - Geheimnisse liegen ausschließlich in der lokalen `.env`; versioniert wird nur `.env.example`.
 
