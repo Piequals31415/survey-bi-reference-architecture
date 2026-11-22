@@ -284,7 +284,7 @@ flowchart LR
 | Web-Frontend | React, TypeScript | Darstellung, Rollenansichten; keine Fachlogik |
 | Plattform-Service | Java, Spring Boot (Modulith, Batch, Security) | Mandanten, Rollen, Einwilligungen, Audit, Orchestrierung der Pipeline, Stufen 1–5 und 8 |
 | Methoden-Service | Python, FastAPI | Stufen 6–7; zustandslos, ohne Datenbankzugriff |
-| Datenbank | PostgreSQL | Control Plane; Data Plane mit einem Schema je Zone und Mandant und einer Datenbankrolle je Zone |
+| Datenbank | PostgreSQL | Control Plane; Data Plane mit einem Schema je Zone und Mandant und einer Datenbankrolle je Zone (Details in [DATENBANK.md](DATENBANK.md)) |
 | Simulator | Python | Simuliert die Umgebung (Quellsysteme, Befragte); nicht Teil des Produkts |
 | Evaluation | Python | Simulationsexperiment; nutzt dasselbe Paket `methods-core` wie der Methoden-Service |
 
