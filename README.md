@@ -10,7 +10,7 @@ Das Projekt zeigt, wie sich Befragungsdaten (Surveys) und Unternehmensdaten (CRM
 
 Methodisch folgt die Arbeit dem Ansatz der **Design Science Research**: Die Referenzarchitektur ist das Artefakt, dieser Prototyp ihre Instanziierung.
 
-Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben.
+Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben, die Umsetzung der Vertrauenszonen in der Datenbank in [docs/DATENBANK.md](docs/DATENBANK.md).
 
 ## Status
 
@@ -35,7 +35,10 @@ Voraussetzung: Docker mit Docker Compose.
 cp .env.example .env    # optional, sonst greifen die Standardwerte
 docker compose up -d
 docker compose ps       # postgres sollte "healthy" sein
+infra/postgres/test-privileges.sh   # prüft die Rechte der Vertrauenszonen
 ```
+
+Beim ersten Start legt PostgreSQL Rollen und Schemas je Vertrauenszone sowie zwei Demo-Mandanten an.
 
 ## Konventionen
 
