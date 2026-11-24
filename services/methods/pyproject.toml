@@ -3,10 +3,10 @@ name = "methods-workspace"
 version = "0.1.0"
 description = "Workspace root for the Python packages"
 requires-python = ">=3.13"
-dependencies = ["methods-core", "simulator", "evaluation"]
+dependencies = ["methods-core", "methods-api", "simulator", "evaluation"]
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["httpx2", "pytest", "ruff"]
 
 [tool.uv]
 package = false
@@ -16,6 +16,7 @@ members = ["packages/*"]
 
 [tool.uv.sources]
 methods-core = { workspace = true }
+methods-api = { workspace = true }
 simulator = { workspace = true }
 evaluation = { workspace = true }
 
