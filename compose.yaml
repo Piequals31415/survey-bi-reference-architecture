@@ -19,5 +19,16 @@ services:
       timeout: 3s
       retries: 10
 
+  methods:
+    build: services/methods
+    restart: unless-stopped
+    ports:
+      - "${METHODS_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   postgres-data:
