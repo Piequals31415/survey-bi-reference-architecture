@@ -180,9 +180,12 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     )
     eta_r = eta[resp_idx]
 
+    # Would-be overall rating of every customer (the estimand of the evaluation).
+    potential_overall = _ordinal(eta + rng.normal(0, 0.6, n))
+
     # Answers with measurement error.
     answers: dict[str, np.ndarray] = {
-        "satisfaction_overall": _ordinal(eta_r + rng.normal(0, 0.6, m)),
+        "satisfaction_overall": potential_overall[resp_idx].copy(),
         "nps": np.clip(np.rint(6.5 + 2.2 * (0.8 * eta_r + rng.normal(0, 0.6, m))), 0, 10),
     }
     for item, loading in zip(LIKERT_ITEMS, LIKERT_LOADINGS, strict=True):
@@ -268,6 +271,7 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
         {
             "customer_id": customers["customer_id"],
             "true_satisfaction": eta.round(6),
+            "true_satisfaction_overall": potential_overall,
             "invited": invited,
             "response_propensity": propensity.round(6),
             "responded": responded,
