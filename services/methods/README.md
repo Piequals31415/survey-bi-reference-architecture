@@ -1,3 +1,26 @@
 # Methoden-Service
 
-Python-Workspace: statistische Methodik (Imputation, Gewichtung, Geheimhaltung), Simulator und Evaluation (folgt).
+Python-Workspace (uv) mit vier Paketen unter `packages/`:
+
+| Paket | Inhalt |
+|---|---|
+| `methods-core` | Statistische Methodik (Imputation, Gewichtung, Skalen, Geheimhaltung) |
+| `methods-api` | Schlanker, zustandsloser FastAPI-Wrapper um `methods-core` |
+| `simulator` | Erzeugung synthetischer Mandanten einschließlich Ground Truth |
+| `evaluation` | Simulationsexperiment für die Hausarbeit |
+
+`methods-api` und `evaluation` verwenden dasselbe Workspace-Paket `methods-core`. Die Pakete enthalten bisher nur das Grundgerüst.
+
+## Entwicklung
+
+Voraussetzung: [uv](https://docs.astral.sh/uv/). Alle Befehle laufen in `services/methods/`.
+
+```bash
+uv sync                  # Umgebung gemäß Lockfile anlegen
+uv run pytest            # Tests
+uv run ruff check        # Linting
+uv run ruff format       # Formatierung
+uv run uvicorn methods_api.main:app --reload   # API lokal starten
+```
+
+Der Health-Endpoint antwortet unter `GET /health` (lokal Port 8000).
