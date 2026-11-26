@@ -10,7 +10,7 @@ Das Projekt zeigt, wie sich Befragungsdaten (Surveys) und Unternehmensdaten (CRM
 
 Methodisch folgt die Arbeit dem Ansatz der **Design Science Research**: Die Referenzarchitektur ist das Artefakt, dieser Prototyp ihre Instanziierung.
 
-Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben, die Umsetzung der Vertrauenszonen in der Datenbank in [docs/DATENBANK.md](docs/DATENBANK.md).
+Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben, die Umsetzung der Vertrauenszonen in der Datenbank in [docs/DATENBANK.md](docs/DATENBANK.md). Der Leitfaden für das Experteninterview liegt in [docs/interviews/LEITFADEN_SOLUTION_ARCHITEKT.md](docs/interviews/LEITFADEN_SOLUTION_ARCHITEKT.md), eine vereinfachte Abbildung der Architektur in [docs/abbildungen/](docs/abbildungen/).
 
 ## Status
 
