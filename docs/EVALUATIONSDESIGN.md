@@ -129,7 +129,7 @@ H1 und H5 zusammen entsprechen der Kernaussage der Arbeit: *CRM-gestützte Imput
 
 ## 10. Offene Punkte
 
-- [ ] Rückmeldung des Betreuers zur Simulation als empirischem Teil einholen und hier einarbeiten.
+- [x] Rückmeldung des Betreuers zur Simulation als empirischem Teil eingeholt: Design freigegeben.
 - [ ] Pilotlauf zur Laufzeitschätzung (Abschnitt 6).
 
 ## Literatur
