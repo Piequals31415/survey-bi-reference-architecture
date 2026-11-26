@@ -33,7 +33,7 @@ Gleiche Konfiguration und gleicher Seed erzeugen identische Daten. Die verwendet
 ├── zone_b/invitations.csv         Einladung ↔ Kundennummer (Stichprobenrahmen; wird an der Quelle pseudonymisiert)
 ├── zone_b/responses.csv           Zufriedenheit (1–5), NPS (0–10), Likert-Items item_1–item_5, Bearbeitungszeit
 ├── zone_b/consents.csv            Befragungs- und Verknüpfungseinwilligung
-├── ground_truth/satisfaction.csv  Wahre latente Zufriedenheit, Teilnahmewahrscheinlichkeit, Typ – nur für die Evaluation
+├── ground_truth/satisfaction.csv  Wahre latente Zufriedenheit, potenzielle Gesamtbewertung aller Kund:innen, Teilnahmewahrscheinlichkeit, Typ – nur für die Evaluation
 └── config.yaml
 ```
 
@@ -45,6 +45,6 @@ Die Ground Truth ist nie Teil der Plattform.
 2. **Latente Zufriedenheit** η = Tarif- und Regionseffekt + Vertragslaufzeit + Alter − Verbrauch + Rauschen, standardisiert (Mittelwert 0, Varianz 1).
 3. **Kündigung** ~ logit⁻¹(−2 − 0,9 η + 0,3 · Grundversorgung).
 4. **Teilnahme** unter den Eingeladenen ~ logit⁻¹(α + x'β [MAR] + γ η [MNAR]); α wird so kalibriert, dass die Rücklaufquote erreicht wird. Unter MCAR ist die Wahrscheinlichkeit konstant.
-5. **Antworten** entstehen aus η mit Messfehler (Likert-Items mit Ladungen 0,6–0,8). Speeder antworten zufällig und schnell, Straightliner geben bei allen Items denselben Wert.
+5. **Antworten** entstehen aus η mit Messfehler (Likert-Items mit Ladungen 0,6–0,8). Die Gesamtbewertung wird für alle Kund:innen erzeugt (`true_satisfaction_overall`); Teilnehmende berichten genau diesen Wert. Speeder antworten zufällig und schnell, Straightliner geben bei allen Items denselben Wert.
 6. **Item-Nonresponse** folgt demselben Mechanismus (MAR: abhängig vom Alter; MNAR: zusätzlich von η).
 7. **Verknüpfungseinwilligung** ist bei zufriedenen Teilnehmenden leicht wahrscheinlicher – die verknüpfbare Teilstichprobe ist damit selbst selektiv.

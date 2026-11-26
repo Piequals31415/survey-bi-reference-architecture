@@ -137,3 +137,11 @@ def test_cli_writes_zones(tmp_path):
     ):
         assert (tmp_path / path).is_file()
     assert SimulationConfig.from_yaml(tmp_path / "config.yaml").seed == 3
+
+
+def test_regular_respondents_report_their_true_overall_rating():
+    t = simulate(small(item_nonresponse_rate=0.0))
+    r = t.zone_b["responses"].merge(t.zone_b["invitations"], on="invitation_id")
+    r = r.merge(t.ground_truth["satisfaction"], on="customer_id")
+    regular = r[r["respondent_type"] == "regular"]
+    assert (regular["satisfaction_overall"] == regular["true_satisfaction_overall"]).all()
