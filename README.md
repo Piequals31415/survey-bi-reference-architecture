@@ -34,11 +34,12 @@ Voraussetzung: Docker mit Docker Compose.
 ```bash
 cp .env.example .env    # optional, sonst greifen die Standardwerte
 docker compose up -d
-docker compose ps       # postgres sollte "healthy" sein
+docker compose ps       # postgres und methods sollten "healthy" sein
+curl http://localhost:8000/health   # Methoden-Service
 infra/postgres/test-privileges.sh   # prüft die Rechte der Vertrauenszonen
 ```
 
-Beim ersten Start legt PostgreSQL Rollen und Schemas je Vertrauenszone sowie zwei Demo-Mandanten an.
+Beim ersten Start legt PostgreSQL Rollen und Schemas je Vertrauenszone sowie zwei Demo-Mandanten an. Die Entwicklung des Python-Teils beschreibt [services/methods/README.md](services/methods/README.md).
 
 ## Konventionen
 

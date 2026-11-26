@@ -1,0 +1,13 @@
+[project]
+name = "methods-api"
+version = "0.1.0"
+description = "Stateless HTTP wrapper around methods-core"
+requires-python = ">=3.13"
+dependencies = ["fastapi", "methods-core", "uvicorn"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+methods-core = { workspace = true }
