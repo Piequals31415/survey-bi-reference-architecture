@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="CMU Serif, Latin Modern Roman, TeX Gyre Termes, Liberation Serif, Times New Roman, serif">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+</defs>
+<rect width="1600" height="1060" fill="#fff"/>
+<text x="800" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#222">Referenzarchitektur zur Integration von Befragungs- und Unternehmensdaten</text>
+<text x="800" y="86" text-anchor="middle" font-size="19" fill="#555">Vier getrennte Bereiche · Daten fließen nur von links nach rechts · Niemand sieht Name und Antworten zugleich</text>
+
+<!-- backflow forbidden -->
+<path d="M1370,160 L1370,122 L230,122 L230,158" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#arr)"/>
+<rect x="560" y="106" width="480" height="32" rx="0" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="800" y="128" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Kein Rückfluss auf Personenebene (Trennungsgebot)</text>
+
+<!-- Zone A -->
+<rect x="40" y="160" width="380" height="290" rx="0" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
+<text x="64" y="200" font-size="15" font-weight="bold" fill="#000000">Zone 1</text>
+<text x="64" y="232" font-size="26" font-weight="bold" fill="#222">Unternehmen</text>
+<text x="64" y="270" font-size="18" fill="#333">• Kundendaten (CRM)</text>
+<text x="64" y="298" font-size="18" fill="#333">• Käufe, Umsätze (ERP)</text>
+<text x="64" y="326" font-size="18" fill="#333">• Webshop-Daten</text>
+<rect x="64" y="350" width="332" height="74" rx="0" fill="#fff" stroke="#000000"/>
+<text x="80" y="380" font-size="16" fill="#222"><tspan font-weight="bold">Kennt:</tspan> wer der Kunde ist</text>
+<text x="80" y="406" font-size="16" fill="#222"><tspan font-weight="bold">Sieht nie:</tspan> Befragungsantworten</text>
+
+<!-- Zone B -->
+<rect x="40" y="500" width="380" height="290" rx="0" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
+<text x="64" y="540" font-size="15" font-weight="bold" fill="#000000">Zone 2</text>
+<text x="64" y="572" font-size="26" font-weight="bold" fill="#222">Marktforschung</text>
+<text x="64" y="610" font-size="18" fill="#333">• Online-Befragung</text>
+<text x="64" y="638" font-size="18" fill="#333">• Antworten der Befragten</text>
+<text x="64" y="666" font-size="18" fill="#333">• Einwilligungen</text>
+<rect x="64" y="690" width="332" height="74" rx="0" fill="#fff" stroke="#000000"/>
+<text x="80" y="720" font-size="16" fill="#222"><tspan font-weight="bold">Kennt:</tspan> was geantwortet wurde</text>
+<text x="80" y="746" font-size="16" fill="#222"><tspan font-weight="bold">Sieht nie:</tspan> Kundendaten</text>
+
+<!-- arrows to C -->
+<path d="M420,305 L556,305" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M420,645 L556,645" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="488" y="282" text-anchor="middle" font-size="15" fill="#333" font-weight="bold">nur Pseudonym</text>
+<text x="488" y="332" text-anchor="middle" font-size="14" fill="#555">statt Name</text>
+<text x="488" y="622" text-anchor="middle" font-size="15" fill="#333" font-weight="bold">nur Pseudonym</text>
+<text x="488" y="672" text-anchor="middle" font-size="14" fill="#555">mit Zustimmung</text>
+
+<!-- Zone C -->
+<rect x="560" y="160" width="480" height="630" rx="0" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
+<text x="586" y="200" font-size="15" font-weight="bold" fill="#000000">Zone 3</text>
+<text x="586" y="232" font-size="26" font-weight="bold" fill="#222">Neutraler Treuhänder</text>
+<text x="586" y="260" font-size="17" fill="#555">unabhängige Stelle zwischen den Parteien</text>
+<g font-size="18" fill="#222">
+ <rect x="600" y="290" width="400" height="76" rx="0" fill="#fff" stroke="#000000" stroke-width="1"/>
+ <circle cx="630" cy="328" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="630" y="334" text-anchor="middle" fill="#000" font-weight="bold">1</text>
+ <text x="660" y="322" font-weight="bold">Einwilligung prüfen</text><text x="660" y="348" font-size="15" fill="#555">Wer nicht zugestimmt hat, fliegt raus</text>
+ <path d="M800,366 L800,394" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+ <rect x="600" y="396" width="400" height="76" rx="0" fill="#fff" stroke="#000000" stroke-width="1"/>
+ <circle cx="630" cy="434" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="630" y="440" text-anchor="middle" fill="#000" font-weight="bold">2</text>
+ <text x="660" y="428" font-weight="bold">Daten zusammenführen</text><text x="660" y="454" font-size="15" fill="#555">über das Pseudonym, ohne Namen</text>
+ <path d="M800,472 L800,500" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+ <rect x="600" y="502" width="400" height="76" rx="0" fill="#fff" stroke="#000000" stroke-width="1"/>
+ <circle cx="630" cy="540" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="630" y="546" text-anchor="middle" fill="#000" font-weight="bold">3</text>
+ <text x="660" y="534" font-weight="bold">Statistisch aufbereiten</text><text x="660" y="560" font-size="15" fill="#555">Lücken füllen, gewichten, Skalen bilden</text>
+ <path d="M800,578 L800,606" stroke="#333" stroke-width="1.2" marker-end="url(#ar)"/>
+ <rect x="600" y="608" width="400" height="150" rx="0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+ <circle cx="630" cy="646" r="16" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="630" y="652" text-anchor="middle" fill="#000" font-weight="bold">4</text>
+ <text x="660" y="640" font-weight="bold">Datenschutz-Schranke</text><text x="660" y="666" font-size="15" fill="#555">der einzige Ausgang aus diesem Bereich</text>
+ <text x="626" y="700" font-size="15" fill="#333">• Gruppen zu klein? → wird ausgeblendet</text>
+ <text x="626" y="726" font-size="15" fill="#333">• Person erkennbar? → wird gesperrt</text>
+</g>
+
+<!-- arrow to D -->
+<path d="M1040,683 L1176,683" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1108" y="660" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">nur Gruppen-</text>
+<text x="1108" y="710" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">ergebnisse</text>
+
+<!-- Zone D -->
+<rect x="1180" y="160" width="380" height="630" rx="0" fill="#f4f4f4" stroke="#000000" stroke-width="1.5"/>
+<text x="1204" y="200" font-size="15" font-weight="bold" fill="#000000">Zone 4</text>
+<text x="1204" y="232" font-size="26" font-weight="bold" fill="#222">Auswertung (BI)</text>
+<rect x="1210" y="270" width="320" height="170" rx="0" fill="#fff" stroke="#000000"/>
+<rect x="1240" y="380" width="40" height="40" fill="#9a9a9a" stroke="#000" stroke-width="0.8"/><rect x="1295" y="340" width="40" height="80" fill="#9a9a9a" stroke="#000" stroke-width="0.8"/><rect x="1350" y="310" width="40" height="110" fill="#9a9a9a" stroke="#000" stroke-width="0.8"/><rect x="1405" y="355" width="40" height="65" fill="#9a9a9a" stroke="#000" stroke-width="0.8"/><rect x="1460" y="300" width="40" height="120" fill="#9a9a9a" stroke="#000" stroke-width="0.8"/>
+<text x="1370" y="292" text-anchor="middle" font-size="14" fill="#555">Zufriedenheit je Kundengruppe</text>
+<text x="1204" y="490" font-size="18" fill="#333">• Dashboards und Kennzahlen</text>
+<text x="1204" y="518" font-size="18" fill="#333">• z. B. „Zufriedenheit nach</text>
+<text x="1222" y="544" font-size="18" fill="#333">Region und Umsatzklasse“</text>
+<rect x="1204" y="690" width="332" height="74" rx="0" fill="#fff" stroke="#000000"/>
+<text x="1220" y="720" font-size="16" fill="#222"><tspan font-weight="bold">Sieht:</tspan> nur Gruppen, keine Personen</text>
+<text x="1220" y="746" font-size="16" fill="#222"><tspan font-weight="bold">Darf nie:</tspan> Einzelne zurückmelden</text>
+
+<!-- Governance -->
+<rect x="40" y="830" width="1520" height="110" rx="0" fill="#ffffff" stroke="#666" stroke-width="1" stroke-dasharray="8,5"/>
+<text x="64" y="868" font-size="20" font-weight="bold" fill="#222">Querschnitt: Governance</text>
+<text x="64" y="904" font-size="17" fill="#333">Einstellungen je Unternehmen (ohne Programmierung)   ·   Protokoll jedes Schritts   ·   Löschfristen   ·   automatische Prüfungen</text>
+
+<!-- legend -->
+<text x="800" y="1000" text-anchor="middle" font-size="17" fill="#444"><tspan font-weight="bold">Pseudonym</tspan> = verschlüsselte Kennung statt Name, nur der Treuhänder hat den Schlüssel.</text>
+<text x="40" y="1040" font-size="17" fill="#000"><tspan font-weight="bold">Abbildung 1:</tspan> Vereinfachte Darstellung der Referenzarchitektur (eigene Darstellung)</text></svg>
