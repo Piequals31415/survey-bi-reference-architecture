@@ -209,6 +209,8 @@ flowchart TB
 | 7 Geheimhaltung | C | Mindestfallzahl, k-Anonymität, Generalisierung, Unterdrückung | R1, R3 |
 | 8 Bereitstellung | D | Sternschema (Kimball & Ross 2013), Semantic Layer, Dashboards | R7 |
 
+Die Verfahren der Stufen 2 und 6a–6d sind im Paket `methods-core` umgesetzt ([README](../services/methods/packages/methods-core/README.md)).
+
 ### 7.1 Fehlende Werte
 
 Fehlende Werte werden nach ihrer Ursache unterschieden und im Codebuch gekennzeichnet. Nur ein Teil davon wird imputiert.

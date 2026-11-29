@@ -9,7 +9,7 @@ Python-Workspace (uv) mit vier Paketen unter `packages/`:
 | `simulator` | Erzeugung synthetischer Mandanten einschließlich Ground Truth |
 | `evaluation` | Simulationsexperiment für die Hausarbeit |
 
-`methods-api` und `evaluation` verwenden dasselbe Workspace-Paket `methods-core`. Details zum Simulator: [packages/simulator/README.md](packages/simulator/README.md).
+`methods-api` und `evaluation` verwenden dasselbe Workspace-Paket `methods-core`. Details: [methods-core](packages/methods-core/README.md), [Simulator](packages/simulator/README.md).
 
 ## Entwicklung
 
