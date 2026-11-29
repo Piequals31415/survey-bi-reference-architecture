@@ -1,0 +1,13 @@
+# Synthetic tenant "Stadtwerke Musterstadt"
+tenant: stadtwerke_musterstadt
+seed: 42
+n_customers: 10000
+invitation_share: 0.5        # share of customers invited to the survey
+response_rate: 0.25          # share of invited customers who respond
+missing_mechanism: MAR       # MCAR | MAR | MNAR
+mnar_strength: 0.8           # log-odds effect of satisfaction on participation (MNAR only)
+item_nonresponse_rate: 0.05
+speeder_share: 0.05
+straightliner_share: 0.03
+linkage_consent_share: 0.6
+reference_date: "2026-10-01"
