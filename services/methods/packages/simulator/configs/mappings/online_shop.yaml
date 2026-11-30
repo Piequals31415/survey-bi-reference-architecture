@@ -1,0 +1,46 @@
+# Source schema "Online-Shop GmbH" -> canonical data model (simulator.canonical)
+tenant: online_shop
+tables:
+  customers:
+    source: zone_a/kunden
+    columns:
+      customer_id: kd_nr
+      segment:
+        from: kundengruppe
+        map: {1: new, 2: regular, 3: premium}
+      region: plz_region
+      churned:
+        from: abgewandert
+        map: {J: true, N: false}
+      country: {from: land, dtype: str}
+      orders_12m: {from: bestellungen_12m, dtype: int}
+      basket_value_eur: {from: warenkorb_avg, dtype: float}
+      return_rate: {from: retourenquote, dtype: float}
+  invitations:
+    source: zone_b/einladungen
+    columns:
+      invitation_id: einladung_nr
+      customer_id: kd_nr
+      invited_at: {from: versand_am, datetime_format: "%d.%m.%Y %H:%M:%S"}
+  responses:
+    source: zone_b/antworten
+    columns:
+      response_id: antwort_nr
+      invitation_id: einladung_nr
+      submitted_at: {from: abgeschickt_am, datetime_format: "%d.%m.%Y %H:%M:%S"}
+      duration_seconds: {from: dauer_ms, factor: 0.001}
+      satisfaction_overall:     # delivery satisfaction is the shop's main rating
+        from: liefer_zufriedenheit
+        map: {sehr_unzufrieden: 1, unzufrieden: 2, neutral: 3, zufrieden: 4, sehr_zufrieden: 5}
+      nps: empfehlung_0_10
+      item_1: {from: aussage_1, reverse: [1, 5]}   # source: 1 = fully agree
+      item_2: {from: aussage_2, reverse: [1, 5]}
+      item_3: {from: aussage_3, reverse: [1, 5]}
+      item_4: {from: aussage_4, reverse: [1, 5]}
+      item_5: {from: aussage_5, reverse: [1, 5]}
+  consents:
+    source: zone_b/einwilligungen
+    columns:
+      response_id: antwort_nr
+      survey_consent: {from: teilnahme_ok, map: {J: true, N: false}}
+      linkage_consent: {from: verknuepfung_ok, map: {J: true, N: false}}

@@ -1,5 +1,8 @@
 """Structural model of the synthetic tenant "Stadtwerke Musterstadt".
 
+The survey part (invitation, participation, answers, paradata, consent) is shared
+with the other tenant models, see `_survey`.
+
 Customer attributes drive a latent satisfaction. Satisfaction drives survey
 answers (with measurement error) and churn. Participation depends on customer
 attributes (MAR) and optionally on satisfaction itself (MNAR).
@@ -14,7 +17,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from simulator.config import MissingMechanism, SimulationConfig
+from simulator.config import MissingMechanism, SimulationConfig, TenantModel
 
 REGIONS = {
     "Altstadt": (0.25, 0.10),
@@ -129,6 +132,14 @@ def _customers(cfg: SimulationConfig, rng: np.random.Generator) -> pd.DataFrame:
 
 def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     """Generate one tenant. The same configuration always yields identical data."""
+    if cfg.model is TenantModel.ONLINE_SHOP:
+        from simulator.online_shop import simulate_online_shop
+
+        return simulate_online_shop(cfg)
+    return _simulate_stadtwerk(cfg)
+
+
+def _simulate_stadtwerk(cfg: SimulationConfig) -> SimulatedTenant:
     rng = np.random.default_rng(cfg.seed)
     customers = _customers(cfg, rng)
     n = len(customers)
@@ -154,11 +165,45 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     churn_p = _expit(-2.0 - 0.9 * eta + 0.3 * is_default_tariff)
     customers["churned"] = rng.random(n) < churn_p
 
+    mar_part = 0.5 * age_z + 0.3 * tenure_z + 0.3 * (customers["tariff"] == "Oeko").to_numpy()
+    survey = _survey(
+        cfg, rng, customers["customer_id"].to_numpy(), eta, mar_part, item_covariate=age_z
+    )
+    return SimulatedTenant(
+        config=cfg,
+        zone_a={"customers": customers},
+        zone_b=survey.zone_b,
+        ground_truth={"satisfaction": survey.ground_truth},
+    )
+
+
+@dataclass(frozen=True)
+class SurveyResult:
+    """Canonical survey tables plus the ground truth of all customers."""
+
+    zone_b: dict[str, pd.DataFrame]
+    ground_truth: pd.DataFrame
+
+
+def _survey(
+    cfg: SimulationConfig,
+    rng: np.random.Generator,
+    customer_ids: np.ndarray,
+    eta: np.ndarray,
+    mar_part: np.ndarray,
+    item_covariate: np.ndarray,
+    nps_mean: float = 6.5,
+) -> SurveyResult:
+    """Simulate the survey given latent satisfaction `eta` of every customer.
+
+    `mar_part` drives participation under MAR/MNAR, `item_covariate` drives item
+    nonresponse under MAR/MNAR. Tables use the canonical schema.
+    """
+    n = len(customer_ids)
     # Invitations: simple random sample of customers.
     invited = rng.random(n) < cfg.invitation_share
 
     # Participation propensity.
-    mar_part = 0.5 * age_z + 0.3 * tenure_z + 0.3 * (customers["tariff"] == "Oeko").to_numpy()
     if cfg.missing_mechanism is MissingMechanism.MCAR:
         linear = np.zeros(n)
     elif cfg.missing_mechanism is MissingMechanism.MAR:
@@ -186,7 +231,7 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     # Answers with measurement error.
     answers: dict[str, np.ndarray] = {
         "satisfaction_overall": potential_overall[resp_idx].copy(),
-        "nps": np.clip(np.rint(6.5 + 2.2 * (0.8 * eta_r + rng.normal(0, 0.6, m))), 0, 10),
+        "nps": np.clip(np.rint(nps_mean + 2.2 * (0.8 * eta_r + rng.normal(0, 0.6, m))), 0, 10),
     }
     for item, loading in zip(LIKERT_ITEMS, LIKERT_LOADINGS, strict=True):
         noise = rng.normal(0, np.sqrt(1 - loading**2), m)
@@ -208,9 +253,9 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
         if cfg.missing_mechanism is MissingMechanism.MCAR:
             item_linear = np.zeros(m)
         elif cfg.missing_mechanism is MissingMechanism.MAR:
-            item_linear = 0.4 * age_z[resp_idx]
+            item_linear = 0.4 * item_covariate[resp_idx]
         else:
-            item_linear = 0.4 * age_z[resp_idx] - 0.5 * eta_r
+            item_linear = 0.4 * item_covariate[resp_idx] - 0.5 * eta_r
         beta = _calibrate_intercept(item_linear, cfg.item_nonresponse_rate)
         p_missing = _expit(beta + item_linear)
         for col in ANSWER_COLUMNS:
@@ -236,7 +281,7 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     invitations = pd.DataFrame(
         {
             "invitation_id": invitation_id[inv_idx],
-            "customer_id": customers["customer_id"].to_numpy()[inv_idx],
+            "customer_id": customer_ids[inv_idx],
             "invited_at": reference,
         }
     )
@@ -269,7 +314,7 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
     respondent_type[resp_idx] = rtype
     ground_truth = pd.DataFrame(
         {
-            "customer_id": customers["customer_id"],
+            "customer_id": customer_ids,
             "true_satisfaction": eta.round(6),
             "true_satisfaction_overall": potential_overall,
             "invited": invited,
@@ -279,9 +324,7 @@ def simulate(cfg: SimulationConfig) -> SimulatedTenant:
         }
     )
 
-    return SimulatedTenant(
-        config=cfg,
-        zone_a={"customers": customers},
+    return SurveyResult(
         zone_b={"invitations": invitations, "responses": responses, "consents": consents},
-        ground_truth={"satisfaction": ground_truth},
+        ground_truth=ground_truth,
     )
