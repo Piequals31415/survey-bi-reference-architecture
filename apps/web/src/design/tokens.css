@@ -1,0 +1,185 @@
+/*
+ * Design tokens in the style of Mozilla's Acorn design system (own implementation, no brand
+ * assets). Scales: violet/blue accent, ink/grey for text and surfaces, green/yellow/red status.
+ * Spacing on a 4 px grid, radii 4/8 px, subtle shadows, clearly visible focus rings.
+ */
+
+:root {
+  /* --- palette (raw scales) --- */
+  --violet-05: #f3eefe;
+  --violet-10: #e7dffe;
+  --violet-30: #ab71ff;
+  --violet-50: #9059ff;
+  --violet-60: #7542e5;
+  --violet-70: #592acb;
+  --violet-80: #45278d;
+  --violet-90: #321c64;
+  --blue-05: #e6f0ff;
+  --blue-20: #80ebff;
+  --blue-30: #00ddff;
+  --blue-50: #0061e0;
+  --blue-60: #0250bb;
+  --blue-70: #054096;
+  --ink-05: #f9f9fb;
+  --ink-10: #f0f0f4;
+  --ink-20: #e0e0e6;
+  --ink-30: #cfcfd8;
+  --ink-40: #8f8f9d;
+  --ink-50: #5b5b66;
+  --ink-60: #42414d;
+  --ink-70: #2b2a33;
+  --ink-80: #1c1b22;
+  --ink-90: #15141a;
+  --ink-deep: #20123a;
+  --green-10: #d8fbe8;
+  --green-30: #54ffbd;
+  --green-60: #017a40;
+  --green-70: #005e5e;
+  --yellow-10: #fff4de;
+  --yellow-30: #ffd567;
+  --yellow-60: #8a4f00;
+  --red-10: #ffe2e7;
+  --red-30: #ff848b;
+  --red-60: #c50042;
+  --red-70: #a7341f;
+
+  /* --- spacing (4 px grid) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- radii --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* --- typography --- */
+  --font-sans:
+    'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- motion --- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 160ms;
+
+  /* --- semantic: light --- */
+  color-scheme: light;
+  --color-bg: var(--ink-05);
+  --color-surface: #ffffff;
+  --color-surface-2: var(--ink-10);
+  --color-surface-3: var(--ink-20);
+  --color-border: var(--ink-30);
+  --color-border-subtle: var(--ink-20);
+  --color-text: var(--ink-90);
+  --color-text-2: var(--ink-50);
+  --color-text-on-accent: #ffffff;
+  --color-accent: var(--blue-50);
+  --color-accent-hover: var(--blue-60);
+  --color-accent-active: var(--blue-70);
+  --color-accent-subtle: var(--blue-05);
+  --color-violet: var(--violet-60);
+  --color-violet-subtle: var(--violet-05);
+  --color-success: var(--green-60);
+  --color-success-subtle: var(--green-10);
+  --color-warning: var(--yellow-60);
+  --color-warning-subtle: var(--yellow-10);
+  --color-danger: var(--red-60);
+  --color-danger-subtle: var(--red-10);
+  --color-focus: var(--blue-50);
+  --color-hero-from: var(--violet-70);
+  --color-hero-to: var(--blue-50);
+
+  --zone-a: #c4314b;
+  --zone-a-subtle: #fde8ec;
+  --zone-b: #0061e0;
+  --zone-b-subtle: #e6f0ff;
+  --zone-c: #9a5b00;
+  --zone-c-subtle: #fff3dc;
+  --zone-d: #017a40;
+  --zone-d-subtle: #ddf7e8;
+  --zone-g: var(--ink-50);
+  --zone-g-subtle: var(--ink-10);
+
+  /* categorical order validated for CVD separation (light surface #ffffff) */
+  --chart-1: #0061e0;
+  --chart-2: #e66000;
+  --chart-3: #00a49a;
+  --chart-4: #7542e5;
+  --chart-grid: var(--ink-20);
+
+  --shadow-sm: 0 1px 2px rgb(58 57 68 / 0.12);
+  --shadow-md: 0 2px 6px rgb(58 57 68 / 0.12), 0 1px 2px rgb(58 57 68 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(58 57 68 / 0.16);
+}
+
+/* --- semantic: dark (set via data-theme, resolved from prefers-color-scheme or the toggle) --- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: var(--ink-80);
+  --color-surface: var(--ink-70);
+  --color-surface-2: #34333d;
+  --color-surface-3: var(--ink-60);
+  --color-border: #5b5b66;
+  --color-border-subtle: #42414d;
+  --color-text: #fbfbfe;
+  --color-text-2: #bfbfc9;
+  --color-text-on-accent: var(--ink-90);
+  --color-accent: var(--blue-30);
+  --color-accent-hover: var(--blue-20);
+  --color-accent-active: #aaf2ff;
+  --color-accent-subtle: rgb(0 221 255 / 0.12);
+  --color-violet: var(--violet-30);
+  --color-violet-subtle: rgb(171 113 255 / 0.16);
+  --color-success: var(--green-30);
+  --color-success-subtle: rgb(84 255 189 / 0.12);
+  --color-warning: var(--yellow-30);
+  --color-warning-subtle: rgb(255 213 103 / 0.12);
+  --color-danger: var(--red-30);
+  --color-danger-subtle: rgb(255 132 139 / 0.14);
+  --color-focus: var(--blue-30);
+  --color-hero-from: #3a1d82;
+  --color-hero-to: #0b3f8c;
+
+  --zone-a: #ff8a9d;
+  --zone-a-subtle: rgb(255 138 157 / 0.14);
+  --zone-b: #6fb6ff;
+  --zone-b-subtle: rgb(111 182 255 / 0.14);
+  --zone-c: #ffc85c;
+  --zone-c-subtle: rgb(255 200 92 / 0.14);
+  --zone-d: #54ffbd;
+  --zone-d-subtle: rgb(84 255 189 / 0.12);
+  --zone-g: #bfbfc9;
+  --zone-g-subtle: rgb(191 191 201 / 0.12);
+
+  /* own dark steps, validated against surface #2b2a33 */
+  --chart-1: #3d8eff;
+  --chart-2: #e8702a;
+  --chart-3: #14a37f;
+  --chart-4: #a16bff;
+  --chart-grid: #42414d;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.5);
+}
