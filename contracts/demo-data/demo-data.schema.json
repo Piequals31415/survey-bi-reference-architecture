@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Piequals31415/survey-bi-reference-architecture/contracts/demo-data/demo-data.schema.json",
+  "title": "Demo data package",
+  "description": "Static data package rendered by the web PoC (apps/web). Produced by the demo export (#18) or, until then, by scripts/generate-example.mjs. Each zone contains only what its role may see; zone D only contains output after the privacy gate.",
+  "type": "object",
+  "required": ["meta", "tenants", "evaluation"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["schemaVersion", "generatedAt", "source", "generator"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "source": {
+          "enum": ["example", "pipeline"],
+          "description": "example = illustrative data, pipeline = real export with methods-core"
+        },
+        "generator": { "type": "string" }
+      }
+    },
+    "tenants": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tenant" }
+    },
+    "evaluation": { "$ref": "#/$defs/evaluation" }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableCount": { "type": ["integer", "null"], "minimum": 0 },
+    "date": { "type": "string", "format": "date" },
+    "dimension": {
+      "type": "object",
+      "required": ["key", "label", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "label": { "type": "string" },
+        "values": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+      }
+    },
+    "tenant": {
+      "type": "object",
+      "required": ["id", "name", "industry", "description", "dimensions", "zoneA", "zoneB", "runs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "name": { "type": "string" },
+        "industry": { "type": "string" },
+        "description": { "type": "string" },
+        "dimensions": {
+          "type": "object",
+          "required": ["rows", "cols"],
+          "additionalProperties": false,
+          "properties": {
+            "rows": { "$ref": "#/$defs/dimension" },
+            "cols": { "$ref": "#/$defs/dimension" }
+          }
+        },
+        "zoneA": { "$ref": "#/$defs/tenantZoneA" },
+        "zoneB": { "$ref": "#/$defs/tenantZoneB" },
+        "runs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/run" } }
+      }
+    },
+    "tenantZoneA": {
+      "description": "Schema and figures only, never plain records.",
+      "type": "object",
+      "required": ["sources", "fields", "customers"],
+      "additionalProperties": false,
+      "properties": {
+        "customers": { "$ref": "#/$defs/count" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "system", "records"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "system": { "type": "string" },
+              "records": { "$ref": "#/$defs/count" }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "field", "canonical", "role", "personal", "treatment"],
+            "additionalProperties": false,
+            "properties": {
+              "source": { "type": "string" },
+              "field": { "type": "string" },
+              "canonical": { "type": "string" },
+              "role": { "enum": ["identifier", "quasi", "attribute"] },
+              "personal": { "type": "boolean" },
+              "treatment": {
+                "enum": ["hashed", "dropped", "generalized", "exported"],
+                "description": "How the field leaves zone A"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tenantZoneB": {
+      "type": "object",
+      "required": ["survey", "responsesByWeek", "consent", "items", "consentTexts"],
+      "additionalProperties": false,
+      "properties": {
+        "survey": {
+          "type": "object",
+          "required": ["title", "fieldStart", "fieldEnd", "invited", "started", "completed", "valid"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "fieldStart": { "$ref": "#/$defs/date" },
+            "fieldEnd": { "$ref": "#/$defs/date" },
+            "invited": { "$ref": "#/$defs/count" },
+            "started": { "$ref": "#/$defs/count" },
+            "completed": { "$ref": "#/$defs/count" },
+            "valid": { "$ref": "#/$defs/count" }
+          }
+        },
+        "responsesByWeek": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["week", "responses", "cumulative"],
+            "additionalProperties": false,
+            "properties": {
+              "week": { "type": "string" },
+              "responses": { "$ref": "#/$defs/count" },
+              "cumulative": { "$ref": "#/$defs/count" }
+            }
+          }
+        },
+        "consent": {
+          "type": "object",
+          "required": ["survey", "linkage", "withdrawn"],
+          "additionalProperties": false,
+          "properties": {
+            "survey": { "$ref": "#/$defs/count" },
+            "linkage": { "$ref": "#/$defs/count" },
+            "withdrawn": { "$ref": "#/$defs/count" }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "scale"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "scale": { "type": "string" }
+            }
+          }
+        },
+        "consentTexts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "purpose", "validFrom"],
+            "additionalProperties": false,
+            "properties": {
+              "version": { "type": "string" },
+              "purpose": { "type": "string" },
+              "validFrom": { "$ref": "#/$defs/date" }
+            }
+          }
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["id", "config", "zoneA", "zoneB", "zoneC", "zoneD", "pipeline", "gate"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "config": {
+          "type": "object",
+          "required": ["mode", "k", "minN", "imputation", "weighting", "seed", "configHash"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "enum": ["M1", "M2", "M3"] },
+            "k": { "type": "integer", "minimum": 2 },
+            "minN": { "type": "integer", "minimum": 2 },
+            "imputation": { "type": "string" },
+            "weighting": { "type": "string" },
+            "seed": { "type": "integer" },
+            "configHash": { "type": "string" }
+          }
+        },
+        "zoneA": {
+          "type": "object",
+          "required": ["export"],
+          "additionalProperties": false,
+          "properties": {
+            "export": {
+              "type": "object",
+              "required": ["records", "pseudonym", "droppedFields"],
+              "additionalProperties": false,
+              "properties": {
+                "records": { "$ref": "#/$defs/count" },
+                "pseudonym": { "type": "string" },
+                "droppedFields": { "$ref": "#/$defs/count" }
+              }
+            }
+          }
+        },
+        "zoneB": {
+          "type": "object",
+          "required": ["quality"],
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "type": "object",
+              "required": ["speeders", "straightliners", "attentionFailed", "excluded"],
+              "additionalProperties": false,
+              "properties": {
+                "speeders": { "$ref": "#/$defs/count" },
+                "straightliners": { "$ref": "#/$defs/count" },
+                "attentionFailed": { "$ref": "#/$defs/count" },
+                "excluded": { "$ref": "#/$defs/count" }
+              }
+            }
+          }
+        },
+        "zoneC": { "$ref": "#/$defs/zoneC" },
+        "zoneD": { "$ref": "#/$defs/zoneD" },
+        "pipeline": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/stage" } },
+        "gate": { "$ref": "#/$defs/gate" }
+      }
+    },
+    "zoneC": {
+      "type": "object",
+      "required": [
+        "consentRegister",
+        "linkage",
+        "missing",
+        "imputation",
+        "weighting",
+        "audit",
+        "subjectRequests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "consentRegister": {
+          "type": "object",
+          "required": ["valid", "linkageConsent", "withdrawn", "byPurpose"],
+          "additionalProperties": false,
+          "properties": {
+            "valid": { "$ref": "#/$defs/count" },
+            "linkageConsent": { "$ref": "#/$defs/count" },
+            "withdrawn": { "$ref": "#/$defs/count" },
+            "byPurpose": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["purpose", "consents"],
+                "additionalProperties": false,
+                "properties": {
+                  "purpose": { "type": "string" },
+                  "consents": { "$ref": "#/$defs/count" }
+                }
+              }
+            }
+          }
+        },
+        "linkage": {
+          "type": "object",
+          "required": ["method", "candidates", "matched", "matchRate", "unmatched"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "type": "string" },
+            "candidates": { "$ref": "#/$defs/count" },
+            "matched": { "$ref": "#/$defs/nullableCount" },
+            "matchRate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "unmatched": { "$ref": "#/$defs/nullableCount" }
+          }
+        },
+        "missing": {
+          "type": "object",
+          "required": ["items", "littleMcar", "assumption"],
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["item", "label", "refused", "dontKnow", "notApplicable", "breakoff"],
+                "additionalProperties": false,
+                "properties": {
+                  "item": { "type": "string" },
+                  "label": { "type": "string" },
+                  "refused": { "$ref": "#/$defs/count" },
+                  "dontKnow": { "$ref": "#/$defs/count" },
+                  "notApplicable": { "$ref": "#/$defs/count" },
+                  "breakoff": { "$ref": "#/$defs/count" }
+                }
+              }
+            },
+            "littleMcar": {
+              "type": "object",
+              "required": ["chi2", "df", "p"],
+              "additionalProperties": false,
+              "properties": {
+                "chi2": { "type": "number" },
+                "df": { "type": "integer" },
+                "p": { "$ref": "#/$defs/share" }
+              }
+            },
+            "assumption": { "enum": ["MCAR", "MAR", "MNAR"] }
+          }
+        },
+        "imputation": {
+          "type": "object",
+          "required": ["method", "m", "imputedValues", "auxiliary"],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "type": "string" },
+            "m": { "type": "integer", "minimum": 1 },
+            "imputedValues": { "$ref": "#/$defs/count" },
+            "auxiliary": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "weighting": {
+          "type": "object",
+          "required": [
+            "method",
+            "margins",
+            "iterations",
+            "converged",
+            "designEffect",
+            "effectiveN",
+            "weightRange"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "method": { "type": "string" },
+            "margins": { "type": "array", "items": { "type": "string" } },
+            "iterations": { "$ref": "#/$defs/count" },
+            "converged": { "type": "boolean" },
+            "designEffect": { "type": "number", "minimum": 1 },
+            "effectiveN": { "$ref": "#/$defs/count" },
+            "weightRange": {
+              "type": "array",
+              "prefixItems": [{ "type": "number" }, { "type": "number" }],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "audit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timestamp", "actor", "action", "detail"],
+            "additionalProperties": false,
+            "properties": {
+              "timestamp": { "type": "string", "format": "date-time" },
+              "actor": { "type": "string" },
+              "action": { "type": "string" },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "subjectRequests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "received", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string" },
+              "received": { "$ref": "#/$defs/date" },
+              "status": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "cell": {
+      "description": "Aggregate after the privacy gate. Suppressed cells carry no values.",
+      "type": "object",
+      "required": ["row", "col", "n", "mean", "ciLow", "ciHigh", "suppressed", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "row": { "type": "string" },
+        "col": { "type": "string" },
+        "ageGroup": { "type": "string" },
+        "n": { "$ref": "#/$defs/nullableCount" },
+        "mean": { "$ref": "#/$defs/nullableNumber" },
+        "ciLow": { "$ref": "#/$defs/nullableNumber" },
+        "ciHigh": { "$ref": "#/$defs/nullableNumber" },
+        "suppressed": { "type": "boolean" },
+        "reason": { "enum": ["primary", "secondary", null] }
+      },
+      "if": { "properties": { "suppressed": { "const": true } } },
+      "then": {
+        "properties": {
+          "n": { "type": "null" },
+          "mean": { "type": "null" },
+          "ciLow": { "type": "null" },
+          "ciHigh": { "type": "null" },
+          "reason": { "enum": ["primary", "secondary"] }
+        }
+      },
+      "else": {
+        "properties": {
+          "n": { "type": "integer" },
+          "mean": { "type": "number" },
+          "reason": { "type": "null" }
+        }
+      }
+    },
+    "zoneD": {
+      "type": "object",
+      "required": ["kpis", "cells", "detail", "analysisBase"],
+      "additionalProperties": false,
+      "properties": {
+        "analysisBase": { "$ref": "#/$defs/count" },
+        "kpis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "unit", "scale", "value", "ciLow", "ciHigh", "n"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "unit": { "enum": ["score", "share", "index", "coefficient"] },
+              "scale": { "type": "string" },
+              "value": { "type": "number" },
+              "ciLow": { "$ref": "#/$defs/nullableNumber" },
+              "ciHigh": { "$ref": "#/$defs/nullableNumber" },
+              "n": { "$ref": "#/$defs/count" }
+            }
+          }
+        },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/cell" } },
+        "detail": {
+          "type": "array",
+          "items": { "allOf": [{ "$ref": "#/$defs/cell" }, { "type": "object", "required": ["ageGroup"] }] }
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": ["id", "name", "zone", "status", "rowsIn", "rowsOut", "durationMs", "log", "lineage"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[1-8][a-d]?$" },
+        "name": { "type": "string" },
+        "zone": { "type": "string" },
+        "status": { "enum": ["ok", "warning", "failed"] },
+        "rowsIn": { "$ref": "#/$defs/count" },
+        "rowsOut": { "$ref": "#/$defs/count" },
+        "durationMs": { "$ref": "#/$defs/count" },
+        "log": { "type": "array", "items": { "type": "string" } },
+        "lineage": {
+          "type": "object",
+          "required": ["inputs", "outputs", "configHash", "seed"],
+          "additionalProperties": false,
+          "properties": {
+            "inputs": { "type": "array", "items": { "type": "string" } },
+            "outputs": { "type": "array", "items": { "type": "string" } },
+            "configHash": { "type": "string" },
+            "seed": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "gate": {
+      "description": "Explanatory example on synthetic data only: table before and after the gate.",
+      "type": "object",
+      "required": ["k", "quasiIdentifiers", "rows", "cols", "before", "after"],
+      "additionalProperties": false,
+      "properties": {
+        "k": { "type": "integer", "minimum": 2 },
+        "quasiIdentifiers": { "type": "array", "items": { "type": "string" } },
+        "rows": { "type": "array", "items": { "type": "string" } },
+        "cols": { "type": "array", "items": { "type": "string" } },
+        "before": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["row", "col", "n", "mean"],
+            "additionalProperties": false,
+            "properties": {
+              "row": { "type": "string" },
+              "col": { "type": "string" },
+              "n": { "$ref": "#/$defs/count" },
+              "mean": { "type": "number" }
+            }
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["row", "col", "n", "mean", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "row": { "type": "string" },
+              "col": { "type": "string" },
+              "n": { "$ref": "#/$defs/nullableCount" },
+              "mean": { "$ref": "#/$defs/nullableNumber" },
+              "status": { "enum": ["published", "primary", "secondary"] }
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["tenant", "replications", "blockA", "blockB", "hypotheses"],
+      "additionalProperties": false,
+      "properties": {
+        "tenant": { "type": "string" },
+        "replications": {
+          "type": "object",
+          "required": ["blockA", "blockB"],
+          "additionalProperties": false,
+          "properties": {
+            "blockA": { "$ref": "#/$defs/count" },
+            "blockB": { "$ref": "#/$defs/count" }
+          }
+        },
+        "blockA": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mechanism",
+              "method",
+              "weighting",
+              "estimand",
+              "bias",
+              "rmse",
+              "coverage",
+              "mcseBias",
+              "mcseCoverage"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "mechanism": { "enum": ["MCAR", "MAR", "MNAR"] },
+              "method": { "enum": ["CC", "Hot-Deck", "MICE ohne CRM", "MICE mit CRM"] },
+              "weighting": { "type": "boolean" },
+              "estimand": { "enum": ["θ1", "θ2", "θ3"] },
+              "bias": { "type": "number" },
+              "rmse": { "type": "number", "minimum": 0 },
+              "coverage": { "$ref": "#/$defs/share" },
+              "mcseBias": { "type": "number", "minimum": 0 },
+              "mcseCoverage": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "blockB": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mode",
+              "k",
+              "method",
+              "suppressedShare",
+              "informationLoss",
+              "disclosureWithGate",
+              "disclosureWithoutGate"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "enum": ["M1", "M2"] },
+              "k": { "type": "integer", "minimum": 2 },
+              "method": { "type": "string" },
+              "suppressedShare": { "$ref": "#/$defs/share" },
+              "informationLoss": { "$ref": "#/$defs/share" },
+              "disclosureWithGate": { "$ref": "#/$defs/share" },
+              "disclosureWithoutGate": { "$ref": "#/$defs/share" }
+            }
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "test", "verdict"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^H[1-9]$" },
+              "statement": { "type": "string" },
+              "test": { "type": "string" },
+              "verdict": { "enum": ["supported", "partially", "rejected", "open"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

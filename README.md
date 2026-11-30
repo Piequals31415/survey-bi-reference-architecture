@@ -14,16 +14,16 @@ Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben, d
 
 ## Status
 
-Frühe Projektphase – aktuell existiert nur ein minimales Grundgerüst.
+Frühe Projektphase. Die Weboberfläche ([apps/web](apps/web/README.md)) ist als statischer Prototyp mit Beispieldaten nutzbar; die Datenbasis folgt aus der Demo-Pipeline.
 
 ## Projektstruktur
 
 | Verzeichnis | Inhalt |
 |---|---|
-| `apps/web/` | Frontend (React) |
+| `apps/web/` | Frontend (React, TypeScript, Vite) |
 | `services/platform/` | Plattform-Service (Spring Boot) |
 | `services/methods/` | Methoden-Service, Simulator und Evaluation (Python) |
-| `contracts/` | API-Verträge (OpenAPI) |
+| `contracts/` | Verträge: Datenpaket des Frontends (JSON-Schema), API-Verträge (folgt) |
 | `infra/` | Infrastruktur (Datenbank-Initialisierung, Reverse Proxy) |
 | `docs/` | Dokumentation |
 
@@ -40,6 +40,14 @@ infra/postgres/test-privileges.sh   # prüft die Rechte der Vertrauenszonen
 ```
 
 Beim ersten Start legt PostgreSQL Rollen und Schemas je Vertrauenszone sowie zwei Demo-Mandanten an. Die Entwicklung des Python-Teils beschreibt [services/methods/README.md](services/methods/README.md).
+
+### Weboberfläche
+
+```bash
+cd apps/web
+npm install
+npm run dev
+```
 
 ## Konventionen
 
