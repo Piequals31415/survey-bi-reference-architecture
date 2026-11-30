@@ -68,7 +68,7 @@ from methods_core import apply_gate, tabulate
 
 gated = apply_gate(tabulate(result.datasets[0], ["region", "tariff"], "satisfaction_overall"), k=5)
 gated.table  # für Zone D
-gated.log    # Audit: Zelle, Regel, Fallzahl
+gated.log  # Audit: Zelle, Regel, Fallzahl
 ```
 
 ## Laufzeit
