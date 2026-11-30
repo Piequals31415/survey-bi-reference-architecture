@@ -1,0 +1,14 @@
+# Synthetic tenant "Online-Shop GmbH" with its own source schema
+tenant: online_shop
+model: online_shop           # stadtwerk | online_shop (structural model and source schema)
+seed: 4711
+n_customers: 12000
+invitation_share: 0.4        # share of customers invited to the survey
+response_rate: 0.18          # share of invited customers who respond
+missing_mechanism: MNAR      # MCAR | MAR | MNAR
+mnar_strength: 0.6           # log-odds effect of satisfaction on participation (MNAR only)
+item_nonresponse_rate: 0.07
+speeder_share: 0.07
+straightliner_share: 0.04
+linkage_consent_share: 0.5
+reference_date: "2026-09-15"
