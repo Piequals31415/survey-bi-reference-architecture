@@ -10,6 +10,13 @@ from typing import Any
 import yaml
 
 
+class TenantModel(StrEnum):
+    """Structural model (and source schema) of a synthetic tenant."""
+
+    STADTWERK = "stadtwerk"
+    ONLINE_SHOP = "online_shop"
+
+
 class MissingMechanism(StrEnum):
     MCAR = "MCAR"
     MAR = "MAR"
@@ -26,6 +33,7 @@ class SimulationConfig:
     """
 
     tenant: str = "stadtwerke_musterstadt"
+    model: TenantModel = TenantModel.STADTWERK
     seed: int = 42
     n_customers: int = 10_000
     invitation_share: float = 0.5
@@ -39,6 +47,7 @@ class SimulationConfig:
     reference_date: str = "2026-10-01"
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "model", TenantModel(self.model))
         object.__setattr__(self, "missing_mechanism", MissingMechanism(self.missing_mechanism))
         if self.n_customers < 1:
             raise ValueError("n_customers must be positive")
@@ -71,5 +80,6 @@ class SimulationConfig:
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
+        data["model"] = str(self.model)
         data["missing_mechanism"] = str(self.missing_mechanism)
         return data

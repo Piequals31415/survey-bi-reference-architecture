@@ -1,0 +1,41 @@
+# Source schema "Stadtwerke Musterstadt" -> canonical data model (simulator.canonical)
+tenant: stadtwerke_musterstadt
+tables:
+  customers:
+    source: zone_a/customers
+    columns:
+      customer_id: customer_id
+      segment: tariff
+      region: region
+      churned: churned
+      age: {from: age, dtype: int}
+      household_size: {from: household_size, dtype: int}
+      tenure_months: {from: tenure_months, dtype: int}
+      consumption_kwh: {from: consumption_kwh, dtype: float}
+      revenue_eur: {from: revenue_eur, dtype: float}
+  invitations:
+    source: zone_b/invitations
+    columns:
+      invitation_id: invitation_id
+      customer_id: customer_id
+      invited_at: invited_at
+  responses:
+    source: zone_b/responses
+    columns:
+      response_id: response_id
+      invitation_id: invitation_id
+      submitted_at: submitted_at
+      duration_seconds: duration_seconds
+      satisfaction_overall: satisfaction_overall
+      nps: nps
+      item_1: item_1
+      item_2: item_2
+      item_3: item_3
+      item_4: item_4
+      item_5: item_5
+  consents:
+    source: zone_b/consents
+    columns:
+      response_id: response_id
+      survey_consent: survey_consent
+      linkage_consent: linkage_consent

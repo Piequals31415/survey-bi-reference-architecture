@@ -1,5 +1,6 @@
 # Synthetic tenant "Stadtwerke Musterstadt"
 tenant: stadtwerke_musterstadt
+model: stadtwerk             # stadtwerk | online_shop (structural model and source schema)
 seed: 42
 n_customers: 10000
 invitation_share: 0.5        # share of customers invited to the survey
