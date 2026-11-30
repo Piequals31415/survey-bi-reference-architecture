@@ -20,8 +20,9 @@ def main(argv: list[str] | None = None) -> None:
         cfg = SimulationConfig.from_dict({**cfg.to_dict(), "seed": args.seed})
     tenant = simulate(cfg)
     root = tenant.write(args.out)
-    n_resp = len(tenant.zone_b["responses"])
-    n_inv = len(tenant.zone_b["invitations"])
+    truth = tenant.ground_truth["satisfaction"]
+    n_resp = int(truth["responded"].sum())
+    n_inv = int(truth["invited"].sum())
     print(f"{cfg.tenant}: {n_inv} invitations, {n_resp} responses -> {root}")
 
 
