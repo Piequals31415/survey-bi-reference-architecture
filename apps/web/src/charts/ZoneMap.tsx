@@ -74,12 +74,12 @@ function Flow({ label, className = '' }: { label: string; className?: string }) 
   );
 }
 
-/** Interactive zone model (ARCHITEKTUR.md §5). Every zone links to its role view. */
+/** Interactive zone model. Every zone links to its role view. */
 export function ZoneMap({ href, current, compact }: ZoneMapProps) {
   return (
     <figure
       className={`zmap${compact ? ' zmap--compact' : ''}`}
-      aria-label="Zonenmodell der Referenzarchitektur"
+      aria-label="Zonenmodell der Datenplattform"
     >
       <div className="zmap__grid">
         <div className="zmap__sources">
@@ -97,7 +97,7 @@ export function ZoneMap({ href, current, compact }: ZoneMapProps) {
       </div>
       <div className="zmap__rules">
         <span className="zmap__rule zmap__rule--no">
-          <Icon name="x" size={16} /> Kein Rückfluss auf Personenebene von D nach A (Trennungsgebot)
+          <Icon name="x" size={16} /> Kein Rückfluss auf Personenebene von D nach A
         </span>
         <span className="zmap__rule">
           <Icon name="log" size={16} /> Governance: Konfiguration · Codebuch · Lineage & Audit-Log ·

@@ -119,45 +119,6 @@
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
 }
-.quote {
-  font-size: var(--text-md);
-  line-height: 1.6;
-  border-left: 3px solid var(--color-violet);
-  padding-left: var(--space-4);
-}
-
-.principle {
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-surface);
-}
-.principle__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: var(--color-violet-subtle);
-  color: var(--color-violet);
-}
-.principle__title {
-  font-weight: var(--weight-semibold);
-  line-height: 1.3;
-}
-.principle__id {
-  color: var(--color-violet);
-  font-variant-numeric: tabular-nums;
-}
-.principle__text {
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--color-text-2);
-}
-
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -532,55 +493,6 @@
   gap: var(--space-5);
   align-items: flex-end;
 }
-.hypotheses {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.hypothesis {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-.hypothesis--core {
-  border-color: color-mix(in srgb, var(--color-violet) 45%, var(--color-border-subtle));
-  background: linear-gradient(90deg, var(--color-violet-subtle), var(--color-surface) 40%);
-}
-.hypothesis__id {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: var(--color-violet-subtle);
-  color: var(--color-violet);
-  font-weight: var(--weight-bold);
-}
-.hypothesis__body {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--text-sm);
-}
-.hypothesis__body p + p {
-  margin-top: 2px;
-}
-@media (max-width: 560px) {
-  .hypothesis {
-    flex-wrap: wrap;
-  }
-  .hypothesis__body {
-    flex-basis: calc(100% - 56px);
-  }
-}
-
 .not-found {
   text-align: center;
   padding: var(--space-16) 0;

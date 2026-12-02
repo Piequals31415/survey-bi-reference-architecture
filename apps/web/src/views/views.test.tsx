@@ -34,6 +34,24 @@ describe('views', () => {
     }
   }
 
+  it('contains no references to the paper', () => {
+    // Research question, requirements (R1…), principles (P1…), hypotheses (H1…), citations.
+    const paper =
+      /Forschungsfrage|Design Science|Architekturprinzip|Hypothes|Referenzarchitektur|ADEMP|Sweeney|Trennungsgebot|\b[PRH][1-9]\b/;
+    render(<App data={demoData} />);
+    for (const mode of ['M1', 'M2']) {
+      for (const item of NAV) {
+        go(`#${item.path}?m=${mode}`);
+        // Tab panels other than the first are not rendered, so open each tab once.
+        const tabs = screen.queryAllByRole('tab');
+        for (const tab of tabs.length ? tabs : [null]) {
+          if (tab) act(() => tab.click());
+          expect(document.body.textContent).not.toMatch(paper);
+        }
+      }
+    }
+  });
+
   it('marks the active navigation entry', () => {
     render(<App data={demoData} />);
     go('#/zone/c');
