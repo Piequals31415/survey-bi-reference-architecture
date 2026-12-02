@@ -3,7 +3,7 @@ name = "methods-workspace"
 version = "0.1.0"
 description = "Workspace root for the Python packages"
 requires-python = ">=3.13"
-dependencies = ["methods-core", "methods-api", "simulator", "evaluation"]
+dependencies = ["methods-core", "methods-api", "simulator", "evaluation", "demo-export"]
 
 [dependency-groups]
 dev = [
@@ -24,6 +24,7 @@ methods-core = { workspace = true }
 methods-api = { workspace = true }
 simulator = { workspace = true }
 evaluation = { workspace = true }
+demo-export = { workspace = true }
 
 [tool.pytest.ini_options]
 testpaths = ["packages"]

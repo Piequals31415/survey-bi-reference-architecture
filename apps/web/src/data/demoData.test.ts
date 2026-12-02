@@ -16,6 +16,10 @@ describe('demo data package', () => {
     expect(ok).toBe(true);
   });
 
+  it('is the pipeline export, not the example data', () => {
+    expect(demoData.meta.source).toBe('pipeline');
+  });
+
   it('contains both tenants with runs for M1/M2 × k ∈ {3, 5, 10}', () => {
     expect(demoData.tenants.map((t) => t.id)).toEqual(['stadtwerke_musterstadt', 'online_shop']);
     for (const tenant of demoData.tenants) {
@@ -48,11 +52,12 @@ describe('demo data package', () => {
     }
   });
 
-  it('suppression grows with k (H6 pattern in the package)', () => {
+  it('primary suppression grows with k (H6 pattern in the package)', () => {
+    // Only primary suppression is monotone in k; secondary suppression depends on the pattern.
     for (const tenant of demoData.tenants) {
       for (const mode of ['M1', 'M2'] as const) {
         const counts = [3, 5, 10].map(
-          (k) => findRun(tenant, mode, k).zoneD.detail.filter((c) => c.suppressed).length,
+          (k) => findRun(tenant, mode, k).zoneD.detail.filter((c) => c.reason === 'primary').length,
         );
         expect(counts[0]).toBeLessThanOrEqual(counts[1]);
         expect(counts[1]).toBeLessThanOrEqual(counts[2]);

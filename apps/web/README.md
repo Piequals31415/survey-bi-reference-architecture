@@ -18,22 +18,21 @@ npm run demo-data      # Beispieldaten neu erzeugen
 
 ## Ansichten
 
-| Route | Inhalt |
-|---|---|
-| `#/` | Überblick mit interaktivem Zonenmodell, Verknüpfungsmodi und Prinzipien |
+| Route                   | Inhalt                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `#/`                    | Überblick mit interaktivem Zonenmodell, Verknüpfungsmodi und Prinzipien                                                              |
 | `#/zone/a` … `#/zone/d` | Rollenansichten nach [ARCHITEKTUR.md §9.1](../../docs/ARCHITEKTUR.md#91-mandanten-und-rollen), jeweils mit „Diese Rolle sieht nicht“ |
-| `#/pipeline` | Stufen 1–8 mit Protokoll und Lineage |
-| `#/gate` | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel) |
-| `#/evaluation` | Ergebnisse des Simulationsexperiments, Hypothesen H1–H6 |
-| `#/design` | Designsystem: Tokens und Komponenten |
+| `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
+| `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
+| `#/evaluation`          | Ergebnisse des Simulationsexperiments, Hypothesen H1–H6                                                                              |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 
 ## Auslieferung ohne Server
 
 - **Hash-Routing** und `base: './'`: Die Seite funktioniert unter jedem Unterpfad, z. B. GitHub Pages.
-- **Keine externen Ressourcen:** keine CDNs, Schrift *Inter* ist lokal gebündelt.
-- **Datenpaket als Modul:** Das JSON wird beim Build in das Bundle eingebettet (Alias `@demo-data`), es gibt kein `fetch`. Mit `DEMO_DATA_PATH=/pfad/demo-data.json npm run build` lässt sich ein anderes Paket einbinden, etwa der Export der Demo-Pipeline.
+- **Keine externen Ressourcen:** keine CDNs, Schrift _Inter_ ist lokal gebündelt.
+- **Datenpaket als Modul:** Das JSON wird beim Build in das Bundle eingebettet (Alias `@demo-data`), es gibt kein `fetch`. Eingebunden wird der Pipeline-Export `public/data/demo-data.json` ([demo-export](../../services/methods/packages/demo-export/README.md)), ohne ihn die Beispieldaten aus `contracts/`. `DEMO_DATA_PATH=/pfad/demo-data.json npm run build` erzwingt ein anderes Paket.
 - Die Einzeldatei für den Offline-Start per Doppelklick erzeugt der Build aus #20.
 
 ## Designsystem
@@ -44,4 +43,5 @@ Eigene Umsetzung im Stil von Mozillas Acorn, ohne deren Logos, Icons oder Marken
 - Hell- und Dunkelmodus nach `prefers-color-scheme`, umschaltbar in der Kopfzeile
 - Komponenten (`components/`): Button, Karte, Tabelle, Tabs, Badge/Status-Pill, Hinweisbox, Schalter, Auswahlfeld, segmentierte Auswahl, Kennzahl-Kachel, Icons
 - Diagramme als eigenes SVG (`src/charts/`); die Diagrammfarben sind für Farbsehschwächen geprüft
+- Eine eigene Showcase-Seite gibt es nicht; Tokens und Komponenten sind direkt im Code dokumentiert
 - Barrierefreiheit: Tastaturbedienung (Tabs, Radiogruppen), ARIA-Rollen, sichtbare Fokusringe, Sprunglink
