@@ -1,8 +1,17 @@
-import { Badge, Callout, Card, DataTable, KpiTile, type Tone } from '../design/components';
-import { useAppState } from '../app/state';
+import {
+  Badge,
+  Callout,
+  Card,
+  DataTable,
+  KpiTile,
+  LinkButton,
+  type Tone,
+} from '../design/components';
+import { useAppState, useHref } from '../app/state';
 import type { FieldMapping, FieldRole, FieldTreatment } from '../data/types';
 import { fmtInt } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 const ROLE: Record<FieldRole, { label: string; tone: Tone }> = {
   identifier: { label: 'Identifikator', tone: 'danger' },
@@ -19,6 +28,7 @@ const TREATMENT: Record<FieldTreatment, { label: string; tone: Tone }> = {
 
 export function ZoneA() {
   const { tenant, run } = useAppState();
+  const href = useHref();
   const { sources, fields } = tenant.zoneA;
   const personal = fields.filter((f) => f.personal).length;
   const dropped = fields.filter((f) => f.treatment === 'dropped').length;
@@ -28,8 +38,14 @@ export function ZoneA() {
     <div className="page">
       <ZoneHeader
         zone="a"
-        lead="Das Unternehmen liefert Daten aus seinen operativen Systemen – aber nur als pseudonymisierten Export mit minimalen Merkmalen. Hier wird festgelegt, welche Felder personenbezogen sind und wie sie die Zone verlassen."
+        lead="Liefert nur pseudonymisierte Exporte."
+        aside={
+          <LinkButton href={href('/connect/erp')} icon="plug" size="sm">
+            ERP / CRM anbinden
+          </LinkButton>
+        }
       />
+      <Guide id="zoneA.kpis" />
       <div className="grid grid--kpi">
         <KpiTile
           label="Quellsysteme"
@@ -38,19 +54,13 @@ export function ZoneA() {
           tone="accent"
           detail={sources.map((s) => s.system).join(' · ')}
         />
-        <KpiTile
-          label="Kund:innen im Stamm"
-          value={fmtInt(tenant.zoneA.customers)}
-          icon="users"
-          detail="Grundgesamtheit für Raking-Randverteilungen"
-        />
+        <KpiTile label="Kund:innen im Stamm" value={fmtInt(tenant.zoneA.customers)} icon="users" />
         <KpiTile
           label="Personenbezogene Felder"
           value={`${personal} / ${fields.length}`}
           icon="eye"
           tone="warning"
           meter={personal / fields.length}
-          detail="Identifikatoren und Quasi-Identifikatoren"
         />
         <KpiTile
           label="Felder verbleiben in Zone A"
@@ -61,10 +71,11 @@ export function ZoneA() {
         />
       </div>
 
+      <Guide id="zoneA.fields" />
       <div className="grid grid--2-1">
         <Card
           title="Feldzuordnung und Kennzeichnung"
-          subtitle="Abbildung der Quellfelder auf das kanonische Datenmodell (Konfiguration statt Code, P5)"
+
           flush
         >
           <DataTable<FieldMapping>
@@ -111,29 +122,13 @@ export function ZoneA() {
               ]}
             />
           </Card>
+          <Guide id="zoneA.hmac" />
           <Callout tone="violet" title="Pseudonymisierung an der Quelle">
-            <p>
-              Die Kundennummer wird mit einem schlüsselbasierten Hash (HMAC) ersetzt. Den Schlüssel
-              verwaltet der Treuhänder – das Unternehmen kann das Pseudonym nicht mit Antworten
-              zusammenführen (DSGVO Art. 4 Nr. 5).
-            </p>
+            <p>HMAC-Schlüssel liegt beim Treuhänder.</p>
           </Callout>
           <NotVisible
             zone="a"
-            items={[
-              {
-                label: 'Befragungsantworten',
-                why: 'Antworten bleiben in Zone B; das Unternehmen erhält nur Aggregate über Zone D.',
-              },
-              {
-                label: 'Wer teilgenommen hat',
-                why: 'Einladungen und Einwilligungen verwaltet die Marktforschung.',
-              },
-              {
-                label: 'Ergebnisse auf Personenebene',
-                why: 'Kein Rückfluss in CRM oder Marketing (Trennungsgebot, P2).',
-              },
-            ]}
+            items={['Befragungsantworten', 'Wer teilgenommen hat', 'Ergebnisse auf Personenebene']}
           />
         </div>
       </div>

@@ -3,7 +3,10 @@ import { Layout } from './app/Layout';
 import { AppStateProvider, useAppState } from './app/state';
 import { NAV } from './app/routes';
 import { useTheme } from './app/theme';
+import { GuideProvider } from './guide/GuideContext';
+import { DemoSourcesProvider } from './connect/DemoSources';
 import type { DemoData } from './data/types';
+import { ConnectErp } from './views/ConnectErp';
 import { Evaluation } from './views/Evaluation';
 import { Gate } from './views/Gate';
 import { Home } from './views/Home';
@@ -23,6 +26,7 @@ const ROUTES: Record<string, () => ReactElement> = {
   '/pipeline': Pipeline,
   '/gate': Gate,
   '/evaluation': Evaluation,
+  '/connect/erp': ConnectErp,
 };
 
 function Routes() {
@@ -31,8 +35,7 @@ function Routes() {
 
   useEffect(() => {
     const item = NAV.find((n) => n.path === path);
-    document.title =
-      item && item.path !== '/' ? `${item.label} · Survey-BI` : 'Survey-BI Referenzarchitektur';
+    document.title = item && item.path !== '/' ? `${item.label} · Survey-BI` : 'Survey-BI';
     window.scrollTo({ top: 0 });
   }, [path]);
 
@@ -43,9 +46,13 @@ export function App({ data }: { data: DemoData }) {
   const theme = useTheme();
   return (
     <AppStateProvider data={data}>
-      <Layout theme={theme.preference} onTheme={theme.setPreference}>
-        <Routes />
-      </Layout>
+      <GuideProvider>
+        <DemoSourcesProvider>
+          <Layout theme={theme.preference} onTheme={theme.setPreference}>
+            <Routes />
+          </Layout>
+        </DemoSourcesProvider>
+      </GuideProvider>
     </AppStateProvider>
   );
 }

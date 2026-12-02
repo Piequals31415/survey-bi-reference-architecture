@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Card, Icon, type IconName } from '../design/components';
 import type { ZoneId } from '../app/routes';
 import { ZONES } from '../app/routes';
+import { Guide } from '../guide/Guide';
 import { fmtInt, fmtNum } from '../lib/format';
 
 interface PageHeaderProps {
@@ -33,27 +34,30 @@ export function PageHeader({ eyebrow, eyebrowIcon, title, lead, zone, aside }: P
 }
 
 /** Zone page header with role and purpose from ARCHITEKTUR.md §9.1. */
-export function ZoneHeader({ zone, lead }: { zone: ZoneId; lead: ReactNode }) {
+export function ZoneHeader({
+  zone,
+  lead,
+  aside,
+}: {
+  zone: ZoneId;
+  lead: ReactNode;
+  aside?: ReactNode;
+}) {
   const z = ZONES[zone];
   return (
     <PageHeader
       zone={zone}
-      eyebrow={`Zone ${z.letter} · Rolle: ${z.role}`}
+      eyebrow={`Zone ${z.letter} · ${z.role}`}
       eyebrowIcon="users"
       title={z.title}
       lead={lead}
+      aside={aside}
     />
   );
 }
 
 /** Explicitly shows what the role can NOT see. */
-export function NotVisible({
-  items,
-  zone,
-}: {
-  items: { label: string; why: string }[];
-  zone: ZoneId;
-}) {
+export function NotVisible({ items, zone }: { items: string[]; zone: ZoneId }) {
   return (
     <Card
       className="not-visible"
@@ -62,16 +66,16 @@ export function NotVisible({
           <Icon name="eyeOff" size={18} /> Diese Rolle sieht nicht
         </span>
       }
-      subtitle={`Durch Zonenmodell und Datenbankrollen ausgeschlossen – nicht bloß ausgeblendet (Zone ${ZONES[zone].letter}).`}
+      aria-label={`Zone ${ZONES[zone].letter}: nicht sichtbar`}
     >
+      <Guide id="zone.notVisible" />
       <ul className="list-plain not-visible__list">
         {items.map((i) => (
-          <li key={i.label}>
+          <li key={i}>
             <span className="not-visible__label">
               <Icon name="lock" size={16} />
-              {i.label}
+              {i}
             </span>
-            <span className="text-2">{i.why}</span>
           </li>
         ))}
       </ul>
@@ -171,14 +175,14 @@ export function HeatLegend({ withSecondary = true }: { withSecondary?: boolean }
   return (
     <ul className="legend heat-legend">
       <li>
-        <i className="heat-scale" aria-hidden="true" /> Mittelwert (niedrig → hoch)
+        <i className="heat-scale" aria-hidden="true" /> Mittelwert
       </li>
       <li>
         <i
           className="swatch swatch--hatch"
           style={{ boxShadow: 'inset 0 0 0 2px var(--color-danger)' }}
         />{' '}
-        ✕ primär unterdrückt (n &lt; k)
+        ✕ primär (n &lt; k)
       </li>
       {withSecondary && (
         <li>
@@ -186,7 +190,7 @@ export function HeatLegend({ withSecondary = true }: { withSecondary?: boolean }
             className="swatch swatch--hatch"
             style={{ boxShadow: 'inset 0 0 0 2px var(--color-warning)' }}
           />{' '}
-          ◇ sekundär unterdrückt (Schutz vor Rückrechnung)
+          ◇ sekundär
         </li>
       )}
     </ul>

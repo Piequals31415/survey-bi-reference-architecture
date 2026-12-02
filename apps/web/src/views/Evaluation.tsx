@@ -1,19 +1,12 @@
 import { useState } from 'react';
-import {
-  Badge,
-  Callout,
-  Card,
-  DataTable,
-  SegmentedControl,
-  Switch,
-  type Tone,
-} from '../design/components';
+import { Callout, Card, DataTable, SegmentedControl, Switch } from '../design/components';
 import { useAppState } from '../app/state';
-import type { EvalMethod, Hypothesis, Mechanism } from '../data/types';
+import type { EvalMethod, Mechanism } from '../data/types';
 import { CiPlot } from '../charts/CiPlot';
 import { GroupedBarChart } from '../charts/GroupedBarChart';
 import { fmtInt, fmtNum, fmtPct, fmtSigned } from '../lib/format';
 import { PageHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 const METHODS: EvalMethod[] = ['CC', 'Hot-Deck', 'MICE ohne CRM', 'MICE mit CRM'];
 const METHOD_COLOR: Record<EvalMethod, string> = {
@@ -21,12 +14,6 @@ const METHOD_COLOR: Record<EvalMethod, string> = {
   'Hot-Deck': 'var(--chart-2)',
   'MICE ohne CRM': 'var(--chart-3)',
   'MICE mit CRM': 'var(--chart-4)',
-};
-const VERDICT: Record<Hypothesis['verdict'], { label: string; tone: Tone }> = {
-  supported: { label: 'gestützt', tone: 'success' },
-  partially: { label: 'teilweise', tone: 'warning' },
-  rejected: { label: 'verworfen', tone: 'danger' },
-  open: { label: 'offen', tone: 'neutral' },
 };
 const ESTIMANDS = [
   { value: 'θ1', label: 'θ₁ Mittelwert' },
@@ -61,25 +48,17 @@ export function Evaluation() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Simulationsexperiment · ADEMP"
+        eyebrow="Simulation"
         eyebrowIcon="flask"
         title="Evaluation"
-        lead={`Misst, ob die Architektur Nonresponse-Bias verringert und dabei das Offenlegungsrisiko kontrolliert. Block A: ${fmtInt(ev.replications.blockA)} Replikationen je Bedingung, Block B: ${fmtInt(ev.replications.blockB)}.`}
+        lead={`${fmtInt(ev.replications.blockA)} bzw. ${fmtInt(ev.replications.blockB)} Replikationen je Bedingung.`}
       />
-      {example && (
-        <Callout tone="violet" title="Vorläufige Beispielwerte">
-          <p>
-            Die Zahlen sind illustrativ und entsprechen den erwarteten Mustern des
-            Evaluationsdesigns. Die Ergebnisse des echten Experiments ersetzen sie, sobald der
-            Export vorliegt.
-          </p>
-        </Callout>
-      )}
+      {example && <Callout tone="violet" title="Beispielwerte" />}
 
       <div className="section-title">
         <h2>Block A · Schätzgüte</h2>
-        <p>3 Mechanismen × 4 Verfahren × 2 Gewichtungen = 24 Bedingungen</p>
       </div>
+      <Guide id="eval.blockA" />
       <div className="row eval-filters">
         <SegmentedControl
           label="Missing-Mechanismus"
@@ -96,7 +75,7 @@ export function Evaluation() {
         <Switch checked={weighting} onChange={setWeighting} label="Raking-Gewichtung" />
       </div>
       <div className="grid grid--2">
-        <Card title="Bias" subtitle="Mittelwert von θ̂ − θ mit ±1,96 MCSE · 0 = unverzerrt">
+        <Card title="Bias" subtitle="θ̂ − θ ± 1,96 MCSE">
           <CiPlot
             title={`Bias je Verfahren unter ${mech}`}
             format={(v) => fmtSigned(v, digits)}
@@ -113,10 +92,7 @@ export function Evaluation() {
             }))}
           />
         </Card>
-        <Card
-          title="Abdeckung der 95-%-Intervalle"
-          subtitle="Anteil der Replikationen, deren Intervall θ enthält"
-        >
+        <Card title="Abdeckung der 95-%-Intervalle">
           <CiPlot
             title={`Abdeckung je Verfahren unter ${mech}`}
             format={(v) => fmtPct(v, 0)}
@@ -134,7 +110,7 @@ export function Evaluation() {
           />
         </Card>
       </div>
-      <Card title="Alle Kennzahlen der Auswahl" flush>
+      <Card title="Kennzahlen" flush>
         <DataTable
           caption={`Block A unter ${mech}, Gewichtung ${weighting ? 'ja' : 'nein'}, ${estimand}`}
           rows={rowsA}
@@ -160,8 +136,9 @@ export function Evaluation() {
 
       <div className="section-title">
         <h2>Block B · Geheimhaltung</h2>
-        <p>Preis des Privacy Gates gegen den Schutz, den es bietet</p>
       </div>
+      <Guide id="eval.blockB" />
+
       <div className="row eval-filters">
         <SegmentedControl
           label="Modus für Offenlegung"
@@ -174,7 +151,7 @@ export function Evaluation() {
         />
       </div>
       <div className="grid grid--2">
-        <Card title="Anteil unterdrückter Zellen" subtitle="Steigt mit k und ist in M2 höher (H6)">
+        <Card title="Anteil unterdrückter Zellen">
           <GroupedBarChart
             title="Anteil unterdrückter Zellen je k und Modus"
             categories={ks.map((k) => `k = ${k}`)}
@@ -188,10 +165,7 @@ export function Evaluation() {
             valueFormat={(v) => fmtPct(v, 0)}
           />
         </Card>
-        <Card
-          title={`Offenlegungsrate · ${mode}`}
-          subtitle="Erfolgreicher Verknüpfungsangriff aus Zone D (H5)"
-        >
+        <Card title={`Offenlegungsrate · ${mode}`} subtitle="Angriff aus Zone D">
           <GroupedBarChart
             title={`Offenlegungsrate mit und ohne Privacy Gate im Modus ${mode}`}
             categories={ks.map((k) => `k = ${k}`)}
@@ -207,28 +181,6 @@ export function Evaluation() {
           />
         </Card>
       </div>
-
-      <div className="section-title">
-        <h2>Hypothesen</h2>
-        <p>H1 und H5 bilden zusammen die Kernaussage der Arbeit</p>
-      </div>
-      <ul className="hypotheses">
-        {ev.hypotheses.map((h) => (
-          <li
-            key={h.id}
-            className={`hypothesis${h.id === 'H1' || h.id === 'H5' ? ' hypothesis--core' : ''}`}
-          >
-            <span className="hypothesis__id">{h.id}</span>
-            <div className="hypothesis__body">
-              <p>{h.statement}</p>
-              <p className="text-2">Prüfung: {h.test}</p>
-            </div>
-            <Badge tone={example ? 'neutral' : VERDICT[h.verdict].tone} dot>
-              {example ? `vorläufig: ${VERDICT[h.verdict].label}` : VERDICT[h.verdict].label}
-            </Badge>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

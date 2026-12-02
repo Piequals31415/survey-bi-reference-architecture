@@ -1,8 +1,9 @@
-import { Badge, Callout, Card, Icon } from '../design/components';
+import { Badge, Card, Icon } from '../design/components';
 import { useAppState } from '../app/state';
 import type { Stage } from '../data/types';
 import { fmtInt, fmtMs } from '../lib/format';
 import { PageHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 function zoneClass(zone: string) {
   if (zone.includes('→')) return 'zone-ac';
@@ -31,7 +32,7 @@ export function Pipeline() {
         eyebrow="Verarbeitung · Stufen 1–8"
         eyebrowIcon="flow"
         title="Pipeline"
-        lead="Jeder Lauf durchläuft dieselben Stufen. Jede Stufe protokolliert, was sie getan hat, und hält über die Lineage fest, welche Daten in welche Ausgabe eingeflossen sind."
+        lead="Jede Stufe mit Protokoll und Lineage."
         aside={
           <div className="row">
             <Badge tone="success" dot>
@@ -43,6 +44,7 @@ export function Pipeline() {
         }
       />
 
+      <Guide id="pipeline.steps" />
       <div className="pipeline">
         <nav className="pipeline__steps" aria-label="Pipeline-Stufen">
           {GROUPS.map((g) => (
@@ -90,6 +92,7 @@ export function Pipeline() {
           }
           aria-live="polite"
         >
+          <Guide id="pipeline.detail" />
           <div className="flowcount">
             <div>
               <span className="flowcount__label">Eingang</span>
@@ -155,23 +158,8 @@ export function Pipeline() {
           </div>
           <p className="lineage__meta text-2">
             Konfiguration <code>{stage.lineage.configHash}</code> · Seed{' '}
-            <code>{stage.lineage.seed}</code> · reproduzierbar (R7)
+            <code>{stage.lineage.seed}</code> · reproduzierbar
           </p>
-          {stage.id === '6b' && (
-            <Callout tone="danger" title="Keine Massenimputation auf die CRM-Grundgesamtheit">
-              <p>
-                Imputiert wird nur für Teilnehmende – sonst entstünden Einstellungswerte für
-                Nicht-Befragte (Profiling).
-              </p>
-            </Callout>
-          )}
-          {stage.id === '7' && (
-            <Callout tone="violet" title="Prüfung nach der Imputation (P4)">
-              <p>
-                Das Gate prüft die tatsächlich veröffentlichten Daten – inklusive imputierter Werte.
-              </p>
-            </Callout>
-          )}
         </Card>
       </div>
     </div>

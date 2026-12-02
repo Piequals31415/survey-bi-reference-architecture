@@ -20,13 +20,22 @@ npm run demo-data      # Beispieldaten neu erzeugen
 
 | Route                   | Inhalt                                                                                                                               |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `#/`                    | Überblick mit interaktivem Zonenmodell, Verknüpfungsmodi und Prinzipien                                                              |
+| `#/`                    | Überblick mit Architekturdiagramm und Verknüpfungsmodi                                                                               |
 | `#/zone/a` … `#/zone/d` | Rollenansichten nach [ARCHITEKTUR.md §9.1](../../docs/ARCHITEKTUR.md#91-mandanten-und-rollen), jeweils mit „Diese Rolle sieht nicht“ |
 | `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
 | `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
-| `#/evaluation`          | Ergebnisse des Simulationsexperiments, Hypothesen H1–H6                                                                              |
+| `#/evaluation`          | Ergebnisse der Simulation (Schätzgüte, Geheimhaltung)                                                                                |
+| `#/connect/erp`         | Demo: Anbindung einer ERP-/CRM-Quelle (SAP, Salesforce, Dynamics, Odoo) – ohne echte Verbindung                                      |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
+
+## Quellen anbinden (Demo)
+
+Ein Assistent zeigt, wie eine neue Quelle angebunden würde: System wählen, Zugangsdaten (vorbelegte Demo-Werte), Mapping-Vorschau, simulierte Prüfungen. Es wird nichts kontaktiert oder übertragen. Verbundene Demo-Quellen erscheinen gestrichelt mit „Demo“-Tag in der Architektur der Startseite und lassen sich wieder entfernen; gespeichert wird nur diese Liste im Browser (`localStorage`). Kataloge: `src/connect/erp.ts`.
+
+## Guide-Modus
+
+Die Ansichten sind bewusst knapp beschriftet. Der Schalter **Guide** in der Kopfzeile blendet Erklärungen zu allen Bereichen ein (gestrichelte Hinweise, plus eine Einführung unter der Kopfzeile). Die Texte stehen zentral in `src/guide/content.ts`; der Zustand bleibt im Browser gespeichert (`localStorage`, Standard: aus).
 
 ## Auslieferung ohne Server
 

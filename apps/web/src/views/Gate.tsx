@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useAppState } from '../app/state';
 import { fmtInt, fmtPct } from '../lib/format';
 import { HeatLegend, HeatTable, PageHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 export function Gate() {
   const { run, ks, setK } = useAppState();
@@ -22,24 +23,21 @@ export function Gate() {
         eyebrow="Stufe 7 · Statistische Geheimhaltung"
         eyebrowIcon="filter"
         title="Privacy Gate"
-        lead="Der einzige Ausgang aus der Treuhandzone. Jede Ausgabe wird gegen Mindestfallzahl und k-Anonymität geprüft; verbleibende Risiken werden unterdrückt – auch sekundär, damit sich nichts über Randsummen zurückrechnen lässt."
+        lead="Einziger Ausgang aus Zone C."
       />
 
-      <Callout tone="warning" title="Erklärbeispiel mit synthetischen Daten">
-        <p>
-          Die Tabelle „vor dem Gate“ existiert nur in Zone C. Sie wird hier ausschließlich zur
-          Erklärung gezeigt und besteht aus synthetischen Werten – keine Rolle außerhalb des
-          Treuhänders sieht sie.
-        </p>
+      <Callout tone="warning" title="Synthetisches Beispiel">
+        <p>„Vor dem Gate“ sieht nur der Treuhänder.</p>
       </Callout>
 
+      <Guide id="gate.kpis" />
       <div className="grid grid--kpi">
         <KpiTile
           label="Schwellenwert"
           value={`k = ${g.k}`}
           icon="filter"
           tone="accent"
-          detail={`Quasi-Identifikatoren: ${g.quasiIdentifiers.join(' × ')}`}
+          detail={g.quasiIdentifiers.join(' × ')}
         />
         <KpiTile
           label="Primär unterdrückt"
@@ -48,22 +46,17 @@ export function Gate() {
           tone="danger"
           detail={`Zellen mit n < ${g.k}`}
         />
-        <KpiTile
-          label="Sekundär unterdrückt"
-          value={secondary}
-          icon="lock"
-          tone="warning"
-          detail="Schutz vor Differenzbildung"
-        />
+        <KpiTile label="Sekundär unterdrückt" value={secondary} icon="lock" tone="warning" />
         <KpiTile
           label="Betroffene Fälle"
           value={fmtPct(affected / total)}
           icon="users"
           meter={affected / total}
-          detail={`${fmtInt(affected)} von ${fmtInt(total)} in unterdrückten Zellen`}
+          detail={`${fmtInt(affected)} von ${fmtInt(total)}`}
         />
       </div>
 
+      <Guide id="gate.compare" />
       <div className="row gate-controls">
         <span className="field__label">k ausprobieren:</span>
         {ks.map((k) => (
@@ -85,7 +78,7 @@ export function Gate() {
       <div className="grid grid--2 gate-compare">
         <Card
           title="Vor dem Gate"
-          subtitle="Nur in Zone C · synthetisch"
+          subtitle="nur Zone C"
           actions={<Badge tone="warning">intern</Badge>}
           accent="c"
         >
@@ -97,14 +90,10 @@ export function Gate() {
             caption="Tabelle vor dem Privacy Gate"
             cells={g.before.map((c) => ({ ...c, status: 'published' as const }))}
           />
-          <p className="gate-hint text-2">
-            Kritisch sind kleine Zellen: Wer weiß, dass eine Person teilgenommen hat und in einer
-            Zelle mit n = 1 liegt, kennt deren Antwort.
-          </p>
         </Card>
         <Card
           title="Nach dem Gate"
-          subtitle="So erreicht die Tabelle Zone D"
+          subtitle="an Zone D"
           actions={
             <Badge tone="success" dot>
               freigegeben
@@ -121,26 +110,6 @@ export function Gate() {
             cells={g.after}
           />
           <HeatLegend />
-        </Card>
-      </div>
-
-      <div className="grid grid--3">
-        <Card title="Mindestfallzahl (min-n)" accent="c">
-          <p className="text-2">
-            Aggregate mit weniger als {g.k} Fällen werden nicht veröffentlicht.
-          </p>
-        </Card>
-        <Card title="k-Anonymität" accent="c">
-          <p className="text-2">
-            Jede Kombination der Quasi-Identifikatoren kommt mindestens {g.k}-mal vor (Sweeney
-            2002).
-          </p>
-        </Card>
-        <Card title="Sekundäre Unterdrückung" accent="c">
-          <p className="text-2">
-            Steht in einer Zeile oder Spalte nur eine unterdrückte Zelle, wird eine weitere
-            unterdrückt – sonst ließe sie sich aus der Randsumme berechnen.
-          </p>
         </Card>
       </div>
     </div>
