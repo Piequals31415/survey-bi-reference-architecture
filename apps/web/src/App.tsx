@@ -4,7 +4,6 @@ import { AppStateProvider, useAppState } from './app/state';
 import { NAV } from './app/routes';
 import { useTheme } from './app/theme';
 import type { DemoData } from './data/types';
-import { Design } from './views/Design';
 import { Evaluation } from './views/Evaluation';
 import { Gate } from './views/Gate';
 import { Home } from './views/Home';
@@ -24,7 +23,6 @@ const ROUTES: Record<string, () => ReactElement> = {
   '/pipeline': Pipeline,
   '/gate': Gate,
   '/evaluation': Evaluation,
-  '/design': Design,
 };
 
 function Routes() {

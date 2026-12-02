@@ -50,6 +50,13 @@ describe('views', () => {
     expect(screen.getByText('Diese Rolle sieht nicht')).toBeInTheDocument();
   });
 
+  it('no longer offers the design system page', () => {
+    render(<App data={demoData} />);
+    expect(screen.queryByRole('link', { name: /Designsystem/ })).not.toBeInTheDocument();
+    go('#/design');
+    expect(screen.getByRole('heading', { name: 'Seite nicht gefunden' })).toBeInTheDocument();
+  });
+
   it('shows a not-found page for unknown routes', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');

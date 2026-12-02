@@ -25,7 +25,6 @@ npm run demo-data      # Beispieldaten neu erzeugen
 | `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
 | `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
 | `#/evaluation`          | Ergebnisse des Simulationsexperiments, Hypothesen H1–H6                                                                              |
-| `#/design`              | Designsystem: Tokens und Komponenten                                                                                                 |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 
@@ -44,4 +43,5 @@ Eigene Umsetzung im Stil von Mozillas Acorn, ohne deren Logos, Icons oder Marken
 - Hell- und Dunkelmodus nach `prefers-color-scheme`, umschaltbar in der Kopfzeile
 - Komponenten (`components/`): Button, Karte, Tabelle, Tabs, Badge/Status-Pill, Hinweisbox, Schalter, Auswahlfeld, segmentierte Auswahl, Kennzahl-Kachel, Icons
 - Diagramme als eigenes SVG (`src/charts/`); die Diagrammfarben sind für Farbsehschwächen geprüft
+- Eine eigene Showcase-Seite gibt es nicht; Tokens und Komponenten sind direkt im Code dokumentiert
 - Barrierefreiheit: Tastaturbedienung (Tabs, Radiogruppen), ARIA-Rollen, sichtbare Fokusringe, Sprunglink
