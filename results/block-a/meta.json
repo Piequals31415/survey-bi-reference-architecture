@@ -1,0 +1,47 @@
+{
+  "block": "block-a",
+  "settings": {
+    "reps": 1000,
+    "m": 20,
+    "n_iter": 10,
+    "fixed": {
+      "n_customers": 10000,
+      "invitation_share": 0.5,
+      "response_rate": 0.25,
+      "item_nonresponse_rate": 0.05,
+      "speeder_share": 0.05,
+      "straightliner_share": 0.03,
+      "linkage_consent_share": 0.6,
+      "mnar_strength": 0.8
+    }
+  },
+  "seeds": {
+    "base": 20260,
+    "first": 20260,
+    "last": 21259
+  },
+  "units": 3000,
+  "units_run_now": 179,
+  "workers": 8,
+  "started": "2026-12-02T20:33:13+00:00",
+  "wall_seconds": 226.2,
+  "unit_seconds_mean": 9.82,
+  "cpu": {
+    "count": 8,
+    "machine": "x86_64"
+  },
+  "python": "3.13.14",
+  "packages": {
+    "evaluation": "0.1.0",
+    "methods-core": "0.1.0",
+    "simulator": "0.1.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "288806f00e0b701c47a19c2eb00ffa3cc3729394",
+    "dirty": true
+  }
+}

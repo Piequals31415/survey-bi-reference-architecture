@@ -85,7 +85,9 @@ Je Mandant liegt eine Mapping-Datei unter `configs/mappings/<tenant>.yaml`. Sie 
 ```python
 from simulator import apply_mapping, load_mapping
 
-tables = apply_mapping(load_mapping("packages/simulator/configs/mappings/online_shop.yaml"), "data/sim_shop")
+tables = apply_mapping(
+    load_mapping("packages/simulator/configs/mappings/online_shop.yaml"), "data/sim_shop"
+)
 tables["responses"]  # kanonische Spalten, unabhängig vom Mandanten
 ```
 
