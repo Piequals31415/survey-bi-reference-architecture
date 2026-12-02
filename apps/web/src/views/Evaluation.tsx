@@ -36,7 +36,8 @@ const ESTIMANDS = [
 export function Evaluation() {
   const { data } = useAppState();
   const ev = data.evaluation;
-  const example = data.meta.source === 'example';
+  // Since schema 1.1 the evaluation block has its own origin (the experiment runs separately).
+  const example = (data.meta.evaluationSource ?? data.meta.source) === 'example';
   const [mech, setMech] = useState<Mechanism>('MAR');
   const [weighting, setWeighting] = useState(true);
   const [estimand, setEstimand] = useState<'θ1' | 'θ2'>('θ1');

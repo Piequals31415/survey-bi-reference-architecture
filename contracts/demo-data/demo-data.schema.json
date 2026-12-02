@@ -19,7 +19,11 @@
           "enum": ["example", "pipeline"],
           "description": "example = illustrative data, pipeline = real export with methods-core"
         },
-        "generator": { "type": "string" }
+        "generator": { "type": "string" },
+        "evaluationSource": {
+          "enum": ["example", "pipeline"],
+          "description": "Since 1.1: origin of the evaluation block (example until the experiment results are exported). Missing = same as source."
+        }
       }
     },
     "tenants": {
@@ -60,7 +64,11 @@
           "additionalProperties": false,
           "properties": {
             "rows": { "$ref": "#/$defs/dimension" },
-            "cols": { "$ref": "#/$defs/dimension" }
+            "cols": { "$ref": "#/$defs/dimension" },
+            "detail": {
+              "$ref": "#/$defs/dimension",
+              "description": "Since 1.1: third dimension of the detail table (cell.ageGroup holds its value). Missing = age group."
+            }
           }
         },
         "zoneA": { "$ref": "#/$defs/tenantZoneA" },

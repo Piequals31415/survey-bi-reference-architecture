@@ -302,6 +302,7 @@ Zwei Entscheidungen sind für die Argumentation zentral:
 | Zonen gehören zu getrennten Organisationen mit eigener Infrastruktur | Logische Trennung über Schemas, Datenbankrollen und Dienste in einer Installation |
 | Anbindung realer Quellsysteme | Datei-Upload bzw. simulierte Schnittstellen |
 | Reale Kund:innen und Befragte | Synthetische Daten mit bekannter Ground Truth |
+| Betrieb als SaaS mit Plattform-Service und Datenbank | Statische Auslieferung (GitHub Pages bzw. offline): Der Demo-Export führt die Pipeline (Stufen 1–8) mit dem echten `methods-core` aus und schreibt je Mandant und Konfiguration (M1/M2 × k ∈ {3, 5, 10}) vorberechnete Läufe als JSON; die Oberfläche schaltet nur zwischen ihnen um. Schema-Validierung und R1-Prüfung brechen den Export bei Verstößen ab ([demo-export](../services/methods/packages/demo-export/README.md)) |
 
 ## 10. Zuordnungsmatrix
 

@@ -1,0 +1,23 @@
+[project]
+name = "demo-export"
+version = "0.1.0"
+description = "Runs the pipeline on simulated tenants and exports the static demo data package"
+requires-python = ">=3.13"
+dependencies = [
+    "jsonschema>=4.23",
+    "methods-core",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "simulator",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[project.scripts]
+demo-export = "demo_export.__main__:main"
+
+[tool.uv.sources]
+methods-core = { workspace = true }
+simulator = { workspace = true }
