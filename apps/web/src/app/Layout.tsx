@@ -36,7 +36,7 @@ function isActive(item: NavItem, path: string) {
 }
 
 export function Layout({ children, theme, onTheme }: LayoutProps) {
-  const { data, tenant, run, modes, ks, path, setTenant, setMode, setK } = useAppState();
+  const { data, tenant, run, modes, path, setTenant, setMode } = useAppState();
   const href = useHref();
   const groups = [...new Set(NAV.map((n) => n.group))];
   const guide = useGuide();
@@ -61,7 +61,7 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
             <span className="brand__sub">Datenplattform · Demo</span>
           </span>
         </a>
-        <div className="topbar__controls" role="group" aria-label="Mandant und Konfiguration">
+        <div className="topbar__controls" role="group" aria-label="Mandant und Modus">
           <Select
             label="Mandant"
             value={tenant.id}
@@ -73,12 +73,6 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
             value={run.config.mode}
             options={modes.map((m) => ({ value: m, label: m, title: MODE_TITLES[m] }))}
             onChange={(m) => setMode(m as Mode)}
-          />
-          <SegmentedControl
-            label="k = min-n"
-            value={String(run.config.k)}
-            options={ks.map((k) => ({ value: String(k), label: String(k) }))}
-            onChange={(k) => setK(Number(k))}
           />
         </div>
         <GuideToggle />

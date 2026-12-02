@@ -83,6 +83,17 @@ describe('views', () => {
     expect(h1).not.toHaveTextContent(/verknüpfen/);
   });
 
+  it('offers k only on the privacy gate, not in the header', () => {
+    render(<App data={demoData} />);
+    go('#/gate?k=5');
+    const header = document.querySelector('.topbar')!;
+    expect(header.textContent).not.toMatch(/\bk\b/);
+    act(() => screen.getByRole('button', { name: 'k = 10' }).click());
+    expect(window.location.hash).toContain('k=10');
+    go('#/?k=10');
+    expect(screen.getByText(/k = 10/)).toBeInTheDocument();
+  });
+
   it('shows a not-found page for unknown routes', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');
