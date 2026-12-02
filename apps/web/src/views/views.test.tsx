@@ -75,6 +75,14 @@ describe('views', () => {
     expect(screen.getByRole('heading', { name: 'Seite nicht gefunden' })).toBeInTheDocument();
   });
 
+  it('uses a short prototype title on the home page', () => {
+    render(<App data={demoData} />);
+    go('#/');
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Survey-BI Prototyp einer Datenplattform');
+    expect(h1).not.toHaveTextContent(/verknüpfen/);
+  });
+
   it('shows a not-found page for unknown routes', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');
