@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ZONES, type ZoneId } from '../app/routes';
+import { useIsMobile } from '../lib/useMediaQuery';
 
 /** Shape per component type: storage, SaaS/events, survey form, response sheets, consent. */
 export type SourceKind = 'db' | 'cloud' | 'form' | 'sheets' | 'consent';
@@ -188,6 +189,8 @@ export function ArchitectureDiagram({
   sourcesA = DEFAULT_SOURCES_A,
   sourcesB = DEFAULT_SOURCES_B,
 }: Props) {
+  const mobile = useIsMobile();
+  if (mobile) return <ArchitectureStack href={href} sourcesA={sourcesA} sourcesB={sourcesB} />;
   return (
     <figure className="arch" aria-label="Architektur der Datenplattform">
       <div className="arch__scroll" role="region" aria-label="Architekturdiagramm" tabIndex={0}>
@@ -303,6 +306,63 @@ export function ArchitectureDiagram({
           <i className="arch__key arch__key--flow" /> Datenfluss
         </span>
       </figcaption>
+    </figure>
+  );
+}
+
+const STAGES_C = ['Consent-Gate', 'Linkage', 'Imputation', 'Gewichtung'];
+const OUT_D = ['Data Mart', 'Semantic Layer', 'Dashboards'];
+
+/** Phone version (#45): the zones stacked vertically, flow from top to bottom. */
+function ArchitectureStack({ href, sourcesA, sourcesB }: Required<Props>) {
+  const zone = (id: ZoneId, items: ReactNode) => {
+    const z = ZONES[id];
+    return (
+      <a
+        href={href(`/zone/${id}`)}
+        className={`arch-stack__zone arch-stack__zone--${id}`}
+        aria-label={`Zone ${z.letter}: ${z.title}. Ansicht öffnen`}
+      >
+        <span className="arch-stack__head">
+          <span className="arch-stack__badge">{z.letter}</span>
+          <span>
+            <span className="arch-stack__title">{z.title}</span>
+            {z.role !== z.title && <span className="arch-stack__role">{z.role}</span>}
+          </span>
+        </span>
+        <span className="arch-stack__items">{items}</span>
+      </a>
+    );
+  };
+  const chips = (list: ArchSource[]) =>
+    list.map((s) => (
+      <span key={s.id} className={`arch-stack__chip${s.demo ? ' arch__source--demo' : ''}`}>
+        {s.label}
+        {s.demo && <span className="arch-stack__demo">Demo</span>}
+      </span>
+    ));
+  const plain = (list: string[]) =>
+    list.map((l) => (
+      <span key={l} className="arch-stack__chip">
+        {l}
+      </span>
+    ));
+  return (
+    <figure className="arch arch-stack" aria-label="Architektur der Datenplattform">
+      {zone('a', chips(sourcesA))}
+      {zone('b', chips(sourcesB))}
+      <p className="arch-stack__flow">↓ pseudonymisiert</p>
+      {zone(
+        'c',
+        <>
+          {plain(STAGES_C)}
+          <span className="arch-stack__chip arch-stack__chip--gate">Privacy Gate</span>
+        </>,
+      )}
+      <p className="arch-stack__flow">
+        ↓ Aggregate <span className="arch-stack__noreturn">kein Rückfluss</span>
+      </p>
+      {zone('d', plain(OUT_D))}
     </figure>
   );
 }

@@ -2,7 +2,9 @@ import { type ReactNode } from 'react';
 import { Icon, SegmentedControl, Select } from '../design/components';
 import type { Mode } from '../data/types';
 import { TourButton } from '../tour/Tour';
+import { useIsMobile } from '../lib/useMediaQuery';
 import { Logo } from './Logo';
+import { MobileTabs, ZoneSwitch } from './MobileNav';
 import { GROUP_LABELS, NAV, type NavItem } from './routes';
 import { useAppState, useHref } from './state';
 import type { ThemePreference } from './theme';
@@ -38,9 +40,10 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
   const { data, tenant, run, modes, path, setTenant, setMode } = useAppState();
   const href = useHref();
   const groups = [...new Set(NAV.map((n) => n.group))];
+  const mobile = useIsMobile();
 
   return (
-    <div className="shell">
+    <div className={`shell${mobile ? ' shell--mobile' : ''}`}>
       <a
         className="skip-link"
         href="#main"
@@ -101,38 +104,42 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
       )}
 
       <div className="shell__body">
-        <nav className="sidenav" aria-label="Hauptnavigation" data-tour="nav">
-          {groups.map((g) => (
-            <div key={g} className="sidenav__group">
-              <p className="sidenav__heading">{GROUP_LABELS[g]}</p>
-              <ul>
-                {NAV.filter((n) => n.group === g).map((item) => {
-                  const active = isActive(item, path);
-                  return (
-                    <li key={item.path}>
-                      <a
-                        href={href(item.path)}
-                        className={`sidenav__link${item.zone ? ` zone-${item.zone}` : ''}`}
-                        aria-current={active ? 'page' : undefined}
-                      >
-                        <Icon name={item.icon} size={18} />
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+        {!mobile && (
+          <nav className="sidenav" aria-label="Hauptnavigation" data-tour="nav">
+            {groups.map((g) => (
+              <div key={g} className="sidenav__group">
+                <p className="sidenav__heading">{GROUP_LABELS[g]}</p>
+                <ul>
+                  {NAV.filter((n) => n.group === g).map((item) => {
+                    const active = isActive(item, path);
+                    return (
+                      <li key={item.path}>
+                        <a
+                          href={href(item.path)}
+                          className={`sidenav__link${item.zone ? ` zone-${item.zone}` : ''}`}
+                          aria-current={active ? 'page' : undefined}
+                        >
+                          <Icon name={item.icon} size={18} />
+                          <span>{item.label}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+            <div className="sidenav__foot">
+              <span className="sidenav__run mono">{run.id}</span>
+              <span>Konfiguration {run.config.configHash}</span>
             </div>
-          ))}
-          <div className="sidenav__foot">
-            <span className="sidenav__run mono">{run.id}</span>
-            <span>Konfiguration {run.config.configHash}</span>
-          </div>
-        </nav>
+          </nav>
+        )}
         <main id="main" className="main" tabIndex={-1}>
+          {mobile && path.startsWith('/zone/') && <ZoneSwitch />}
           {children}
         </main>
       </div>
+      {mobile && <MobileTabs />}
     </div>
   );
 }

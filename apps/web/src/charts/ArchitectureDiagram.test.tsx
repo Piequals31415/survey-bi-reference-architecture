@@ -43,3 +43,36 @@ describe('ArchitectureDiagram', () => {
     expect(screen.getByText('Demo')).toBeInTheDocument();
   });
 });
+
+describe('ArchitectureDiagram on phones', () => {
+  it('stacks the zones vertically and keeps links and demo sources', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes('max-width'),
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    try {
+      const { container } = render(
+        <ArchitectureDiagram
+          href={href}
+          sourcesA={[...DEFAULT_SOURCES_A, { id: 'x', label: 'Neu', kind: 'db', demo: true }]}
+        />,
+      );
+      expect(container.querySelector('svg')).toBeNull();
+      const zones = [...container.querySelectorAll('.arch-stack__zone')];
+      expect(zones.map((z) => z.getAttribute('href'))).toEqual([
+        '#/zone/a',
+        '#/zone/b',
+        '#/zone/c',
+        '#/zone/d',
+      ]);
+      expect(screen.getByText('Privacy Gate')).toBeInTheDocument();
+      expect(screen.getByText('kein Rückfluss')).toBeInTheDocument();
+      expect(container.querySelectorAll('.arch__source--demo')).toHaveLength(1);
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+});

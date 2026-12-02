@@ -94,6 +94,37 @@ describe('views', () => {
     expect(screen.getByText(/k = 10/)).toBeInTheDocument();
   });
 
+  it('uses bottom tabs, a menu and a zone switcher on phones', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes('max-width'),
+      media: q,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    try {
+      render(<App data={demoData} />);
+      go('#/zone/b');
+      expect(document.querySelector('.sidenav')).toBeNull();
+      const tabs = screen.getByRole('navigation', { name: 'Hauptnavigation' });
+      expect(tabs).toHaveClass('mtabs');
+      expect(screen.getByRole('link', { name: /Zonen/ })).toHaveAttribute('aria-current', 'page');
+      const zones = screen.getByRole('navigation', { name: 'Zonen' });
+      expect(zones.querySelectorAll('a')).toHaveLength(4);
+      act(() => screen.getByRole('button', { name: /Menü/ }).click());
+      const menu = screen.getByRole('dialog', { name: 'Alle Seiten' });
+      for (const item of NAV) expect(menu).toHaveTextContent(item.label);
+      act(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
+      expect(screen.queryByRole('dialog', { name: 'Alle Seiten' })).not.toBeInTheDocument();
+      for (const item of NAV) {
+        go(`#${item.path}`);
+        expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+      }
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   it('shows a not-found page for unknown routes', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');

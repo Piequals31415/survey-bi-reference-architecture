@@ -117,3 +117,6 @@
     bottom: var(--space-4);
   }
 }
+.shell--mobile ~ .tour {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
