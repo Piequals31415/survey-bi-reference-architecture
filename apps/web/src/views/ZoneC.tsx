@@ -4,6 +4,7 @@ import type { MissingItem } from '../data/types';
 import { Legend } from '../charts/Legend';
 import { fmtDate, fmtInt, fmtNum, fmtPct, fmtTime } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 const MISSING_SERIES = [
   { key: 'refused', label: 'Verweigert (imputiert)', color: 'var(--chart-1)' },
@@ -56,6 +57,7 @@ export function ZoneC() {
   return (
     <div className="page">
       <ZoneHeader zone="c" lead="Verknüpft Pseudonyme, prüft jede Ausgabe." />
+      <Guide id="zoneC.kpis" />
       <div className="grid grid--kpi">
         <KpiTile
           label="Gültige Einwilligungen"
@@ -91,6 +93,7 @@ export function ZoneC() {
         />
       </div>
 
+      <Guide id="zoneC.tabs" />
       <Card>
         <Tabs
           label="Bereiche des Treuhänders"

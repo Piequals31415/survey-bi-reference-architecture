@@ -2,6 +2,7 @@ import { Badge, Card, LinkButton } from '../design/components';
 import { useAppState, useHref } from '../app/state';
 import { ArchitectureDiagram } from '../charts/ArchitectureDiagram';
 import { fmtInt, fmtPct } from '../lib/format';
+import { Guide } from '../guide/Guide';
 
 export function Home() {
   const { tenant, run, data } = useAppState();
@@ -55,10 +56,12 @@ export function Home() {
       <div className="section-title">
         <h2>Architektur</h2>
       </div>
+      <Guide id="home.arch" />
       <Card>
         <ArchitectureDiagram href={href} />
       </Card>
 
+      <Guide id="home.tenant" />
       <div>
         <Card
           title={tenant.name}
@@ -93,6 +96,7 @@ export function Home() {
       <div className="section-title">
         <h2>Verknüpfungsmodi</h2>
       </div>
+      <Guide id="home.modes" />
       <div className="grid grid--3">
         <Card
           title="M1 · Aggregat"

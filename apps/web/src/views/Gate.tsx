@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useAppState } from '../app/state';
 import { fmtInt, fmtPct } from '../lib/format';
 import { HeatLegend, HeatTable, PageHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 export function Gate() {
   const { run, ks, setK } = useAppState();
@@ -29,6 +30,7 @@ export function Gate() {
         <p>„Vor dem Gate“ sieht nur der Treuhänder.</p>
       </Callout>
 
+      <Guide id="gate.kpis" />
       <div className="grid grid--kpi">
         <KpiTile
           label="Schwellenwert"
@@ -54,6 +56,7 @@ export function Gate() {
         />
       </div>
 
+      <Guide id="gate.compare" />
       <div className="row gate-controls">
         <span className="field__label">k ausprobieren:</span>
         {ks.map((k) => (

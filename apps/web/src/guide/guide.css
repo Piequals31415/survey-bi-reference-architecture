@@ -1,0 +1,84 @@
+/* ---------- Guide mode (#27) ---------- */
+.guide-toggle {
+  flex: none;
+  gap: var(--space-1);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.guide-toggle:hover {
+  border-color: var(--color-violet);
+  color: var(--color-violet);
+}
+.guide-toggle.is-on {
+  background: var(--color-violet);
+  border-color: var(--color-violet);
+  color: var(--color-surface);
+}
+.guide-note {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px dashed color-mix(in srgb, var(--color-violet) 55%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-violet-subtle);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  animation: guide-in 180ms var(--ease);
+}
+.card__body > .guide-note {
+  margin-bottom: var(--space-4);
+}
+.guide-note__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-violet);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+}
+.guide-note__title {
+  font-weight: var(--weight-semibold);
+}
+.guide-note__text {
+  color: var(--color-text-2);
+}
+.guide-banner {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+.guide-banner .guide-note {
+  max-width: 960px;
+  margin-inline: auto;
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-note {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .guide-banner {
+    padding-inline: var(--space-4);
+  }
+}
+@media (max-width: 1100px) {
+  .guide-toggle {
+    margin-left: auto;
+  }
+  .guide-toggle + .theme-toggle {
+    margin-left: 0;
+  }
+}

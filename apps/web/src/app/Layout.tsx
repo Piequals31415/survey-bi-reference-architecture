@@ -1,6 +1,8 @@
 import { type ReactNode } from 'react';
 import { Icon, SegmentedControl, Select } from '../design/components';
 import type { Mode } from '../data/types';
+import { Guide, GuideToggle } from '../guide/Guide';
+import { useGuide } from '../guide/GuideContext';
 import { Logo } from './Logo';
 import { GROUP_LABELS, NAV, type NavItem } from './routes';
 import { useAppState, useHref } from './state';
@@ -37,6 +39,7 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
   const { data, tenant, run, modes, ks, path, setTenant, setMode, setK } = useAppState();
   const href = useHref();
   const groups = [...new Set(NAV.map((n) => n.group))];
+  const guide = useGuide();
 
   return (
     <div className="shell">
@@ -78,6 +81,7 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
             onChange={(k) => setK(Number(k))}
           />
         </div>
+        <GuideToggle />
         <button
           type="button"
           className="btn btn--ghost theme-toggle"
@@ -88,6 +92,12 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
           <Icon name={theme === 'system' ? 'monitor' : theme === 'light' ? 'sun' : 'moon'} />
         </button>
       </header>
+
+      {guide.on && (
+        <div className="guide-banner">
+          <Guide id="shell" />
+        </div>
+      )}
 
       {data.meta.source === 'example' && (
         <div className="example-banner" role="note">

@@ -7,6 +7,7 @@ import './design/components.css';
 import './app/layout.css';
 import './charts/charts.css';
 import './views/views.css';
+import './guide/guide.css';
 import { App } from './App';
 import { demoData } from './data/demoData';
 
