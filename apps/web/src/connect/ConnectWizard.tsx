@@ -211,6 +211,7 @@ export function ConnectWizard({ zone, connectors, targetLabel, checks }: Props) 
                 {
                   key: 'arrow',
                   header: '',
+                  width: '40px',
                   render: () => <Icon name="arrowRight" size={16} className="wizard__arrow" />,
                 },
                 { key: 'target', header: targetLabel, render: (m) => <code>{m.target}</code> },

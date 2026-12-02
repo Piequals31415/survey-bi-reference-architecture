@@ -7,6 +7,7 @@ import { GuideProvider } from './guide/GuideContext';
 import { DemoSourcesProvider } from './connect/DemoSources';
 import type { DemoData } from './data/types';
 import { ConnectErp } from './views/ConnectErp';
+import { ConnectSurvey } from './views/ConnectSurvey';
 import { Evaluation } from './views/Evaluation';
 import { Gate } from './views/Gate';
 import { Home } from './views/Home';
@@ -27,6 +28,7 @@ const ROUTES: Record<string, () => ReactElement> = {
   '/gate': Gate,
   '/evaluation': Evaluation,
   '/connect/erp': ConnectErp,
+  '/connect/survey': ConnectSurvey,
 };
 
 function Routes() {

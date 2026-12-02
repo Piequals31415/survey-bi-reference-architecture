@@ -119,10 +119,11 @@ function Lane({ id, href, children }: { id: ZoneId; href: Props['href']; childre
   );
 }
 
-/** Lays out source shapes in up to three columns inside a lane. */
+/** Lays out source shapes in a grid inside a lane. */
 function Sources({ zone, items }: { zone: 'a' | 'b'; items: ArchSource[] }) {
   const l = LANES[zone];
-  const cols = Math.min(Math.max(items.length, 1), 3);
+  // Up to 3 columns; from 7 sources on 4, so that at most two rows are needed.
+  const cols = Math.max(1, Math.min(items.length, items.length > 6 ? 4 : 3));
   const rows = Math.ceil(items.length / cols);
   const top = l.y + 64;
   const cellW = (l.w - 32) / cols;
