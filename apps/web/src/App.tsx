@@ -4,7 +4,9 @@ import { AppStateProvider, useAppState } from './app/state';
 import { NAV } from './app/routes';
 import { useTheme } from './app/theme';
 import { GuideProvider } from './guide/GuideContext';
+import { DemoSourcesProvider } from './connect/DemoSources';
 import type { DemoData } from './data/types';
+import { ConnectErp } from './views/ConnectErp';
 import { Evaluation } from './views/Evaluation';
 import { Gate } from './views/Gate';
 import { Home } from './views/Home';
@@ -24,6 +26,7 @@ const ROUTES: Record<string, () => ReactElement> = {
   '/pipeline': Pipeline,
   '/gate': Gate,
   '/evaluation': Evaluation,
+  '/connect/erp': ConnectErp,
 };
 
 function Routes() {
@@ -44,9 +47,11 @@ export function App({ data }: { data: DemoData }) {
   return (
     <AppStateProvider data={data}>
       <GuideProvider>
-        <Layout theme={theme.preference} onTheme={theme.setPreference}>
-          <Routes />
-        </Layout>
+        <DemoSourcesProvider>
+          <Layout theme={theme.preference} onTheme={theme.setPreference}>
+            <Routes />
+          </Layout>
+        </DemoSourcesProvider>
       </GuideProvider>
     </AppStateProvider>
   );

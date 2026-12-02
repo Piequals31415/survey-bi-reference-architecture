@@ -1,6 +1,12 @@
 import { Badge, Card, LinkButton } from '../design/components';
 import { useAppState, useHref } from '../app/state';
-import { ArchitectureDiagram } from '../charts/ArchitectureDiagram';
+import {
+  ArchitectureDiagram,
+  DEFAULT_SOURCES_A,
+  DEFAULT_SOURCES_B,
+  type ArchSource,
+} from '../charts/ArchitectureDiagram';
+import { useDemoSources } from '../connect/DemoSources';
 import { fmtInt, fmtPct } from '../lib/format';
 import { Guide } from '../guide/Guide';
 
@@ -8,6 +14,11 @@ export function Home() {
   const { tenant, run, data } = useAppState();
   const href = useHref();
   const s = tenant.zoneB.survey;
+  const demo = useDemoSources().sources;
+  const demoIn = (zone: 'a' | 'b'): ArchSource[] =>
+    demo
+      .filter((d) => d.zone === zone)
+      .map((d) => ({ id: d.connectorId, label: d.label, kind: d.kind, demo: true }));
 
   return (
     <div className="page">
@@ -58,7 +69,11 @@ export function Home() {
       </div>
       <Guide id="home.arch" />
       <Card>
-        <ArchitectureDiagram href={href} />
+        <ArchitectureDiagram
+          href={href}
+          sourcesA={[...DEFAULT_SOURCES_A, ...demoIn('a')]}
+          sourcesB={[...DEFAULT_SOURCES_B, ...demoIn('b')]}
+        />
       </Card>
 
       <Guide id="home.tenant" />

@@ -25,8 +25,13 @@ npm run demo-data      # Beispieldaten neu erzeugen
 | `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
 | `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
 | `#/evaluation`          | Ergebnisse der Simulation (Schätzgüte, Geheimhaltung)                                                                                |
+| `#/connect/erp`         | Demo: Anbindung einer ERP-/CRM-Quelle (SAP, Salesforce, Dynamics, Odoo) – ohne echte Verbindung                                      |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
+
+## Quellen anbinden (Demo)
+
+Ein Assistent zeigt, wie eine neue Quelle angebunden würde: System wählen, Zugangsdaten (vorbelegte Demo-Werte), Mapping-Vorschau, simulierte Prüfungen. Es wird nichts kontaktiert oder übertragen. Verbundene Demo-Quellen erscheinen gestrichelt mit „Demo“-Tag in der Architektur der Startseite und lassen sich wieder entfernen; gespeichert wird nur diese Liste im Browser (`localStorage`). Kataloge: `src/connect/erp.ts`.
 
 ## Guide-Modus
 

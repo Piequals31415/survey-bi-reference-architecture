@@ -1,5 +1,13 @@
-import { Badge, Callout, Card, DataTable, KpiTile, type Tone } from '../design/components';
-import { useAppState } from '../app/state';
+import {
+  Badge,
+  Callout,
+  Card,
+  DataTable,
+  KpiTile,
+  LinkButton,
+  type Tone,
+} from '../design/components';
+import { useAppState, useHref } from '../app/state';
 import type { FieldMapping, FieldRole, FieldTreatment } from '../data/types';
 import { fmtInt } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
@@ -20,6 +28,7 @@ const TREATMENT: Record<FieldTreatment, { label: string; tone: Tone }> = {
 
 export function ZoneA() {
   const { tenant, run } = useAppState();
+  const href = useHref();
   const { sources, fields } = tenant.zoneA;
   const personal = fields.filter((f) => f.personal).length;
   const dropped = fields.filter((f) => f.treatment === 'dropped').length;
@@ -27,7 +36,15 @@ export function ZoneA() {
 
   return (
     <div className="page">
-      <ZoneHeader zone="a" lead="Liefert nur pseudonymisierte Exporte." />
+      <ZoneHeader
+        zone="a"
+        lead="Liefert nur pseudonymisierte Exporte."
+        aside={
+          <LinkButton href={href('/connect/erp')} icon="plug" size="sm">
+            ERP / CRM anbinden
+          </LinkButton>
+        }
+      />
       <Guide id="zoneA.kpis" />
       <div className="grid grid--kpi">
         <KpiTile

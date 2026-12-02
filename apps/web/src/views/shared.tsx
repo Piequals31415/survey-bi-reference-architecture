@@ -34,7 +34,15 @@ export function PageHeader({ eyebrow, eyebrowIcon, title, lead, zone, aside }: P
 }
 
 /** Zone page header with role and purpose from ARCHITEKTUR.md §9.1. */
-export function ZoneHeader({ zone, lead }: { zone: ZoneId; lead: ReactNode }) {
+export function ZoneHeader({
+  zone,
+  lead,
+  aside,
+}: {
+  zone: ZoneId;
+  lead: ReactNode;
+  aside?: ReactNode;
+}) {
   const z = ZONES[zone];
   return (
     <PageHeader
@@ -43,6 +51,7 @@ export function ZoneHeader({ zone, lead }: { zone: ZoneId; lead: ReactNode }) {
       eyebrowIcon="users"
       title={z.title}
       lead={lead}
+      aside={aside}
     />
   );
 }

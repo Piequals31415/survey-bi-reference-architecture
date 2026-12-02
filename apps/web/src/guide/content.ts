@@ -84,6 +84,10 @@ export const GUIDE = {
     title: 'Vorher – nachher',
     text: 'Links die interne Tabelle, rechts das, was Zone D erhält. Probiere ein anderes k: größer ist sicherer, lässt aber mehr Lücken.',
   },
+  'connect.wizard': {
+    title: 'Neue Quelle anbinden (Demo)',
+    text: 'Vorschau, wie eine neue Quelle angebunden würde: System wählen, Zugang eintragen, Feldzuordnung prüfen, verbinden. Es wird nichts kontaktiert; die Quelle erscheint nur in der Architektur dieser Demo.',
+  },
   'eval.blockA': {
     title: 'Schätzgüte',
     text: 'Simulierte Wiederholungen mit bekannter Wahrheit: Wie weit liegen die Verfahren daneben (Bias), und wie oft enthält das Intervall den wahren Wert (Abdeckung)?',
