@@ -1,0 +1,64 @@
+{
+  "H1": {
+    "verdict": "rejected",
+    "checks": [
+      "θ1 vs. CC: nein",
+      "θ1 vs. MICE ohne CRM: nein",
+      "θ2 vs. CC: nein",
+      "θ2 vs. MICE ohne CRM: nein",
+      "θ3 vs. CC: nein",
+      "θ3 vs. MICE ohne CRM: nein"
+    ]
+  },
+  "H2": {
+    "verdict": "rejected",
+    "checks": [
+      "alle Verfahren unverzerrt (|Bias| < 0,4 · EmpSE): nein",
+      "RMSE MICE mit CRM < CC bei θ1: nein",
+      "RMSE MICE mit CRM < CC bei θ2: nein",
+      "RMSE MICE mit CRM < CC bei θ3: nein"
+    ]
+  },
+  "H3": {
+    "verdict": "partially",
+    "checks": [
+      "θ1: Bias nur teilweise reduziert: nein",
+      "θ2: Bias nur teilweise reduziert: nein",
+      "θ3: Bias nur teilweise reduziert: nein",
+      "keine Bedingung erreicht 95 % Abdeckung: ja"
+    ]
+  },
+  "H4": {
+    "verdict": "partially",
+    "checks": [
+      "θ1: Raking halbiert Bias: ja",
+      "θ1: MICE mit CRM besser als Raking: nein",
+      "θ2: Raking halbiert Bias: ja",
+      "θ2: MICE mit CRM besser als Raking: nein",
+      "θ3: Raking halbiert Bias: nein",
+      "θ3: MICE mit CRM besser als Raking: nein"
+    ]
+  },
+  "H5": {
+    "verdict": "supported",
+    "checks": [
+      "mit Gate (k ≥ 5) in keiner Replikation eine Offenlegung: ja",
+      "ohne Gate Offenlegungsrate signifikant > 0: ja"
+    ]
+  },
+  "H6": {
+    "verdict": "supported",
+    "checks": [
+      "M1, CC: steigt mit k: ja",
+      "M1, MICE ohne CRM: steigt mit k: ja",
+      "M2, CC: steigt mit k: ja",
+      "M2, MICE mit CRM: steigt mit k: ja",
+      "k = 3, CC: M2 > M1: ja",
+      "k = 3, MICE ohne CRM: M2 > M1: ja",
+      "k = 5, CC: M2 > M1: ja",
+      "k = 5, MICE ohne CRM: M2 > M1: ja",
+      "k = 10, CC: M2 > M1: ja",
+      "k = 10, MICE ohne CRM: M2 > M1: ja"
+    ]
+  }
+}

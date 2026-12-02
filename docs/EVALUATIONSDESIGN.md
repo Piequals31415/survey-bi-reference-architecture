@@ -130,7 +130,7 @@ H1 und H5 zusammen entsprechen der Kernaussage der Arbeit: *CRM-gestützte Imput
 ## 10. Offene Punkte
 
 - [x] Rückmeldung des Betreuers zur Simulation als empirischem Teil eingeholt: Design freigegeben.
-- [ ] Pilotlauf zur Laufzeitschätzung (Abschnitt 6).
+- [x] Pilotlauf zur Laufzeitschätzung (Abschnitt 6): R = 20, m = 20, 8 Prozesse. Block A: 60 Arbeitseinheiten (je ein Datensatz mit allen 8 Methoden-Gewichtungs-Kombinationen) in 54 s, im Mittel 6,6 s je Einheit bei voller Auslastung; hochgerechnet rund 45 Minuten für R = 1 000. Block B: 20 Einheiten in 34 s, hochgerechnet rund 6 Minuten für R = 200. Die Annahme aus Abschnitt 6 hält; m und R werden nicht reduziert. Details: [ERGEBNISSE.md](ERGEBNISSE.md), `results/pilot/runtime.json`.
 
 ## Literatur
 
