@@ -31,7 +31,7 @@ export function Pipeline() {
         eyebrow="Verarbeitung · Stufen 1–8"
         eyebrowIcon="flow"
         title="Pipeline"
-        lead="Jeder Lauf durchläuft dieselben Stufen. Jede Stufe protokolliert, was sie getan hat, und hält über die Lineage fest, welche Daten in welche Ausgabe eingeflossen sind."
+        lead="Jede Stufe mit Protokoll und Lineage."
         aside={
           <div className="row">
             <Badge tone="success" dot>

@@ -22,15 +22,11 @@ export function Gate() {
         eyebrow="Stufe 7 · Statistische Geheimhaltung"
         eyebrowIcon="filter"
         title="Privacy Gate"
-        lead="Der einzige Ausgang aus der Treuhandzone. Jede Ausgabe wird gegen Mindestfallzahl und k-Anonymität geprüft; verbleibende Risiken werden unterdrückt – auch sekundär, damit sich nichts über Randsummen zurückrechnen lässt."
+        lead="Einziger Ausgang aus Zone C."
       />
 
-      <Callout tone="warning" title="Erklärbeispiel mit synthetischen Daten">
-        <p>
-          Die Tabelle „vor dem Gate“ existiert nur in Zone C. Sie wird hier ausschließlich zur
-          Erklärung gezeigt und besteht aus synthetischen Werten – keine Rolle außerhalb des
-          Treuhänders sieht sie.
-        </p>
+      <Callout tone="warning" title="Synthetisches Beispiel">
+        <p>„Vor dem Gate“ sieht nur der Treuhänder.</p>
       </Callout>
 
       <div className="grid grid--kpi">
@@ -39,7 +35,7 @@ export function Gate() {
           value={`k = ${g.k}`}
           icon="filter"
           tone="accent"
-          detail={`Quasi-Identifikatoren: ${g.quasiIdentifiers.join(' × ')}`}
+          detail={g.quasiIdentifiers.join(' × ')}
         />
         <KpiTile
           label="Primär unterdrückt"
@@ -48,19 +44,13 @@ export function Gate() {
           tone="danger"
           detail={`Zellen mit n < ${g.k}`}
         />
-        <KpiTile
-          label="Sekundär unterdrückt"
-          value={secondary}
-          icon="lock"
-          tone="warning"
-          detail="Schutz vor Differenzbildung"
-        />
+        <KpiTile label="Sekundär unterdrückt" value={secondary} icon="lock" tone="warning" />
         <KpiTile
           label="Betroffene Fälle"
           value={fmtPct(affected / total)}
           icon="users"
           meter={affected / total}
-          detail={`${fmtInt(affected)} von ${fmtInt(total)} in unterdrückten Zellen`}
+          detail={`${fmtInt(affected)} von ${fmtInt(total)}`}
         />
       </div>
 
@@ -85,7 +75,7 @@ export function Gate() {
       <div className="grid grid--2 gate-compare">
         <Card
           title="Vor dem Gate"
-          subtitle="Nur in Zone C · synthetisch"
+          subtitle="nur Zone C"
           actions={<Badge tone="warning">intern</Badge>}
           accent="c"
         >
@@ -97,14 +87,10 @@ export function Gate() {
             caption="Tabelle vor dem Privacy Gate"
             cells={g.before.map((c) => ({ ...c, status: 'published' as const }))}
           />
-          <p className="gate-hint text-2">
-            Kritisch sind kleine Zellen: Wer weiß, dass eine Person teilgenommen hat und in einer
-            Zelle mit n = 1 liegt, kennt deren Antwort.
-          </p>
         </Card>
         <Card
           title="Nach dem Gate"
-          subtitle="So erreicht die Tabelle Zone D"
+          subtitle="an Zone D"
           actions={
             <Badge tone="success" dot>
               freigegeben

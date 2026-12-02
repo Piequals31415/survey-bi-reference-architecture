@@ -50,20 +50,12 @@ export function Evaluation() {
         eyebrow="Simulation"
         eyebrowIcon="flask"
         title="Evaluation"
-        lead={`Misst, ob die Architektur Nonresponse-Bias verringert und dabei das Offenlegungsrisiko kontrolliert. Block A: ${fmtInt(ev.replications.blockA)} Replikationen je Bedingung, Block B: ${fmtInt(ev.replications.blockB)}.`}
+        lead={`${fmtInt(ev.replications.blockA)} bzw. ${fmtInt(ev.replications.blockB)} Replikationen je Bedingung.`}
       />
-      {example && (
-        <Callout tone="violet" title="Vorläufige Beispielwerte">
-          <p>
-            Die Zahlen sind illustrativ. Die Ergebnisse der echten Simulation ersetzen sie, sobald
-            der Export vorliegt.
-          </p>
-        </Callout>
-      )}
+      {example && <Callout tone="violet" title="Beispielwerte" />}
 
       <div className="section-title">
         <h2>Block A · Schätzgüte</h2>
-        <p>3 Mechanismen × 4 Verfahren × 2 Gewichtungen = 24 Bedingungen</p>
       </div>
       <div className="row eval-filters">
         <SegmentedControl
@@ -81,7 +73,7 @@ export function Evaluation() {
         <Switch checked={weighting} onChange={setWeighting} label="Raking-Gewichtung" />
       </div>
       <div className="grid grid--2">
-        <Card title="Bias" subtitle="Mittelwert von θ̂ − θ mit ±1,96 MCSE · 0 = unverzerrt">
+        <Card title="Bias" subtitle="θ̂ − θ ± 1,96 MCSE">
           <CiPlot
             title={`Bias je Verfahren unter ${mech}`}
             format={(v) => fmtSigned(v, digits)}
@@ -98,10 +90,7 @@ export function Evaluation() {
             }))}
           />
         </Card>
-        <Card
-          title="Abdeckung der 95-%-Intervalle"
-          subtitle="Anteil der Replikationen, deren Intervall θ enthält"
-        >
+        <Card title="Abdeckung der 95-%-Intervalle">
           <CiPlot
             title={`Abdeckung je Verfahren unter ${mech}`}
             format={(v) => fmtPct(v, 0)}
@@ -119,7 +108,7 @@ export function Evaluation() {
           />
         </Card>
       </div>
-      <Card title="Alle Kennzahlen der Auswahl" flush>
+      <Card title="Kennzahlen" flush>
         <DataTable
           caption={`Block A unter ${mech}, Gewichtung ${weighting ? 'ja' : 'nein'}, ${estimand}`}
           rows={rowsA}
@@ -145,7 +134,6 @@ export function Evaluation() {
 
       <div className="section-title">
         <h2>Block B · Geheimhaltung</h2>
-        <p>Preis des Privacy Gates gegen den Schutz, den es bietet</p>
       </div>
       <div className="row eval-filters">
         <SegmentedControl
@@ -159,7 +147,7 @@ export function Evaluation() {
         />
       </div>
       <div className="grid grid--2">
-        <Card title="Anteil unterdrückter Zellen" subtitle="Steigt mit k und ist in M2 höher">
+        <Card title="Anteil unterdrückter Zellen">
           <GroupedBarChart
             title="Anteil unterdrückter Zellen je k und Modus"
             categories={ks.map((k) => `k = ${k}`)}
@@ -173,10 +161,7 @@ export function Evaluation() {
             valueFormat={(v) => fmtPct(v, 0)}
           />
         </Card>
-        <Card
-          title={`Offenlegungsrate · ${mode}`}
-          subtitle="Erfolgreicher Verknüpfungsangriff aus Zone D"
-        >
+        <Card title={`Offenlegungsrate · ${mode}`} subtitle="Angriff aus Zone D">
           <GroupedBarChart
             title={`Offenlegungsrate mit und ohne Privacy Gate im Modus ${mode}`}
             categories={ks.map((k) => `k = ${k}`)}
