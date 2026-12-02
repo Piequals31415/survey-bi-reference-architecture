@@ -7,7 +7,7 @@ export interface NavItem {
   label: string;
   icon: IconName;
   zone?: ZoneId;
-  group: 'start' | 'zones' | 'process' | 'meta';
+  group: 'start' | 'zones' | 'process';
 }
 
 export const NAV: NavItem[] = [
@@ -19,14 +19,12 @@ export const NAV: NavItem[] = [
   { path: '/pipeline', label: 'Pipeline', icon: 'flow', group: 'process' },
   { path: '/gate', label: 'Privacy Gate', icon: 'filter', group: 'process' },
   { path: '/evaluation', label: 'Evaluation', icon: 'flask', group: 'process' },
-  { path: '/design', label: 'Designsystem', icon: 'palette', group: 'meta' },
 ];
 
 export const GROUP_LABELS: Record<NavItem['group'], string> = {
   start: 'Start',
   zones: 'Rollen & Zonen',
   process: 'Verarbeitung',
-  meta: 'Projekt',
 };
 
 export const ZONES: Record<
