@@ -64,7 +64,7 @@ export function ZoneA() {
       <div className="grid grid--2-1">
         <Card
           title="Feldzuordnung und Kennzeichnung"
-          subtitle="Abbildung der Quellfelder auf das kanonische Datenmodell (Konfiguration statt Code, P5)"
+          subtitle="Abbildung der Quellfelder auf das kanonische Datenmodell"
           flush
         >
           <DataTable<FieldMapping>
@@ -115,7 +115,7 @@ export function ZoneA() {
             <p>
               Die Kundennummer wird mit einem schlüsselbasierten Hash (HMAC) ersetzt. Den Schlüssel
               verwaltet der Treuhänder – das Unternehmen kann das Pseudonym nicht mit Antworten
-              zusammenführen (DSGVO Art. 4 Nr. 5).
+              zusammenführen.
             </p>
           </Callout>
           <NotVisible
@@ -131,7 +131,7 @@ export function ZoneA() {
               },
               {
                 label: 'Ergebnisse auf Personenebene',
-                why: 'Kein Rückfluss in CRM oder Marketing (Trennungsgebot, P2).',
+                why: 'Kein Rückfluss in CRM oder Marketing.',
               },
             ]}
           />

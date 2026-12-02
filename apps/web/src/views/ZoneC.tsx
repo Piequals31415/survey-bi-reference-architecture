@@ -157,13 +157,6 @@ export function ZoneC() {
                     <dt>Match-Rate</dt>
                     <dd>{fmtPct(c.linkage.matchRate)}</dd>
                   </dl>
-                  <Callout tone="violet" title="Selektivität der verknüpfbaren Fälle">
-                    <p>
-                      Zufriedene Teilnehmende willigen etwas häufiger in die Verknüpfung ein.
-                      Linkage-Ausfälle werden markiert und auf Selektivität geprüft; Gewichtung
-                      gleicht Verzerrungen aus.
-                    </p>
-                  </Callout>
                 </div>
               ),
             },
@@ -182,12 +175,6 @@ export function ZoneC() {
                         χ² = {fmtNum(c.missing.littleMcar.chi2, 1)}, df = {c.missing.littleMcar.df}.
                         MCAR ist unplausibel; dokumentierte Annahme:{' '}
                         <strong>{c.missing.assumption}</strong>.
-                      </p>
-                    </Callout>
-                    <Callout tone="danger" title="Keine Massenimputation">
-                      <p>
-                        Imputiert wird nur für Teilnehmende mit gültiger Einwilligung – nie für die
-                        gesamte CRM-Grundgesamtheit (Profiling, Trennungsgebot).
                       </p>
                     </Callout>
                   </div>
@@ -315,7 +302,7 @@ export function ZoneC() {
           },
           {
             label: 'Ausgang ohne Privacy Gate',
-            why: 'Es gibt keinen zweiten Weg aus Zone C (P3).',
+            why: 'Es gibt keinen zweiten Weg aus Zone C.',
           },
         ]}
       />

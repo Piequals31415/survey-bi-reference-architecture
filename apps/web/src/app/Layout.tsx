@@ -51,15 +51,11 @@ export function Layout({ children, theme, onTheme }: LayoutProps) {
         Zum Inhalt springen
       </a>
       <header className="topbar">
-        <a
-          className="brand"
-          href={href('/')}
-          aria-label="Survey-BI Referenzarchitektur, Startseite"
-        >
+        <a className="brand" href={href('/')} aria-label="Survey-BI, Startseite">
           <Logo />
           <span className="brand__text">
             <span className="brand__name">Survey-BI</span>
-            <span className="brand__sub">Referenzarchitektur · PoC</span>
+            <span className="brand__sub">Datenplattform · Demo</span>
           </span>
         </a>
         <div className="topbar__controls" role="group" aria-label="Mandant und Konfiguration">

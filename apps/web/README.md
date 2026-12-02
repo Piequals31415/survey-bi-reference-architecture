@@ -20,11 +20,11 @@ npm run demo-data      # Beispieldaten neu erzeugen
 
 | Route                   | Inhalt                                                                                                                               |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `#/`                    | Überblick mit interaktivem Zonenmodell, Verknüpfungsmodi und Prinzipien                                                              |
+| `#/`                    | Überblick mit interaktivem Zonenmodell und Verknüpfungsmodi                                                                          |
 | `#/zone/a` … `#/zone/d` | Rollenansichten nach [ARCHITEKTUR.md §9.1](../../docs/ARCHITEKTUR.md#91-mandanten-und-rollen), jeweils mit „Diese Rolle sieht nicht“ |
 | `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
 | `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
-| `#/evaluation`          | Ergebnisse des Simulationsexperiments, Hypothesen H1–H6                                                                              |
+| `#/evaluation`          | Ergebnisse der Simulation (Schätzgüte, Geheimhaltung)                                                                                |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 

@@ -91,16 +91,10 @@ export function ZoneD() {
           <HeatLegend />
         </Card>
         <div className="stack">
-          <Callout tone="success" title="R1-Prüfung bestanden">
+          <Callout tone="success" title="Export-Prüfung bestanden">
             <p>
               Keine personenbezogenen Spalten, keine veröffentlichte Zelle mit n &lt; {run.config.k}
-              . Das prüft der Export automatisiert (Compliance als Code, P6).
-            </p>
-          </Callout>
-          <Callout tone="info" title="Warum Konfidenzintervalle?">
-            <p>
-              Imputation und Gewichtung erzeugen Unsicherheit. Zone D erhält nur gepoolte Schätzer
-              nach Rubins Regeln – mit Intervall statt Scheingenauigkeit.
+              .
             </p>
           </Callout>
           <NotVisible

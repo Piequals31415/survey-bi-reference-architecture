@@ -1,15 +1,7 @@
 import { useState } from 'react';
-import {
-  Badge,
-  Callout,
-  Card,
-  DataTable,
-  SegmentedControl,
-  Switch,
-  type Tone,
-} from '../design/components';
+import { Callout, Card, DataTable, SegmentedControl, Switch } from '../design/components';
 import { useAppState } from '../app/state';
-import type { EvalMethod, Hypothesis, Mechanism } from '../data/types';
+import type { EvalMethod, Mechanism } from '../data/types';
 import { CiPlot } from '../charts/CiPlot';
 import { GroupedBarChart } from '../charts/GroupedBarChart';
 import { fmtInt, fmtNum, fmtPct, fmtSigned } from '../lib/format';
@@ -21,12 +13,6 @@ const METHOD_COLOR: Record<EvalMethod, string> = {
   'Hot-Deck': 'var(--chart-2)',
   'MICE ohne CRM': 'var(--chart-3)',
   'MICE mit CRM': 'var(--chart-4)',
-};
-const VERDICT: Record<Hypothesis['verdict'], { label: string; tone: Tone }> = {
-  supported: { label: 'gestützt', tone: 'success' },
-  partially: { label: 'teilweise', tone: 'warning' },
-  rejected: { label: 'verworfen', tone: 'danger' },
-  open: { label: 'offen', tone: 'neutral' },
 };
 const ESTIMANDS = [
   { value: 'θ1', label: 'θ₁ Mittelwert' },
@@ -61,7 +47,7 @@ export function Evaluation() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Simulationsexperiment · ADEMP"
+        eyebrow="Simulation"
         eyebrowIcon="flask"
         title="Evaluation"
         lead={`Misst, ob die Architektur Nonresponse-Bias verringert und dabei das Offenlegungsrisiko kontrolliert. Block A: ${fmtInt(ev.replications.blockA)} Replikationen je Bedingung, Block B: ${fmtInt(ev.replications.blockB)}.`}
@@ -69,9 +55,8 @@ export function Evaluation() {
       {example && (
         <Callout tone="violet" title="Vorläufige Beispielwerte">
           <p>
-            Die Zahlen sind illustrativ und entsprechen den erwarteten Mustern des
-            Evaluationsdesigns. Die Ergebnisse des echten Experiments ersetzen sie, sobald der
-            Export vorliegt.
+            Die Zahlen sind illustrativ. Die Ergebnisse der echten Simulation ersetzen sie, sobald
+            der Export vorliegt.
           </p>
         </Callout>
       )}
@@ -174,7 +159,7 @@ export function Evaluation() {
         />
       </div>
       <div className="grid grid--2">
-        <Card title="Anteil unterdrückter Zellen" subtitle="Steigt mit k und ist in M2 höher (H6)">
+        <Card title="Anteil unterdrückter Zellen" subtitle="Steigt mit k und ist in M2 höher">
           <GroupedBarChart
             title="Anteil unterdrückter Zellen je k und Modus"
             categories={ks.map((k) => `k = ${k}`)}
@@ -190,7 +175,7 @@ export function Evaluation() {
         </Card>
         <Card
           title={`Offenlegungsrate · ${mode}`}
-          subtitle="Erfolgreicher Verknüpfungsangriff aus Zone D (H5)"
+          subtitle="Erfolgreicher Verknüpfungsangriff aus Zone D"
         >
           <GroupedBarChart
             title={`Offenlegungsrate mit und ohne Privacy Gate im Modus ${mode}`}
@@ -207,28 +192,6 @@ export function Evaluation() {
           />
         </Card>
       </div>
-
-      <div className="section-title">
-        <h2>Hypothesen</h2>
-        <p>H1 und H5 bilden zusammen die Kernaussage der Arbeit</p>
-      </div>
-      <ul className="hypotheses">
-        {ev.hypotheses.map((h) => (
-          <li
-            key={h.id}
-            className={`hypothesis${h.id === 'H1' || h.id === 'H5' ? ' hypothesis--core' : ''}`}
-          >
-            <span className="hypothesis__id">{h.id}</span>
-            <div className="hypothesis__body">
-              <p>{h.statement}</p>
-              <p className="text-2">Prüfung: {h.test}</p>
-            </div>
-            <Badge tone={example ? 'neutral' : VERDICT[h.verdict].tone} dot>
-              {example ? `vorläufig: ${VERDICT[h.verdict].label}` : VERDICT[h.verdict].label}
-            </Badge>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

@@ -31,8 +31,7 @@ function Routes() {
 
   useEffect(() => {
     const item = NAV.find((n) => n.path === path);
-    document.title =
-      item && item.path !== '/' ? `${item.label} · Survey-BI` : 'Survey-BI Referenzarchitektur';
+    document.title = item && item.path !== '/' ? `${item.label} · Survey-BI` : 'Survey-BI';
     window.scrollTo({ top: 0 });
   }, [path]);
 

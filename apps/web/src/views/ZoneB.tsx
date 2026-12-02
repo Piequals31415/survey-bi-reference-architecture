@@ -86,7 +86,7 @@ export function ZoneB() {
       </div>
 
       <div className="grid grid--3">
-        <Card title="Qualitätsindikatoren" subtitle="Stufe 2 · Validierung (TSE: Messfehler)">
+        <Card title="Qualitätsindikatoren" subtitle="Stufe 2 · Validierung">
           <dl className="dl">
             <dt>Speeder</dt>
             <dd>{fmtInt(q.speeders)}</dd>

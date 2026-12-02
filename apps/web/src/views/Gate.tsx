@@ -123,26 +123,6 @@ export function Gate() {
           <HeatLegend />
         </Card>
       </div>
-
-      <div className="grid grid--3">
-        <Card title="Mindestfallzahl (min-n)" accent="c">
-          <p className="text-2">
-            Aggregate mit weniger als {g.k} Fällen werden nicht veröffentlicht.
-          </p>
-        </Card>
-        <Card title="k-Anonymität" accent="c">
-          <p className="text-2">
-            Jede Kombination der Quasi-Identifikatoren kommt mindestens {g.k}-mal vor (Sweeney
-            2002).
-          </p>
-        </Card>
-        <Card title="Sekundäre Unterdrückung" accent="c">
-          <p className="text-2">
-            Steht in einer Zeile oder Spalte nur eine unterdrückte Zelle, wird eine weitere
-            unterdrückt – sonst ließe sie sich aus der Randsumme berechnen.
-          </p>
-        </Card>
-      </div>
     </div>
   );
 }
