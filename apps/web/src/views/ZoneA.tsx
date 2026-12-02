@@ -26,10 +26,7 @@ export function ZoneA() {
 
   return (
     <div className="page">
-      <ZoneHeader
-        zone="a"
-        lead="Das Unternehmen liefert Daten aus seinen operativen Systemen – aber nur als pseudonymisierten Export mit minimalen Merkmalen. Hier wird festgelegt, welche Felder personenbezogen sind und wie sie die Zone verlassen."
-      />
+      <ZoneHeader zone="a" lead="Liefert nur pseudonymisierte Exporte." />
       <div className="grid grid--kpi">
         <KpiTile
           label="Quellsysteme"
@@ -38,19 +35,13 @@ export function ZoneA() {
           tone="accent"
           detail={sources.map((s) => s.system).join(' · ')}
         />
-        <KpiTile
-          label="Kund:innen im Stamm"
-          value={fmtInt(tenant.zoneA.customers)}
-          icon="users"
-          detail="Grundgesamtheit für Raking-Randverteilungen"
-        />
+        <KpiTile label="Kund:innen im Stamm" value={fmtInt(tenant.zoneA.customers)} icon="users" />
         <KpiTile
           label="Personenbezogene Felder"
           value={`${personal} / ${fields.length}`}
           icon="eye"
           tone="warning"
           meter={personal / fields.length}
-          detail="Identifikatoren und Quasi-Identifikatoren"
         />
         <KpiTile
           label="Felder verbleiben in Zone A"
@@ -64,7 +55,7 @@ export function ZoneA() {
       <div className="grid grid--2-1">
         <Card
           title="Feldzuordnung und Kennzeichnung"
-          subtitle="Abbildung der Quellfelder auf das kanonische Datenmodell"
+
           flush
         >
           <DataTable<FieldMapping>
@@ -112,28 +103,11 @@ export function ZoneA() {
             />
           </Card>
           <Callout tone="violet" title="Pseudonymisierung an der Quelle">
-            <p>
-              Die Kundennummer wird mit einem schlüsselbasierten Hash (HMAC) ersetzt. Den Schlüssel
-              verwaltet der Treuhänder – das Unternehmen kann das Pseudonym nicht mit Antworten
-              zusammenführen.
-            </p>
+            <p>HMAC-Schlüssel liegt beim Treuhänder.</p>
           </Callout>
           <NotVisible
             zone="a"
-            items={[
-              {
-                label: 'Befragungsantworten',
-                why: 'Antworten bleiben in Zone B; das Unternehmen erhält nur Aggregate über Zone D.',
-              },
-              {
-                label: 'Wer teilgenommen hat',
-                why: 'Einladungen und Einwilligungen verwaltet die Marktforschung.',
-              },
-              {
-                label: 'Ergebnisse auf Personenebene',
-                why: 'Kein Rückfluss in CRM oder Marketing.',
-              },
-            ]}
+            items={['Befragungsantworten', 'Wer teilgenommen hat', 'Ergebnisse auf Personenebene']}
           />
         </div>
       </div>

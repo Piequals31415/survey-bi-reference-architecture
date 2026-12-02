@@ -47,10 +47,7 @@ export function ZoneD() {
 
   return (
     <div className="page">
-      <ZoneHeader
-        zone="d"
-        lead="Die BI-Analyse arbeitet ausschließlich mit Ausgaben nach dem Privacy Gate: Aggregate mit Konfidenzintervallen. Zellen unter der Mindestfallzahl sind unterdrückt, bevor sie Zone D erreichen."
-      />
+      <ZoneHeader zone="d" lead="Nur Aggregate nach dem Privacy Gate." />
       <div className="grid grid--kpi">
         {d.kpis.map((k) => (
           <KpiTile
@@ -79,7 +76,7 @@ export function ZoneD() {
       <div className="grid grid--2-1">
         <Card
           title={`Zufriedenheit nach ${rows.label} × ${cols.label}`}
-          subtitle={`Mittelwert (1–5) je Zelle · ${suppressedMain} von ${d.cells.length} Zellen unterdrückt`}
+          subtitle={`${suppressedMain}/${d.cells.length} unterdrückt`}
         >
           <HeatTable
             rows={rows.values}
@@ -92,26 +89,14 @@ export function ZoneD() {
         </Card>
         <div className="stack">
           <Callout tone="success" title="Export-Prüfung bestanden">
-            <p>
-              Keine personenbezogenen Spalten, keine veröffentlichte Zelle mit n &lt; {run.config.k}
-              .
-            </p>
+            <p>Keine Personenspalten, keine Zelle mit n &lt; {run.config.k}.</p>
           </Callout>
           <NotVisible
             zone="d"
             items={[
-              {
-                label: 'Einzeldatensätze und Pseudonyme',
-                why: 'Der Data Mart enthält nur Aggregate.',
-              },
-              {
-                label: `Zellen mit weniger als ${run.config.k} Fällen`,
-                why: 'Primär unterdrückt; ergänzende Zellen sekundär, damit nichts rückrechenbar ist.',
-              },
-              {
-                label: 'Imputations-Flags einzelner Fälle',
-                why: 'Verbleiben im Codebuch der Zone C.',
-              },
+              'Einzeldatensätze und Pseudonyme',
+              `Zellen mit n < ${run.config.k}`,
+              'Imputations-Flags',
             ]}
           />
         </div>
@@ -119,7 +104,7 @@ export function ZoneD() {
 
       <Card
         title={`Schätzer mit 95-%-Intervall je ${rows.label}`}
-        subtitle="Unterdrückte Zellen erscheinen ohne Wert"
+
         actions={
           <SegmentedControl
             label={cols.label}
@@ -158,7 +143,7 @@ export function ZoneD() {
 
       <Card
         title={`Detailtabelle × ${detailLabel}`}
-        subtitle={`Feinere Gliederung erhöht das Risiko: ${suppressedDetail} von ${d.detail.length} Zellen unterdrückt (k = ${run.config.k}, ${run.config.mode})`}
+        subtitle={`${suppressedDetail}/${d.detail.length} unterdrückt`}
         actions={
           <SegmentedControl
             label={detailLabel}

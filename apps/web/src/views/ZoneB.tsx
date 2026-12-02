@@ -12,15 +12,15 @@ export function ZoneB() {
     { label: 'Eingeladen', value: survey.invited },
     { label: 'Begonnen', value: survey.started },
     { label: 'Abgeschlossen', value: survey.completed },
-    { label: 'Gültig nach Qualitätsprüfung', value: survey.valid },
-    { label: 'Mit Verknüpfungseinwilligung', value: consent.linkage },
+    { label: 'Gültig', value: survey.valid },
+    { label: 'Verknüpfbar', value: consent.linkage },
   ];
 
   return (
     <div className="page">
       <ZoneHeader
         zone="b"
-        lead={`Die Marktforschung führt die Befragung „${survey.title}“ durch und verwaltet Einwilligungen. Sie sieht Antworten und Paradaten, aber keine Unternehmensdaten auf Personenebene.`}
+        lead={`„${survey.title}“ – Antworten und Einwilligungen, keine Unternehmensdaten.`}
       />
       <div className="grid grid--kpi">
         <KpiTile
@@ -35,27 +35,21 @@ export function ZoneB() {
           icon="clipboard"
           tone="accent"
           meter={survey.completed / survey.invited}
-          detail={`${fmtInt(survey.completed)} abgeschlossene Interviews`}
+          detail={`${fmtInt(survey.completed)} abgeschlossen`}
         />
-        <KpiTile
-          label="Ausgeschlossen"
-          value={fmtInt(q.excluded)}
-          icon="warning"
-          tone="warning"
-          detail="Speeder, Straightliner, Attention Checks"
-        />
+        <KpiTile label="Ausgeschlossen" value={fmtInt(q.excluded)} icon="warning" tone="warning" />
         <KpiTile
           label="Verknüpfungseinwilligung"
           value={fmtPct(consent.linkage / survey.valid)}
           icon="link"
           tone="violet"
           meter={consent.linkage / survey.valid}
-          detail={`${fmtInt(consent.linkage)} von ${fmtInt(survey.valid)} gültigen Fällen`}
+          detail={`${fmtInt(consent.linkage)} von ${fmtInt(survey.valid)}`}
         />
       </div>
 
       <div className="grid grid--2">
-        <Card title="Rücklauf je Woche" subtitle="Abgeschlossene Interviews in der Feldzeit">
+        <Card title="Rücklauf je Woche">
           <BarChart
             title="Abgeschlossene Interviews je Kalenderwoche"
             data={responsesByWeek.map((w) => ({
@@ -65,7 +59,7 @@ export function ZoneB() {
             }))}
           />
         </Card>
-        <Card title="Vom Einladen zur Analysebasis" subtitle="Jede Stufe reduziert die Fallzahl">
+        <Card title="Vom Einladen zur Analysebasis">
           <ol className="funnel">
             {funnel.map((f) => (
               <li key={f.label}>
@@ -92,9 +86,9 @@ export function ZoneB() {
             <dd>{fmtInt(q.speeders)}</dd>
             <dt>Straightliner</dt>
             <dd>{fmtInt(q.straightliners)}</dd>
-            <dt>Attention Check nicht bestanden</dt>
+            <dt>Attention Check</dt>
             <dd>{fmtInt(q.attentionFailed)}</dd>
-            <dt>Insgesamt ausgeschlossen</dt>
+            <dt>Ausgeschlossen</dt>
             <dd>{fmtInt(q.excluded)}</dd>
           </dl>
         </Card>
@@ -128,18 +122,9 @@ export function ZoneB() {
       <NotVisible
         zone="b"
         items={[
-          {
-            label: 'CRM-, ERP- und Shopdaten auf Personenebene',
-            why: 'Unternehmensdaten verlassen Zone A nur pseudonymisiert Richtung Treuhänder.',
-          },
-          {
-            label: 'Ergebnis des Record Linkage',
-            why: 'Welche Antwort zu welchem Kundendatensatz gehört, weiß nur Zone C.',
-          },
-          {
-            label: 'Kundennummern der Befragten',
-            why: 'Die Einladungsliste wird an der Quelle pseudonymisiert.',
-          },
+          'CRM-, ERP- und Shopdaten',
+          'Ergebnis des Record Linkage',
+          'Kundennummern der Befragten',
         ]}
       />
     </div>

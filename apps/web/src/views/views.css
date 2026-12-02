@@ -475,10 +475,6 @@
 .gate-controls__switch {
   margin-left: auto;
 }
-.gate-hint {
-  margin-top: var(--space-3);
-  font-size: var(--text-xs);
-}
 .heat-legend {
   margin-top: var(--space-3);
 }

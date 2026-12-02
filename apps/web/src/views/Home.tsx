@@ -17,11 +17,7 @@ export function Home() {
             Befragungs- und Unternehmensdaten verknüpfen –{' '}
             <span className="hero__accent">ohne Anonymität zu opfern.</span>
           </h1>
-          <p className="hero__lead">
-            Eine Datenplattform mit vier Vertrauenszonen: Identitäten, Antworten und Auswertung
-            bleiben getrennt. Verknüpft wird nur beim Treuhänder, ausgegeben nur über das Privacy
-            Gate.
-          </p>
+          <p className="hero__lead">Vier Vertrauenszonen, ein einziger Ausgang.</p>
           <div className="row hero__actions">
             <LinkButton variant="primary" href={href('/pipeline')} iconEnd="arrowRight">
               Pipeline durchlaufen
@@ -58,7 +54,6 @@ export function Home() {
 
       <div className="section-title">
         <h2>Zonenmodell</h2>
-        <p>Zone wählen, um die Sicht der jeweiligen Rolle zu öffnen</p>
       </div>
       <Card>
         <ZoneMap href={href} />
@@ -74,7 +69,6 @@ export function Home() {
             </Badge>
           }
         >
-          <p className="text-2">{tenant.description}</p>
           <dl className="tenant-facts">
             <div>
               <dt>Kund:innen</dt>
@@ -89,7 +83,7 @@ export function Home() {
               <dd className="num">{fmtInt(s.valid)}</dd>
             </div>
             <div>
-              <dt>Verknüpfungseinwilligung</dt>
+              <dt>Verknüpfbar</dt>
               <dd className="num">{fmtPct(tenant.zoneB.consent.linkage / s.valid, 0)}</dd>
             </div>
           </dl>
@@ -98,7 +92,6 @@ export function Home() {
 
       <div className="section-title">
         <h2>Verknüpfungsmodi</h2>
-        <p>Jedes Unternehmen wählt den Modus passend zur Einwilligungslage</p>
       </div>
       <div className="grid grid--3">
         <Card
@@ -109,10 +102,7 @@ export function Home() {
             </Badge>
           }
         >
-          <p className="text-2">
-            Verknüpfung über gemeinsame Dimensionen wie Region oder Tarif. Reguläre
-            Befragungseinwilligung genügt; ausgegeben werden Kennzahlen je Segment.
-          </p>
+          <p className="text-2">Kennzahlen je Segment, ohne Personenbezug.</p>
         </Card>
         <Card
           title="M2 · Pseudonymisiert"
@@ -122,16 +112,10 @@ export function Home() {
             </Badge>
           }
         >
-          <p className="text-2">
-            Record Linkage per HMAC beim Treuhänder – nur mit ausdrücklicher Einwilligung.
-            CRM-Merkmale verbessern Imputation und Gewichtung.
-          </p>
+          <p className="text-2">Pseudonym-Verknüpfung beim Treuhänder, nur mit Einwilligung.</p>
         </Card>
         <Card title="M3 · Synthetisch" actions={<Badge tone="neutral">Ausblick</Badge>}>
-          <p className="text-2">
-            Wie M2, anschließend synthetische Mikrodaten per multipler Imputation. Im Prototyp nicht
-            umgesetzt.
-          </p>
+          <p className="text-2">Synthetische Mikrodaten – nicht umgesetzt.</p>
         </Card>
       </div>
     </div>

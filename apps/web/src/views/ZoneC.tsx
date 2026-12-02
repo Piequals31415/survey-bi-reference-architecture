@@ -55,17 +55,14 @@ export function ZoneC() {
 
   return (
     <div className="page">
-      <ZoneHeader
-        zone="c"
-        lead="Der Treuhänder verknüpft pseudonymisierte Daten, wendet die Survey-Methodik an und prüft jede Ausgabe im Privacy Gate. Er sieht Pseudonyme und Antworten – aber nie Klaridentitäten."
-      />
+      <ZoneHeader zone="c" lead="Verknüpft Pseudonyme, prüft jede Ausgabe." />
       <div className="grid grid--kpi">
         <KpiTile
           label="Gültige Einwilligungen"
           value={fmtInt(c.consentRegister.valid)}
           icon="check"
           tone="success"
-          detail={`${c.consentRegister.withdrawn} Widerrufe vor dem Lauf angewendet`}
+          detail={`${c.consentRegister.withdrawn} Widerrufe`}
         />
         {m2 ? (
           <KpiTile
@@ -74,16 +71,10 @@ export function ZoneC() {
             icon="link"
             tone="violet"
             meter={c.linkage.matchRate ?? 0}
-            detail={`${fmtInt(c.linkage.matched)} von ${fmtInt(c.linkage.candidates)} Pseudonymen`}
+            detail={`${fmtInt(c.linkage.matched)} von ${fmtInt(c.linkage.candidates)}`}
           />
         ) : (
-          <KpiTile
-            label="Verknüpfung"
-            value="Aggregat"
-            icon="link"
-            tone="violet"
-            detail="M1: keine Verknüpfung auf Personenebene"
-          />
+          <KpiTile label="Verknüpfung" value="Aggregat" icon="link" tone="violet" detail="M1" />
         )}
         <KpiTile
           label="Imputierte Werte"
@@ -132,10 +123,9 @@ export function ZoneC() {
                   <Callout tone="info" title="Consent-Gate (Stufe 4)">
                     <p>
                       {m2
-                        ? `Im Modus ${run.config.mode} werden nur Fälle mit ausdrücklicher Verknüpfungseinwilligung verknüpft (${fmtInt(c.consentRegister.linkageConsent)} Fälle).`
-                        : 'Im Modus M1 genügt die reguläre Befragungseinwilligung, weil nicht auf Personenebene verknüpft wird.'}
+                        ? `Nur Fälle mit Verknüpfungseinwilligung (${fmtInt(c.consentRegister.linkageConsent)}).`
+                        : 'Befragungseinwilligung genügt.'}
                     </p>
-                    <p>Ein Widerruf entfernt die Daten vor dem nächsten Lauf.</p>
                   </Callout>
                 </div>
               ),
@@ -173,8 +163,7 @@ export function ZoneC() {
                     >
                       <p>
                         χ² = {fmtNum(c.missing.littleMcar.chi2, 1)}, df = {c.missing.littleMcar.df}.
-                        MCAR ist unplausibel; dokumentierte Annahme:{' '}
-                        <strong>{c.missing.assumption}</strong>.
+                        Annahme: <strong>{c.missing.assumption}</strong>.
                       </p>
                     </Callout>
                   </div>
@@ -207,9 +196,7 @@ export function ZoneC() {
                       ))}
                     </div>
                     <p className="text-2" style={{ fontSize: 'var(--text-sm)' }}>
-                      {m2
-                        ? 'Violett: CRM-Hilfsvariablen, nur in M2 verfügbar – sie machen die MAR-Annahme plausibler.'
-                        : 'In M1 stehen nur Befragungsvariablen und Paradaten als Hilfsvariablen zur Verfügung.'}
+                      {m2 ? 'Violett = CRM-Variable (nur M2)' : 'Nur Befragungsvariablen'}
                     </p>
                   </div>
                   <div className="stack">
@@ -291,20 +278,7 @@ export function ZoneC() {
 
       <NotVisible
         zone="c"
-        items={[
-          {
-            label: 'Klaridentitäten',
-            why: 'Namen, Adressen, E-Mail und Bankdaten verbleiben in Zone A; der Treuhänder sieht nur Pseudonyme.',
-          },
-          {
-            label: 'Fälle ohne Einwilligung',
-            why: 'Das Consent-Gate filtert sie vor jeder Verknüpfung heraus.',
-          },
-          {
-            label: 'Ausgang ohne Privacy Gate',
-            why: 'Es gibt keinen zweiten Weg aus Zone C.',
-          },
-        ]}
+        items={['Klaridentitäten', 'Fälle ohne Einwilligung', 'Ausgang ohne Privacy Gate']}
       />
     </div>
   );

@@ -97,11 +97,10 @@ export function ZoneMap({ href, current, compact }: ZoneMapProps) {
       </div>
       <div className="zmap__rules">
         <span className="zmap__rule zmap__rule--no">
-          <Icon name="x" size={16} /> Kein Rückfluss auf Personenebene von D nach A
+          <Icon name="x" size={16} /> Kein Rückfluss D → A
         </span>
         <span className="zmap__rule">
-          <Icon name="log" size={16} /> Governance: Konfiguration · Codebuch · Lineage & Audit-Log ·
-          Löschfristen
+          <Icon name="log" size={16} /> Audit-Log · Lineage · Löschfristen
         </span>
       </div>
     </figure>
