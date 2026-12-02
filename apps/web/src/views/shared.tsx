@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Card, Icon, type IconName } from '../design/components';
 import type { ZoneId } from '../app/routes';
 import { ZONES } from '../app/routes';
-import { Guide } from '../guide/Guide';
 import { fmtInt, fmtNum } from '../lib/format';
 
 interface PageHeaderProps {
@@ -68,8 +67,7 @@ export function NotVisible({ items, zone }: { items: string[]; zone: ZoneId }) {
       }
       aria-label={`Zone ${ZONES[zone].letter}: nicht sichtbar`}
     >
-      <Guide id="zone.notVisible" />
-      <ul className="list-plain not-visible__list">
+      <ul data-tour="zone.notVisible" className="list-plain not-visible__list">
         {items.map((i) => (
           <li key={i}>
             <span className="not-visible__label">

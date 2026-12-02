@@ -11,7 +11,6 @@ import { useAppState, useHref } from '../app/state';
 import type { FieldMapping, FieldRole, FieldTreatment } from '../data/types';
 import { fmtInt } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
-import { Guide } from '../guide/Guide';
 
 const ROLE: Record<FieldRole, { label: string; tone: Tone }> = {
   identifier: { label: 'Identifikator', tone: 'danger' },
@@ -45,8 +44,7 @@ export function ZoneA() {
           </LinkButton>
         }
       />
-      <Guide id="zoneA.kpis" />
-      <div className="grid grid--kpi">
+      <div data-tour="zoneA.kpis" className="grid grid--kpi">
         <KpiTile
           label="Quellsysteme"
           value={sources.length}
@@ -71,8 +69,7 @@ export function ZoneA() {
         />
       </div>
 
-      <Guide id="zoneA.fields" />
-      <div className="grid grid--2-1">
+      <div data-tour="zoneA.fields" className="grid grid--2-1">
         <Card
           title="Feldzuordnung und Kennzeichnung"
 
@@ -122,8 +119,7 @@ export function ZoneA() {
               ]}
             />
           </Card>
-          <Guide id="zoneA.hmac" />
-          <Callout tone="violet" title="Pseudonymisierung an der Quelle">
+          <Callout data-tour="zoneA.hmac" tone="violet" title="Pseudonymisierung an der Quelle">
             <p>HMAC-Schlüssel liegt beim Treuhänder.</p>
           </Callout>
           <NotVisible

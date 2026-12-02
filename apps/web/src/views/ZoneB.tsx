@@ -4,7 +4,6 @@ import { useDemoSources } from '../connect/DemoSources';
 import { BarChart } from '../charts/BarChart';
 import { fmtDate, fmtInt, fmtPct } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
-import { Guide } from '../guide/Guide';
 
 export function ZoneB() {
   const { tenant, run } = useAppState();
@@ -36,8 +35,7 @@ export function ZoneB() {
           <p>{demo.map((s) => s.label).join(' · ')}</p>
         </Callout>
       )}
-      <Guide id="zoneB.kpis" />
-      <div className="grid grid--kpi">
+      <div data-tour="zoneB.kpis" className="grid grid--kpi">
         <KpiTile
           label="Eingeladen"
           value={fmtInt(survey.invited)}
@@ -63,8 +61,7 @@ export function ZoneB() {
         />
       </div>
 
-      <Guide id="zoneB.funnel" />
-      <div className="grid grid--2">
+      <div data-tour="zoneB.funnel" className="grid grid--2">
         <Card title="Rücklauf je Woche">
           <BarChart
             title="Abgeschlossene Interviews je Kalenderwoche"
@@ -95,8 +92,7 @@ export function ZoneB() {
         </Card>
       </div>
 
-      <Guide id="zoneB.quality" />
-      <div className="grid grid--3">
+      <div data-tour="zoneB.quality" className="grid grid--3">
         <Card title="Qualitätsindikatoren" subtitle="Stufe 2 · Validierung">
           <dl className="dl">
             <dt>Speeder</dt>

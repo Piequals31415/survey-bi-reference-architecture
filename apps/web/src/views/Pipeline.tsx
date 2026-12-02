@@ -3,7 +3,6 @@ import { useAppState } from '../app/state';
 import type { Stage } from '../data/types';
 import { fmtInt, fmtMs } from '../lib/format';
 import { PageHeader } from './shared';
-import { Guide } from '../guide/Guide';
 
 function zoneClass(zone: string) {
   if (zone.includes('→')) return 'zone-ac';
@@ -44,8 +43,7 @@ export function Pipeline() {
         }
       />
 
-      <Guide id="pipeline.steps" />
-      <div className="pipeline">
+      <div data-tour="pipeline.steps" className="pipeline">
         <nav className="pipeline__steps" aria-label="Pipeline-Stufen">
           {GROUPS.map((g) => (
             <div key={g.label} className="pipeline__group">
@@ -92,8 +90,7 @@ export function Pipeline() {
           }
           aria-live="polite"
         >
-          <Guide id="pipeline.detail" />
-          <div className="flowcount">
+          <div data-tour="pipeline.detail" className="flowcount">
             <div>
               <span className="flowcount__label">Eingang</span>
               <span className="flowcount__value num">{fmtInt(stage.rowsIn)}</span>

@@ -16,11 +16,12 @@ interface CalloutProps {
   title?: ReactNode;
   icon?: IconName;
   children?: ReactNode;
+  'data-tour'?: string;
 }
 
-export function Callout({ tone = 'info', title, icon, children }: CalloutProps) {
+export function Callout({ tone = 'info', title, icon, children, 'data-tour': tour }: CalloutProps) {
   return (
-    <div className={`callout callout--${tone}`} role="note">
+    <div className={`callout callout--${tone}`} role="note" data-tour={tour}>
       <Icon name={icon ?? icons[tone]} size={20} className="callout__icon" />
       <div className="callout__content">
         {title && <p className="callout__title">{title}</p>}

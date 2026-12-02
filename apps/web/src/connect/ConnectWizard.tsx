@@ -1,7 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Badge, Button, Callout, Card, DataTable, Icon, LinkButton } from '../design/components';
 import { useHref } from '../app/state';
-import { Guide } from '../guide/Guide';
 import { fmtInt } from '../lib/format';
 import { useDemoSources } from './DemoSources';
 import type { Connector, MappingRow, SourceObject } from './types';
@@ -71,8 +70,7 @@ export function ConnectWizard({ zone, connectors, targetLabel, checks }: Props) 
 
   return (
     <div className="stack">
-      <Guide id="connect.wizard" />
-      <ol className="wizard__steps" aria-label="Schritte">
+      <ol data-tour="connect.wizard" className="wizard__steps" aria-label="Schritte">
         {STEPS.map((label, i) => (
           <li
             key={label}

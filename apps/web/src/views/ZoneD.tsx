@@ -5,7 +5,6 @@ import type { Cell, Kpi } from '../data/types';
 import { CiPlot } from '../charts/CiPlot';
 import { fmtInt, fmtNum, fmtPct } from '../lib/format';
 import { HeatLegend, HeatTable, NotVisible, ZoneHeader, type HeatCell } from './shared';
-import { Guide } from '../guide/Guide';
 
 const KPI_ICON: Record<string, IconName> = {
   satisfaction_mean: 'chart',
@@ -49,8 +48,7 @@ export function ZoneD() {
   return (
     <div className="page">
       <ZoneHeader zone="d" lead="Nur Aggregate nach dem Privacy Gate." />
-      <Guide id="zoneD.kpis" />
-      <div className="grid grid--kpi">
+      <div data-tour="zoneD.kpis" className="grid grid--kpi">
         {d.kpis.map((k) => (
           <KpiTile
             key={k.id}
@@ -75,8 +73,7 @@ export function ZoneD() {
         ))}
       </div>
 
-      <Guide id="zoneD.heat" />
-      <div className="grid grid--2-1">
+      <div data-tour="zoneD.heat" className="grid grid--2-1">
         <Card
           title={`Zufriedenheit nach ${rows.label} × ${cols.label}`}
           subtitle={`${suppressedMain}/${d.cells.length} unterdrückt`}
@@ -105,8 +102,8 @@ export function ZoneD() {
         </div>
       </div>
 
-      <Guide id="zoneD.ci" />
       <Card
+        data-tour="zoneD.ci"
         title={`Schätzer mit 95-%-Intervall je ${rows.label}`}
 
         actions={
@@ -145,8 +142,8 @@ export function ZoneD() {
         />
       </Card>
 
-      <Guide id="zoneD.detail" />
       <Card
+        data-tour="zoneD.detail"
         title={`Detailtabelle × ${detailLabel}`}
         subtitle={`${suppressedDetail}/${d.detail.length} unterdrückt`}
         actions={

@@ -25,6 +25,8 @@ const paths = {
   info: 'M12 8h.01M11 12h1v5h1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
   warning: 'M12 3 2 20h20L12 3zM12 10v4M12 17h.01',
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
+  arrowLeft: 'M19 12H5m6-6-6 6 6 6',
+  play: 'M7 4.5v15l12-7.5z',
   chevronDown: 'M6 9l6 6 6-6',
   chevronRight: 'M9 6l6 6-6 6',
   database:

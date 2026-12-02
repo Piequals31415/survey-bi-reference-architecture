@@ -6,7 +6,6 @@ import { CiPlot } from '../charts/CiPlot';
 import { GroupedBarChart } from '../charts/GroupedBarChart';
 import { fmtInt, fmtNum, fmtPct, fmtSigned } from '../lib/format';
 import { PageHeader } from './shared';
-import { Guide } from '../guide/Guide';
 
 const METHODS: EvalMethod[] = ['CC', 'Hot-Deck', 'MICE ohne CRM', 'MICE mit CRM'];
 const METHOD_COLOR: Record<EvalMethod, string> = {
@@ -58,8 +57,7 @@ export function Evaluation() {
       <div className="section-title">
         <h2>Block A · Schätzgüte</h2>
       </div>
-      <Guide id="eval.blockA" />
-      <div className="row eval-filters">
+      <div data-tour="eval.blockA" className="row eval-filters">
         <SegmentedControl
           label="Missing-Mechanismus"
           value={mech}
@@ -137,9 +135,8 @@ export function Evaluation() {
       <div className="section-title">
         <h2>Block B · Geheimhaltung</h2>
       </div>
-      <Guide id="eval.blockB" />
 
-      <div className="row eval-filters">
+      <div data-tour="eval.blockB" className="row eval-filters">
         <SegmentedControl
           label="Modus für Offenlegung"
           value={mode}
