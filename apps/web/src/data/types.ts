@@ -154,7 +154,8 @@ export interface Tenant {
   name: string;
   industry: string;
   description: string;
-  dimensions: { rows: Dimension; cols: Dimension };
+  /** `detail` since 1.1: third dimension of the detail table (missing = age group). */
+  dimensions: { rows: Dimension; cols: Dimension; detail?: Dimension };
   zoneA: { customers: number; sources: SourceSystem[]; fields: FieldMapping[] };
   zoneB: {
     survey: {
@@ -212,6 +213,8 @@ export interface DemoData {
     generatedAt: string;
     source: 'example' | 'pipeline';
     generator: string;
+    /** Since 1.1: origin of the evaluation block; missing = `source`. */
+    evaluationSource?: 'example' | 'pipeline';
   };
   tenants: Tenant[];
   evaluation: {

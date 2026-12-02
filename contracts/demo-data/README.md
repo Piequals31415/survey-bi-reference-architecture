@@ -4,7 +4,7 @@ Das Web-Frontend ([apps/web](../../apps/web/README.md)) liest genau ein JSON-Dok
 
 | Datei | Inhalt |
 |---|---|
-| `demo-data.schema.json` | Schema, Version 1.x |
+| `demo-data.schema.json` | Schema, Version 1.x (aktuell 1.1.0) |
 | `example/demo-data.json` | Beispieldaten nach dem Schema |
 | `scripts/generate-example.mjs` | Erzeugt die Beispieldaten deterministisch (`node scripts/generate-example.mjs`) |
 
@@ -27,6 +27,13 @@ evaluation  Block A (Schätzgüte), Block B (Geheimhaltung), Hypothesen H1–H6
 - **Zone A enthält keine Klardatensätze**, nur Schema, Feldeinstufung und Kennzahlen.
 - `meta.source = "example"` kennzeichnet illustrative Werte; die Oberfläche weist dann darauf hin.
 
+## Versionen
+
+| Version | Änderung |
+|---|---|
+| 1.0.0 | Erste Fassung (#19) |
+| 1.1.0 | Optional `meta.evaluationSource` (Herkunft des Evaluationsblocks) und `tenant.dimensions.detail` (dritte Dimension der Detailtabelle, `cell.ageGroup` trägt deren Wert; fehlt sie, gilt die Altersgruppe). Abwärtskompatibel (#18) |
+
 ## Beispieldaten und echter Export
 
-Die Beispieldaten orientieren sich an den Kategorien des Simulators und am [Evaluationsdesign](../../docs/EVALUATIONSDESIGN.md), stammen aber nicht aus einem Pipeline-Lauf. Die Demo-Pipeline (#18) erzeugt das Paket später mit `methods-core` nach genau diesem Schema und setzt `meta.source = "pipeline"`. Die Tests in `apps/web` validieren das eingebundene Paket gegen das Schema.
+Die Beispieldaten orientieren sich an den Kategorien des Simulators und am [Evaluationsdesign](../../docs/EVALUATIONSDESIGN.md), stammen aber nicht aus einem Pipeline-Lauf. Der echte Export kommt aus [demo-export](../../services/methods/packages/demo-export/README.md): Er führt die Pipeline mit `methods-core` aus, setzt `meta.source = "pipeline"`, validiert gegen dieses Schema und schreibt nach `apps/web/public/data/demo-data.json`. Die Tests in `apps/web` validieren das eingebundene Paket gegen das Schema.
