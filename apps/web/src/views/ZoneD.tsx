@@ -32,9 +32,14 @@ export function ZoneD() {
   const { tenant, run } = useAppState();
   const { rows, cols } = tenant.dimensions;
   const d = run.zoneD;
-  const ages = [...new Set(d.detail.map((c) => c.ageGroup!))];
-  const [age, setAge] = useState(ages[0]);
-  const [col, setCol] = useState(cols.values[0]);
+  // Third dimension of the detail table; packages before schema 1.1 only know age groups.
+  const detailLabel = tenant.dimensions.detail?.label ?? 'Altersgruppe';
+  const ages = tenant.dimensions.detail?.values ?? [...new Set(d.detail.map((c) => c.ageGroup!))];
+  const [ageChoice, setAge] = useState(ages[0]);
+  const [colChoice, setCol] = useState(cols.values[0]);
+  // Switching the tenant changes the categories; fall back to the first one.
+  const age = ages.includes(ageChoice) ? ageChoice : ages[0];
+  const col = cols.values.includes(colChoice) ? colChoice : cols.values[0];
   const detail = d.detail.filter((c) => c.ageGroup === age);
   const suppressedMain = d.cells.filter((c) => c.suppressed).length;
   const suppressedDetail = d.detail.filter((c) => c.suppressed).length;
@@ -158,11 +163,11 @@ export function ZoneD() {
       </Card>
 
       <Card
-        title={`Detailtabelle × Altersgruppe`}
+        title={`Detailtabelle × ${detailLabel}`}
         subtitle={`Feinere Gliederung erhöht das Risiko: ${suppressedDetail} von ${d.detail.length} Zellen unterdrückt (k = ${run.config.k}, ${run.config.mode})`}
         actions={
           <SegmentedControl
-            label="Altersgruppe"
+            label={detailLabel}
             hideLabel
             value={age}
             options={ages.map((a) => ({ value: a, label: a }))}
@@ -175,7 +180,7 @@ export function ZoneD() {
           cols={cols.values}
           cells={detail.map(toHeat)}
           rowLabel={rows.label}
-          caption={`Detailtabelle für Altersgruppe ${age}`}
+          caption={`Detailtabelle für ${detailLabel} ${age}`}
         />
         <HeatLegend />
       </Card>
