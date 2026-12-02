@@ -1,6 +1,6 @@
 import { Badge, Card, LinkButton } from '../design/components';
 import { useAppState, useHref } from '../app/state';
-import { ZoneMap } from '../charts/ZoneMap';
+import { ArchitectureDiagram } from '../charts/ArchitectureDiagram';
 import { fmtInt, fmtPct } from '../lib/format';
 
 export function Home() {
@@ -53,10 +53,10 @@ export function Home() {
       </section>
 
       <div className="section-title">
-        <h2>Zonenmodell</h2>
+        <h2>Architektur</h2>
       </div>
       <Card>
-        <ZoneMap href={href} />
+        <ArchitectureDiagram href={href} />
       </Card>
 
       <div>
