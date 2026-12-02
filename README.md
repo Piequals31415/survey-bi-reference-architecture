@@ -12,6 +12,15 @@ Methodisch folgt die Arbeit dem Ansatz der **Design Science Research**: Die Refe
 
 Die Architektur ist in [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md) beschrieben, die Umsetzung der Vertrauenszonen in der Datenbank in [docs/DATENBANK.md](docs/DATENBANK.md). Der Leitfaden für das Experteninterview liegt in [docs/interviews/LEITFADEN_SOLUTION_ARCHITEKT.md](docs/interviews/LEITFADEN_SOLUTION_ARCHITEKT.md), eine vereinfachte Abbildung der Architektur in [docs/abbildungen/](docs/abbildungen/).
 
+## PoC ansehen
+
+Ohne Installation, direkt im Browser:
+
+- **Online:** <https://piequals31415.github.io/survey-bi-reference-architecture/>
+- **Offline:** [`survey-bi-poc.html`](https://github.com/Piequals31415/survey-bi-reference-architecture/releases/latest/download/survey-bi-poc.html) herunterladen und per Doppelklick öffnen – alles ist in der einen Datei enthalten, eine Internetverbindung ist nicht nötig. Das [Release](https://github.com/Piequals31415/survey-bi-reference-architecture/releases/latest) enthält zusätzlich ein ZIP mit der Seite als Ordner (`index.html` öffnen).
+
+Die [Kurzanleitung](docs/KURZANLEITUNG.md) beschreibt die Bedienung auf einer Seite.
+
 ## Status
 
 Frühe Projektphase. Die Weboberfläche ([apps/web](apps/web/README.md)) ist als statischer Prototyp mit Beispieldaten nutzbar; die Datenbasis folgt aus der Demo-Pipeline.
@@ -48,6 +57,16 @@ cd apps/web
 npm install
 npm run dev
 ```
+
+`npm run build` erzeugt die Seite in `dist/`, `npm run build:single` die Einzeldatei `dist-single/survey-bi-poc.html`.
+
+### Automatisierung
+
+| Workflow | Auslöser | Ergebnis |
+|---|---|---|
+| CI | Pull Request, `main` | Python-Tests und Ruff, Web-Lint, Vitest, Build und Einzeldatei |
+| Pages | `main` | Deployment auf GitHub Pages |
+| Release | Tag `v*` | Release mit `survey-bi-poc.html` und `survey-bi-poc-<version>.zip` |
 
 ## Konventionen
 
