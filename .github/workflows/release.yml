@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Demo-Export (falls vorhanden)
+        run: .github/scripts/demo-export.sh
+      - name: Bauen
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+          npm run build:single
+      - name: Release-Dateien zusammenstellen
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          name="survey-bi-poc-${VERSION}"
+          mkdir -p "out/$name"
+          cp -r apps/web/dist/. "out/$name/"
+          cp apps/web/dist-single/survey-bi-poc.html "out/$name/"
+          cp docs/KURZANLEITUNG.md "out/$name/KURZANLEITUNG.md"
+          cp apps/web/dist-single/survey-bi-poc.html out/survey-bi-poc.html
+          (cd out && zip -qr "$name.zip" "$name")
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" \
+            "out/survey-bi-poc.html" "out/survey-bi-poc-${VERSION}.zip" \
+            --title "PoC $VERSION" \
+            --notes "Ohne Installation ansehen: **survey-bi-poc.html** herunterladen und per Doppelklick öffnen (funktioniert offline). Online: https://piequals31415.github.io/survey-bi-reference-architecture/ – Details in KURZANLEITUNG.md im ZIP."
