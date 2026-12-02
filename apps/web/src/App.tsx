@@ -3,6 +3,7 @@ import { Layout } from './app/Layout';
 import { AppStateProvider, useAppState } from './app/state';
 import { NAV } from './app/routes';
 import { useTheme } from './app/theme';
+import { GuideProvider } from './guide/GuideContext';
 import type { DemoData } from './data/types';
 import { Evaluation } from './views/Evaluation';
 import { Gate } from './views/Gate';
@@ -42,9 +43,11 @@ export function App({ data }: { data: DemoData }) {
   const theme = useTheme();
   return (
     <AppStateProvider data={data}>
-      <Layout theme={theme.preference} onTheme={theme.setPreference}>
-        <Routes />
-      </Layout>
+      <GuideProvider>
+        <Layout theme={theme.preference} onTheme={theme.setPreference}>
+          <Routes />
+        </Layout>
+      </GuideProvider>
     </AppStateProvider>
   );
 }

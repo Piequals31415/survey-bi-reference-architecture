@@ -28,6 +28,10 @@ npm run demo-data      # Beispieldaten neu erzeugen
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 
+## Guide-Modus
+
+Die Ansichten sind bewusst knapp beschriftet. Der Schalter **Guide** in der Kopfzeile blendet Erklärungen zu allen Bereichen ein (gestrichelte Hinweise, plus eine Einführung unter der Kopfzeile). Die Texte stehen zentral in `src/guide/content.ts`; der Zustand bleibt im Browser gespeichert (`localStorage`, Standard: aus).
+
 ## Auslieferung ohne Server
 
 - **Hash-Routing** und `base: './'`: Die Seite funktioniert unter jedem Unterpfad, z. B. GitHub Pages.

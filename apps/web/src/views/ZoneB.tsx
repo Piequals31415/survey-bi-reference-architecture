@@ -3,6 +3,7 @@ import { useAppState } from '../app/state';
 import { BarChart } from '../charts/BarChart';
 import { fmtDate, fmtInt, fmtPct } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
+import { Guide } from '../guide/Guide';
 
 export function ZoneB() {
   const { tenant, run } = useAppState();
@@ -22,6 +23,7 @@ export function ZoneB() {
         zone="b"
         lead={`„${survey.title}“ – Antworten und Einwilligungen, keine Unternehmensdaten.`}
       />
+      <Guide id="zoneB.kpis" />
       <div className="grid grid--kpi">
         <KpiTile
           label="Eingeladen"
@@ -48,6 +50,7 @@ export function ZoneB() {
         />
       </div>
 
+      <Guide id="zoneB.funnel" />
       <div className="grid grid--2">
         <Card title="Rücklauf je Woche">
           <BarChart
@@ -79,6 +82,7 @@ export function ZoneB() {
         </Card>
       </div>
 
+      <Guide id="zoneB.quality" />
       <div className="grid grid--3">
         <Card title="Qualitätsindikatoren" subtitle="Stufe 2 · Validierung">
           <dl className="dl">
