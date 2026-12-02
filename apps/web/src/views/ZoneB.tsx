@@ -1,5 +1,6 @@
-import { Card, DataTable, KpiTile } from '../design/components';
-import { useAppState } from '../app/state';
+import { Callout, Card, DataTable, KpiTile, LinkButton } from '../design/components';
+import { useAppState, useHref } from '../app/state';
+import { useDemoSources } from '../connect/DemoSources';
 import { BarChart } from '../charts/BarChart';
 import { fmtDate, fmtInt, fmtPct } from '../lib/format';
 import { NotVisible, ZoneHeader } from './shared';
@@ -9,6 +10,8 @@ export function ZoneB() {
   const { tenant, run } = useAppState();
   const { survey, responsesByWeek, consent, consentTexts, items } = tenant.zoneB;
   const q = run.zoneB.quality;
+  const href = useHref();
+  const demo = useDemoSources().sources.filter((s) => s.zone === 'b');
   const funnel = [
     { label: 'Eingeladen', value: survey.invited },
     { label: 'Begonnen', value: survey.started },
@@ -22,7 +25,17 @@ export function ZoneB() {
       <ZoneHeader
         zone="b"
         lead={`„${survey.title}“ – Antworten und Einwilligungen, keine Unternehmensdaten.`}
+        aside={
+          <LinkButton href={href('/connect/survey')} icon="plug" size="sm">
+            Umfrage-Tool anbinden
+          </LinkButton>
+        }
       />
+      {demo.length > 0 && (
+        <Callout tone="violet" icon="plug" title="Angebundene Umfrage-Tools (Demo)">
+          <p>{demo.map((s) => s.label).join(' · ')}</p>
+        </Callout>
+      )}
       <Guide id="zoneB.kpis" />
       <div className="grid grid--kpi">
         <KpiTile

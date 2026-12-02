@@ -95,3 +95,44 @@ describe('ERP connector demo', () => {
     );
   });
 });
+
+describe('survey connector demo', () => {
+  it('maps questions and adds the tool to the survey zone', () => {
+    render(<App data={demoData} />);
+    go('#/connect/survey');
+    click(screen.getByRole('radio', { name: /LimeSurvey/ }));
+    click(button('Weiter'));
+    expect(screen.getByLabelText('Passwort')).toHaveAttribute('type', 'password');
+    click(button('Weiter'));
+
+    // Question/field mapping with detected scales; free text stays in zone B, IP is dropped.
+    expect(screen.getByText('G1Q01 Gesamtzufriedenheit')).toBeInTheDocument();
+    expect(screen.getByText('Skala 0–10')).toBeInTheDocument();
+    expect(screen.getByText('bleibt in Zone B')).toBeInTheDocument();
+    expect(screen.getByText('wird verworfen')).toBeInTheDocument();
+    click(screen.getByRole('checkbox', { name: /Metadaten/ }));
+    expect(screen.queryByText('interviewtime')).not.toBeInTheDocument();
+
+    click(button('Verbinden'));
+    expect(screen.queryByText(/pseudonymisieren/)).not.toBeInTheDocument();
+    for (let i = 0; i < 4; i++) act(() => vi.advanceTimersByTime(CHECK_MS));
+    expect(screen.getByText('LimeSurvey verbunden (Demo)')).toBeInTheDocument();
+
+    go('#/');
+    const zoneB = screen.getByRole('link', { name: /^Zone B:/ });
+    expect(within(zoneB).getByText('LimeSurvey')).toBeInTheDocument();
+    expect(within(zoneB).getByText('Demo')).toBeInTheDocument();
+
+    go('#/zone/b');
+    expect(screen.getByText('Angebundene Umfrage-Tools (Demo)')).toBeInTheDocument();
+  });
+
+  it('is reachable from zone B', () => {
+    render(<App data={demoData} />);
+    go('#/zone/b');
+    expect(screen.getByRole('link', { name: 'Umfrage-Tool anbinden' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#/connect/survey'),
+    );
+  });
+});

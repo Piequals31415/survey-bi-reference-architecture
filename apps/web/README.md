@@ -26,12 +26,13 @@ npm run demo-data      # Beispieldaten neu erzeugen
 | `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
 | `#/evaluation`          | Ergebnisse der Simulation (Schätzgüte, Geheimhaltung)                                                                                |
 | `#/connect/erp`         | Demo: Anbindung einer ERP-/CRM-Quelle (SAP, Salesforce, Dynamics, Odoo) – ohne echte Verbindung                                      |
+| `#/connect/survey`      | Demo: Anbindung eines Umfrage-Tools (Qualtrics, LimeSurvey, Google Forms, SurveyMonkey) mit Fragen-Mapping                           |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 
 ## Quellen anbinden (Demo)
 
-Ein Assistent zeigt, wie eine neue Quelle angebunden würde: System wählen, Zugangsdaten (vorbelegte Demo-Werte), Mapping-Vorschau, simulierte Prüfungen. Es wird nichts kontaktiert oder übertragen. Verbundene Demo-Quellen erscheinen gestrichelt mit „Demo“-Tag in der Architektur der Startseite und lassen sich wieder entfernen; gespeichert wird nur diese Liste im Browser (`localStorage`). Kataloge: `src/connect/erp.ts`.
+Ein Assistent zeigt, wie eine neue Quelle angebunden würde: System wählen, Zugangsdaten (vorbelegte Demo-Werte), Mapping-Vorschau, simulierte Prüfungen. Es wird nichts kontaktiert oder übertragen. Verbundene Demo-Quellen erscheinen gestrichelt mit „Demo“-Tag in der Architektur der Startseite und lassen sich wieder entfernen; gespeichert wird nur diese Liste im Browser (`localStorage`). Das gilt für ERP-/CRM-Quellen (Zone A) und Umfrage-Tools (Zone B, mit Fragen- und Feld-Mapping inkl. erkannter Skalen). Kataloge: `src/connect/erp.ts`, `src/connect/survey.ts`.
 
 ## Guide-Modus
 

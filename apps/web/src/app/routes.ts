@@ -20,6 +20,7 @@ export const NAV: NavItem[] = [
   { path: '/gate', label: 'Privacy Gate', icon: 'filter', group: 'process' },
   { path: '/evaluation', label: 'Evaluation', icon: 'flask', group: 'process' },
   { path: '/connect/erp', label: 'ERP / CRM', icon: 'plug', group: 'connect' },
+  { path: '/connect/survey', label: 'Umfrage-Tools', icon: 'clipboard', group: 'connect' },
 ];
 
 export const GROUP_LABELS: Record<NavItem['group'], string> = {
