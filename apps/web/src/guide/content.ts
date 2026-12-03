@@ -2,7 +2,7 @@
 export const GUIDE = {
   shell: {
     title: 'So funktioniert die Demo',
-    text: 'Oben wählst du Mandant, Verknüpfungsmodus (M1 Aggregat, M2 Pseudonym) und die Mindestfallzahl k – alle Seiten zeigen diesen Lauf. Links findest du die vier Rollen (Zonen A–D) und die Verarbeitung.',
+    text: 'Oben wählst du Mandant und Verknüpfungsmodus (M1 Aggregat, M2 Pseudonym), die Mindestfallzahl k auf der Seite Privacy Gate – alle Seiten zeigen diesen Lauf. Links findest du die vier Rollen (Zonen A–D) und die Verarbeitung.',
   },
   'home.arch': {
     title: 'Architektur',
