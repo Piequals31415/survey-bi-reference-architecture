@@ -24,10 +24,9 @@ export function Home() {
     <div className="page">
       <section className="hero">
         <div className="hero__content">
-          <p className="hero__eyebrow">Survey-BI · Demo</p>
+          <p className="hero__eyebrow">Demo</p>
           <h1 className="hero__title">
-            Befragungs- und Unternehmensdaten verknüpfen –{' '}
-            <span className="hero__accent">ohne Anonymität zu opfern.</span>
+            Survey-BI <span className="hero__accent">Prototyp einer Datenplattform</span>
           </h1>
           <p className="hero__lead">Vier Vertrauenszonen, ein einziger Ausgang.</p>
           <div className="row hero__actions">
