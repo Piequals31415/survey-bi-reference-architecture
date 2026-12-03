@@ -494,3 +494,102 @@
 .heat td {
   min-width: 64px;
 }
+
+/* ---------- Architecture, phone version (#45) ---------- */
+.arch-stack {
+  gap: var(--space-2);
+}
+.arch-stack__zone {
+  --z: var(--zone-g);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--z) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--z) 8%, var(--color-surface));
+  color: var(--color-text);
+  text-decoration: none;
+}
+.arch-stack__zone--a {
+  --z: var(--zone-a);
+}
+.arch-stack__zone--b {
+  --z: var(--zone-b);
+}
+.arch-stack__zone--c {
+  --z: var(--zone-c);
+}
+.arch-stack__zone--d {
+  --z: var(--zone-d);
+}
+.arch-stack__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.arch-stack__head > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.arch-stack__badge {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 7px;
+  background: var(--z);
+  color: var(--color-surface);
+  font-weight: var(--weight-bold);
+}
+.arch-stack__title {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+.arch-stack__role {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+.arch-stack__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.arch-stack__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--z) 40%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+}
+.arch-stack__chip.arch__source--demo {
+  border-style: dashed;
+}
+.arch-stack__chip--gate {
+  border-color: var(--color-violet);
+  color: var(--color-violet);
+  font-weight: var(--weight-semibold);
+}
+.arch-stack__demo {
+  font-size: 10px;
+  color: var(--color-violet);
+  font-weight: var(--weight-semibold);
+}
+.arch-stack__flow {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-2);
+}
+.arch-stack__noreturn {
+  margin-left: var(--space-2);
+  color: var(--color-danger, #c33);
+  text-decoration: line-through;
+  font-weight: var(--weight-medium);
+}
