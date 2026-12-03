@@ -3,7 +3,7 @@ import { Layout } from './app/Layout';
 import { AppStateProvider, useAppState } from './app/state';
 import { NAV } from './app/routes';
 import { useTheme } from './app/theme';
-import { GuideProvider } from './guide/GuideContext';
+import { TourProvider } from './tour/Tour';
 import { DemoSourcesProvider } from './connect/DemoSources';
 import type { DemoData } from './data/types';
 import { ConnectErp } from './views/ConnectErp';
@@ -48,13 +48,13 @@ export function App({ data }: { data: DemoData }) {
   const theme = useTheme();
   return (
     <AppStateProvider data={data}>
-      <GuideProvider>
+      <TourProvider>
         <DemoSourcesProvider>
           <Layout theme={theme.preference} onTheme={theme.setPreference}>
             <Routes />
           </Layout>
         </DemoSourcesProvider>
-      </GuideProvider>
+      </TourProvider>
     </AppStateProvider>
   );
 }

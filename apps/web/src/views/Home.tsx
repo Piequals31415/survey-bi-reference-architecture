@@ -8,7 +8,6 @@ import {
 } from '../charts/ArchitectureDiagram';
 import { useDemoSources } from '../connect/DemoSources';
 import { fmtInt, fmtPct } from '../lib/format';
-import { Guide } from '../guide/Guide';
 
 export function Home() {
   const { tenant, run, data } = useAppState();
@@ -66,8 +65,7 @@ export function Home() {
       <div className="section-title">
         <h2>Architektur</h2>
       </div>
-      <Guide id="home.arch" />
-      <Card>
+      <Card data-tour="home.arch">
         <ArchitectureDiagram
           href={href}
           sourcesA={[...DEFAULT_SOURCES_A, ...demoIn('a')]}
@@ -75,8 +73,7 @@ export function Home() {
         />
       </Card>
 
-      <Guide id="home.tenant" />
-      <div>
+      <div data-tour="home.tenant">
         <Card
           title={tenant.name}
           subtitle={`${tenant.industry} · aktiver Mandant`}
@@ -110,8 +107,7 @@ export function Home() {
       <div className="section-title">
         <h2>Verknüpfungsmodi</h2>
       </div>
-      <Guide id="home.modes" />
-      <div className="grid grid--3">
+      <div data-tour="home.modes" className="grid grid--3">
         <Card
           title="M1 · Aggregat"
           actions={
