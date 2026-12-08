@@ -10,17 +10,20 @@ interface TabsProps {
   items: TabItem[];
   label: string;
   initial?: string;
+  /** Controlled mode: the active tab is owned by the caller, which updates it via `onChange`. */
+  value?: string;
   onChange?: (id: string) => void;
 }
 
 /** WAI-ARIA tabs with automatic activation (arrow keys, Home, End). */
-export function Tabs({ items, label, initial, onChange }: TabsProps) {
+export function Tabs({ items, label, initial, value, onChange }: TabsProps) {
   const base = useId();
-  const [active, setActive] = useState(initial ?? items[0]?.id);
+  const [own, setOwn] = useState(initial ?? items[0]?.id);
+  const active = value ?? own;
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const select = (id: string, focus = false) => {
-    setActive(id);
+    setOwn(id);
     onChange?.(id);
     if (focus) refs.current[id]?.focus();
   };

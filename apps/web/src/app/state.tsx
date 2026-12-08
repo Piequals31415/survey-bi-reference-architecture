@@ -57,7 +57,7 @@ export function useAppState() {
   return value;
 }
 
-/** Link target that keeps the current configuration. */
+/** Link target that keeps the current configuration. A query in `target` overrides it. */
 export function useHref() {
   const { params } = useAppState();
   return (path: string) => hrefFor(path, params);

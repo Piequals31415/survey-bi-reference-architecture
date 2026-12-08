@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { NAV } from '../app/routes';
@@ -60,6 +60,52 @@ describe('views', () => {
       'page',
     );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Treuhänder');
+  });
+
+  it('opens the Zone C tab named in the URL and falls back to consent', () => {
+    render(<App data={demoData} />);
+    const selected = () => screen.getByRole('tab', { selected: true });
+    go('#/zone/c?tab=linkage');
+    expect(selected()).toHaveTextContent('Linkage');
+    go('#/zone/c?tab=audit');
+    expect(selected()).toHaveTextContent('Audit-Log');
+    go('#/zone/c?tab=unknown');
+    expect(selected()).toHaveTextContent('Einwilligungsregister');
+    go('#/zone/c');
+    expect(selected()).toHaveTextContent('Einwilligungsregister');
+  });
+
+  it('writes the Zone C tab to the URL and keeps the configuration', async () => {
+    render(<App data={demoData} />);
+    go('#/zone/c?t=online_shop&m=M2&k=10');
+    act(() => screen.getByRole('tab', { name: 'Linkage' }).click());
+    await waitFor(() =>
+      expect(screen.getByRole('tab', { selected: true })).toHaveTextContent('Linkage'),
+    );
+    expect(window.location.hash).toBe('#/zone/c?t=online_shop&m=M2&k=10&tab=linkage');
+  });
+
+  it('explains the active linkage mode on the Linkage tab', () => {
+    render(<App data={demoData} />);
+    const panel = () => screen.getByRole('tabpanel');
+    go('#/zone/c?m=M1&tab=linkage');
+    expect(panel()).toHaveTextContent(/M1 · Aggregat-Join.*ohne Personenbezug/);
+    go('#/zone/c?m=M2&tab=linkage');
+    expect(panel()).toHaveTextContent('M2 · Pseudonymisierter HMAC-Abgleich');
+  });
+
+  it('links each Zone C tab to its pipeline stages', () => {
+    render(<App data={demoData} />);
+    const stages = { consent: ['4'], linkage: ['5'], missing: ['6a'], methods: ['6b', '6c'] };
+    for (const [tab, ids] of Object.entries(stages)) {
+      go(`#/zone/c?m=M2&tab=${tab}`);
+      for (const id of ids) {
+        expect(screen.getByRole('link', { name: `Pipeline-Stufe ${id}` })).toHaveAttribute(
+          'href',
+          `#/pipeline?m=M2&s=${id}`,
+        );
+      }
+    }
   });
 
   it('shows what the role cannot see', () => {
