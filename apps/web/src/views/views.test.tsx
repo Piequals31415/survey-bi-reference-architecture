@@ -132,6 +132,54 @@ describe('views', () => {
     expect(h1).not.toHaveTextContent(/verknüpfen/);
   });
 
+  it('highlights the active linkage mode card, switches on M1/M2 click or keyboard, and keeps M3 non-selectable', async () => {
+    render(<App data={demoData} />);
+    go('#/?m=M1');
+
+    const group = screen.getByRole('group', { name: 'Verknüpfungsmodi' });
+    const m1 = within(group).getByRole('button', { name: /M1 · Aggregat/ });
+    const m2 = within(group).getByRole('button', { name: /M2 · Pseudonymisiert/ });
+
+    // M1 is active by default; M2 is selectable but inactive.
+    expect(m1).toHaveAttribute('aria-pressed', 'true');
+    expect(m1).toHaveClass('mode-card--active');
+    expect(within(m1).getByText('Aktiv')).toBeInTheDocument();
+    expect(m2).toHaveAttribute('aria-pressed', 'false');
+    expect(m2).not.toHaveClass('mode-card--active');
+    expect(within(m2).queryByText('Aktiv')).not.toBeInTheDocument();
+
+    // M3 is rendered as a non-interactive outlook card, not a button.
+    expect(within(group).queryByRole('button', { name: /M3/ })).not.toBeInTheDocument();
+    const m3Title = within(group).getByText('M3 · Synthetisch');
+    const m3Card = m3Title.closest('.mode-card')!;
+    expect(m3Card).toHaveClass('mode-card--disabled');
+    expect(m3Card).toHaveTextContent('Ausblick');
+    expect(m3Card).toHaveTextContent('Nicht wählbar');
+
+    // Clicking M3 does not switch the mode.
+    await userEvent.click(m3Card);
+    expect(window.location.hash).toContain('m=M1');
+    expect(m1).toHaveAttribute('aria-pressed', 'true');
+
+    // Clicking M2 switches the active mode and syncs the topbar control.
+    await userEvent.click(m2);
+    expect(window.location.hash).toContain('m=M2');
+    expect(m2).toHaveAttribute('aria-pressed', 'true');
+    expect(m2).toHaveClass('mode-card--active');
+    expect(within(m2).getByText('Aktiv')).toBeInTheDocument();
+    expect(m1).toHaveAttribute('aria-pressed', 'false');
+    expect(m1).not.toHaveClass('mode-card--active');
+    expect(screen.getByRole('radio', { name: 'M2' })).toHaveAttribute('aria-checked', 'true');
+
+    // Keyboard activation on M1 switches back to M1.
+    m1.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(window.location.hash).toContain('m=M1');
+    expect(m1).toHaveAttribute('aria-pressed', 'true');
+    expect(m2).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('radio', { name: 'M1' })).toHaveAttribute('aria-checked', 'true');
+  });
+
   it('offers k only on the privacy gate, not in the header', () => {
     render(<App data={demoData} />);
     go('#/gate?k=5');

@@ -1,5 +1,6 @@
-import { Badge, Card, LinkButton } from '../design/components';
+import { Badge, Card, LinkButton, type Tone } from '../design/components';
 import { useAppState, useHref } from '../app/state';
+import type { Mode } from '../data/types';
 import {
   ArchitectureDiagram,
   DEFAULT_SOURCES_A,
@@ -9,8 +10,47 @@ import {
 import { useDemoSources } from '../connect/DemoSources';
 import { fmtInt, fmtPct } from '../lib/format';
 
+interface ModeCardSpec {
+  id: Mode;
+  title: string;
+  description: string;
+  badgeLabel: string;
+  badgeTone: Tone;
+  badgeDot?: boolean;
+  selectable: boolean;
+}
+
+const MODE_CARDS: ModeCardSpec[] = [
+  {
+    id: 'M1',
+    title: 'M1 · Aggregat',
+    description: 'Kennzahlen je Segment, ohne Personenbezug.',
+    badgeLabel: 'Risiko gering',
+    badgeTone: 'success',
+    badgeDot: true,
+    selectable: true,
+  },
+  {
+    id: 'M2',
+    title: 'M2 · Pseudonymisiert',
+    description: 'Pseudonym-Verknüpfung beim Treuhänder, nur mit Einwilligung.',
+    badgeLabel: 'Risiko mittel',
+    badgeTone: 'warning',
+    badgeDot: true,
+    selectable: true,
+  },
+  {
+    id: 'M3',
+    title: 'M3 · Synthetisch',
+    description: 'Synthetische Mikrodaten – nicht umgesetzt.',
+    badgeLabel: 'Ausblick',
+    badgeTone: 'neutral',
+    selectable: false,
+  },
+];
+
 export function Home() {
-  const { tenant, run, data } = useAppState();
+  const { tenant, run, data, modes, setMode } = useAppState();
   const href = useHref();
   const s = tenant.zoneB.survey;
   const demo = useDemoSources().sources;
@@ -107,30 +147,58 @@ export function Home() {
       <div className="section-title">
         <h2>Verknüpfungsmodi</h2>
       </div>
-      <div data-tour="home.modes" className="grid grid--3">
-        <Card
-          title="M1 · Aggregat"
-          actions={
-            <Badge tone="success" dot>
-              Risiko gering
-            </Badge>
+      <div
+        data-tour="home.modes"
+        className="grid grid--3"
+        role="group"
+        aria-label="Verknüpfungsmodi"
+      >
+        {MODE_CARDS.map((card) => {
+          const isSelectable = card.selectable && modes.includes(card.id);
+          const isActive = isSelectable && run.config.mode === card.id;
+          const content = (
+            <>
+              <span className="mode-card__header">
+                <span className="mode-card__title">{card.title}</span>
+                <Badge tone={card.badgeTone} dot={card.badgeDot}>
+                  {card.badgeLabel}
+                </Badge>
+              </span>
+              <span className="mode-card__desc">{card.description}</span>
+              <span className="mode-card__footer">
+                {isActive ? (
+                  <Badge tone="accent" dot>
+                    Aktiv
+                  </Badge>
+                ) : isSelectable ? (
+                  <span className="mode-card__action">Modus wählen</span>
+                ) : (
+                  <span className="mode-card__unavailable">Nicht wählbar</span>
+                )}
+              </span>
+            </>
+          );
+
+          if (!isSelectable) {
+            return (
+              <article key={card.id} className="mode-card mode-card--disabled">
+                {content}
+              </article>
+            );
           }
-        >
-          <p className="text-2">Kennzahlen je Segment, ohne Personenbezug.</p>
-        </Card>
-        <Card
-          title="M2 · Pseudonymisiert"
-          actions={
-            <Badge tone="warning" dot>
-              Risiko mittel
-            </Badge>
-          }
-        >
-          <p className="text-2">Pseudonym-Verknüpfung beim Treuhänder, nur mit Einwilligung.</p>
-        </Card>
-        <Card title="M3 · Synthetisch" actions={<Badge tone="neutral">Ausblick</Badge>}>
-          <p className="text-2">Synthetische Mikrodaten – nicht umgesetzt.</p>
-        </Card>
+
+          return (
+            <button
+              key={card.id}
+              type="button"
+              className={`mode-card mode-card--selectable${isActive ? ' mode-card--active' : ''}`}
+              aria-pressed={isActive}
+              onClick={() => setMode(card.id)}
+            >
+              {content}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
