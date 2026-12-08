@@ -11,6 +11,7 @@ import {
 import { Icon } from '../design/components';
 import { useAppState } from '../app/state';
 import { STEPS } from './steps';
+import { prefersTop, SETTLE_MS } from './placement';
 
 interface TourState {
   /** Index of the current step, or null when the tour is not running. */
@@ -44,6 +45,10 @@ function TourPanel() {
   const { step, go, stop } = useTour();
   const { path, navigate } = useAppState();
   const panel = useRef<HTMLDivElement>(null);
+  // Distance of the panel to the lower viewport edge while docked there.
+  const bottomGap = useRef(0);
+  // Offset from the top while the panel is docked there, null while docked at the bottom.
+  const [top, setTop] = useState<number | null>(null);
   const i = step ?? 0;
   const s = STEPS[i];
   const last = i === STEPS.length - 1;
@@ -53,14 +58,63 @@ function TourPanel() {
     if (path !== s.path) navigate(s.path);
   }, [path, s.path, navigate]);
 
-  // Highlight the target once the view is rendered.
+  // Highlight the target once the view is rendered and keep the panel off it.
   useEffect(() => {
     if (path !== s.path) return;
     const el = document.querySelector<HTMLElement>(`[data-tour="${s.target}"]`);
-    if (!el) return;
+    const box = panel.current;
+    if (!el || !box) return;
     el.classList.add('tour-target');
-    el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-    return () => el.classList.remove('tour-target');
+
+    const topbarHeight = () => document.querySelector<HTMLElement>('.topbar')?.offsetHeight ?? 0;
+    const measureGap = () => {
+      if (!box.classList.contains('tour--top'))
+        bottomGap.current = window.innerHeight - box.getBoundingClientRect().bottom;
+    };
+
+    // Center the target in the space between top bar and panel; show the start of
+    // targets that are too tall for it.
+    measureGap();
+    const above = topbarHeight() + 8;
+    const below = box.offsetHeight + bottomGap.current + 8;
+    const fits = el.offsetHeight + above + below <= window.innerHeight;
+    el.style.scrollMarginTop = `${above}px`;
+    el.style.scrollMarginBottom = `${below}px`;
+    el.scrollIntoView?.({ block: fits ? 'center' : 'start', behavior: 'smooth' });
+    el.style.scrollMarginTop = '';
+    el.style.scrollMarginBottom = '';
+
+    // The page may not scroll far enough, so check where the target ended up.
+    const place = () => {
+      measureGap();
+      const header = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+      const offset = Math.max(0, header) + 12;
+      const { left, right } = box.getBoundingClientRect();
+      const size = { left, right, height: box.offsetHeight };
+      const flip = prefersTop(
+        el.getBoundingClientRect(),
+        size,
+        window.innerHeight,
+        bottomGap.current,
+        offset,
+      );
+      setTop(flip ? offset : null);
+    };
+    let timer = 0;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(place, SETTLE_MS);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { capture: true, passive: true });
+    window.addEventListener('resize', schedule);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', schedule, { capture: true });
+      window.removeEventListener('resize', schedule);
+      el.classList.remove('tour-target');
+    };
   }, [path, s.path, s.target]);
 
   useEffect(() => {
@@ -80,7 +134,8 @@ function TourPanel() {
   return (
     <div
       ref={panel}
-      className="tour"
+      className={`tour${top != null ? ' tour--top' : ''}`}
+      style={top != null ? { top } : undefined}
       role="dialog"
       aria-modal="false"
       aria-labelledby="tour-title"
@@ -99,15 +154,30 @@ function TourPanel() {
           <Icon name="x" size={16} />
         </button>
       </div>
-      <div
-        className="tour__progress"
-        role="progressbar"
-        aria-label="Fortschritt"
-        aria-valuemin={1}
-        aria-valuemax={STEPS.length}
-        aria-valuenow={i + 1}
-      >
-        <span style={{ width: `${((i + 1) / STEPS.length) * 100}%` }} />
+      <div className="tour__steps">
+        <div
+          className="tour__progress"
+          role="progressbar"
+          aria-label="Fortschritt"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={i + 1}
+        >
+          <span style={{ width: `${((i + 1) / STEPS.length) * 100}%` }} />
+        </div>
+        <div className="tour__dots" role="group" aria-label="Zu Schritt springen">
+          {STEPS.map((step, n) => (
+            <button
+              key={step.target}
+              type="button"
+              className={`tour__dot${n < i ? ' is-done' : ''}`}
+              aria-label={`Schritt ${n + 1}: ${step.title}`}
+              aria-current={n === i ? 'step' : undefined}
+              title={`${n + 1}. ${step.title}`}
+              onClick={() => go(n)}
+            />
+          ))}
+        </div>
       </div>
       <p id="tour-title" className="tour__title">
         {s.title}

@@ -26,8 +26,23 @@
   transition: box-shadow 200ms var(--ease);
 }
 .topbar .tour-target,
-.sidenav.tour-target {
+.sidenav.tour-target,
+.mtabs.tour-target {
   box-shadow: none;
+}
+/* The navigation keeps its own positioning while highlighted (#54). */
+.sidenav.tour-target {
+  position: sticky;
+}
+.mtabs.tour-target {
+  position: fixed;
+  z-index: 30;
+  /* Inside the bar, as it touches the viewport edges. */
+  outline-offset: -3px;
+}
+/* Room to scroll targets at the end of a page above the panel. */
+.shell:has(~ .tour) .main {
+  padding-bottom: calc(360px + env(safe-area-inset-bottom));
 }
 
 .tour {
@@ -68,8 +83,13 @@
   width: 28px;
   padding: 0;
 }
+.tour__steps {
+  position: relative;
+}
 .tour__progress {
-  height: 4px;
+  position: absolute;
+  inset: 11px 0 auto;
+  height: 2px;
   border-radius: 2px;
   background: var(--color-surface-2);
   overflow: hidden;
@@ -79,6 +99,42 @@
   height: 100%;
   background: var(--color-violet);
   transition: width 200ms var(--ease);
+}
+/* One button per step on top of the progress line; they share the panel width. */
+.tour__dots {
+  position: relative;
+  display: flex;
+}
+.tour__dot {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.tour__dot::before {
+  content: '';
+  width: min(8px, 70%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: transform 200ms var(--ease);
+}
+.tour__dot.is-done::before,
+.tour__dot[aria-current='step']::before {
+  background: var(--color-violet);
+}
+.tour__dot[aria-current='step']::before {
+  transform: scale(1.6);
+}
+.tour__dot:hover::before {
+  transform: scale(1.6);
 }
 .tour__title {
   margin: var(--space-1) 0 0;
@@ -98,7 +154,8 @@
 @media (prefers-reduced-motion: reduce) {
   .tour,
   .tour-target,
-  .tour__progress span {
+  .tour__progress span,
+  .tour__dot::before {
     animation: none;
     transition: none;
   }
@@ -119,4 +176,8 @@
 }
 .shell--mobile ~ .tour {
   bottom: calc(76px + env(safe-area-inset-bottom));
+}
+/* Docked at the top; the offset below the top bar is set by the component. */
+.tour.tour--top {
+  bottom: auto;
 }
