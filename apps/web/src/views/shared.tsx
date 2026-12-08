@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { Card, Icon, type IconName } from '../design/components';
 import type { ZoneId } from '../app/routes';
 import { ZONES } from '../app/routes';
@@ -89,6 +89,42 @@ export interface HeatCell {
   status: 'published' | 'primary' | 'secondary';
 }
 
+export interface CellRef {
+  row: string;
+  col: string;
+}
+
+/** Makes the cells operable; the owner holds the state, so several tables can share it. */
+export interface HeatSelection {
+  /** Highlighted cell, either pinned or previewed. */
+  active: CellRef | null;
+  pinned: CellRef | null;
+  onHover: (cell: CellRef | null) => void;
+  onFocus: (cell: CellRef | null) => void;
+  onToggle: (cell: CellRef) => void;
+}
+
+const isSame = (a: CellRef | null | undefined, b: CellRef) => a?.row === b.row && a.col === b.col;
+
+const ARROWS: Record<string, [number, number]> = {
+  ArrowUp: [-1, 0],
+  ArrowDown: [1, 0],
+  ArrowLeft: [0, -1],
+  ArrowRight: [0, 1],
+};
+
+function moveFocus(e: KeyboardEvent<HTMLButtonElement>, row: number, col: number) {
+  const step = ARROWS[e.key];
+  if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+  // Keep the arrows away from page scrolling and the tour's global shortcuts.
+  e.preventDefault();
+  e.stopPropagation();
+  e.currentTarget
+    .closest('table')
+    ?.querySelector<HTMLButtonElement>(`[data-cell="${row + step[0]}:${col + step[1]}"]`)
+    ?.focus();
+}
+
 interface HeatTableProps {
   rows: string[];
   cols: string[];
@@ -98,6 +134,7 @@ interface HeatTableProps {
   /** Domain of the mean used for the color intensity. */
   domain?: [number, number];
   showValues?: boolean;
+  selection?: HeatSelection;
 }
 
 export function HeatTable({
@@ -108,11 +145,12 @@ export function HeatTable({
   rowLabel,
   domain = [2.4, 4.6],
   showValues = true,
+  selection,
 }: HeatTableProps) {
   const find = (r: string, c: string) => cells.find((x) => x.row === r && x.col === c);
   return (
     <div className="heat-wrap" role="region" aria-label={caption} tabIndex={0}>
-      <table className="heat">
+      <table className="heat" onPointerLeave={selection && (() => selection.onHover(null))}>
         <caption className="visually-hidden">{caption}</caption>
         <thead>
           <tr>
@@ -127,37 +165,73 @@ export function HeatTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {rows.map((r, ri) => (
             <tr key={r}>
               <th scope="row">{r}</th>
-              {cols.map((c) => {
+              {cols.map((c, ci) => {
                 const cell = find(r, c);
                 if (!cell) return <td key={c}>–</td>;
-                if (cell.status !== 'published') {
-                  const label =
-                    cell.status === 'primary' ? 'primär unterdrückt' : 'sekundär unterdrückt';
-                  return (
-                    <td key={c} className={`is-suppressed is-${cell.status}`} title={label}>
-                      <span className="heat__v">{cell.status === 'primary' ? '✕' : '◇'}</span>
-                      <span className="heat__n">
-                        {cell.status === 'primary' ? 'primär' : 'sekundär'}
-                      </span>
-                    </td>
-                  );
-                }
+                const published = cell.status === 'published';
                 const t =
-                  cell.mean == null
+                  !published || cell.mean == null
                     ? 0
                     : Math.max(0, Math.min(1, (cell.mean - domain[0]) / (domain[1] - domain[0])));
+                const values = `Mittelwert ${fmtNum(cell.mean)}, n = ${fmtInt(cell.n)}`;
+                const suppression =
+                  cell.status === 'primary' ? 'primär unterdrückt' : 'sekundär unterdrückt';
+                const content = published ? (
+                  <>
+                    {showValues && <span className="heat__v">{fmtNum(cell.mean)}</span>}
+                    <span className="heat__n">n = {fmtInt(cell.n)}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="heat__v">{cell.status === 'primary' ? '✕' : '◇'}</span>
+                    <span className="heat__n">
+                      {cell.status === 'primary' ? 'primär' : 'sekundär'}
+                    </span>
+                  </>
+                );
+                const ref = { row: r, col: c };
+                const pinned = isSame(selection?.pinned, ref);
+                const className = [
+                  published ? t > 0.62 && 'is-strong' : `is-suppressed is-${cell.status}`,
+                  selection && 'is-interactive',
+                  isSame(selection?.active, ref) && 'is-active',
+                  pinned && 'is-pinned',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
                 return (
                   <td
                     key={c}
-                    style={{ '--heat': t } as CSSProperties}
-                    className={t > 0.62 ? 'is-strong' : undefined}
-                    title={`${r} × ${c}: Mittelwert ${fmtNum(cell.mean)}, n = ${fmtInt(cell.n)}`}
+                    style={published ? ({ '--heat': t } as CSSProperties) : undefined}
+                    className={className || undefined}
+                    title={
+                      selection ? undefined : published ? `${r} × ${c}: ${values}` : suppression
+                    }
+                    // Touch has no hover; a tap goes straight to the click handler.
+                    onPointerEnter={
+                      selection && ((e) => e.pointerType !== 'touch' && selection.onHover(ref))
+                    }
                   >
-                    {showValues && <span className="heat__v">{fmtNum(cell.mean)}</span>}
-                    <span className="heat__n">n = {fmtInt(cell.n)}</span>
+                    {selection ? (
+                      <button
+                        type="button"
+                        className="heat__btn"
+                        data-cell={`${ri}:${ci}`}
+                        aria-pressed={pinned}
+                        aria-label={`${r} × ${c}: ${published ? values : suppression}`}
+                        onClick={() => selection.onToggle(ref)}
+                        onFocus={() => selection.onFocus(ref)}
+                        onBlur={() => selection.onFocus(null)}
+                        onKeyDown={(e) => moveFocus(e, ri, ci)}
+                      >
+                        {content}
+                      </button>
+                    ) : (
+                      content
+                    )}
                   </td>
                 );
               })}

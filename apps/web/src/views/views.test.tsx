@@ -1,8 +1,11 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { NAV } from '../app/routes';
 import { demoData } from '../data/demoData';
+import { availableModes, findRun, findTenant } from '../data/load';
+import { fmtInt, fmtNum } from '../lib/format';
 
 beforeAll(() => {
   window.matchMedia ??= ((query: string) => ({
@@ -129,5 +132,107 @@ describe('views', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');
     expect(screen.getByRole('heading', { name: 'Seite nicht gefunden' })).toBeInTheDocument();
+  });
+});
+
+describe('privacy gate comparison', () => {
+  const tenant = findTenant(demoData, undefined);
+  const { gate } = findRun(tenant, availableModes(tenant)[0], 10);
+  const first = (status: string) => gate.after.find((c) => c.status === status)!;
+
+  function open() {
+    window.location.hash = '';
+    render(<App data={demoData} />);
+    go('#/gate?k=10');
+    return userEvent.setup();
+  }
+  const table = (when: 'vor' | 'nach') =>
+    screen.getByRole('table', { name: `Tabelle ${when} dem Privacy Gate` });
+  const button = (when: 'vor' | 'nach', c: { row: string; col: string }) =>
+    within(table(when)).getByRole('button', {
+      name: (name) => name.startsWith(`${c.row} × ${c.col}:`),
+    });
+  const summary = () => screen.getByRole('status', { name: 'Zellenvergleich' });
+  const expectHighlight = (c: { row: string; col: string } | null) => {
+    const marked = [...document.querySelectorAll('.heat td.is-active')];
+    expect(marked).toEqual(
+      c ? [button('vor', c), button('nach', c)].map((b) => b.parentElement) : [],
+    );
+  };
+
+  it('previews a hovered cell in both tables', async () => {
+    const user = open();
+    const cell = first('published');
+    await user.hover(button('nach', cell));
+    expectHighlight(cell);
+    expect(summary()).toHaveTextContent(`${cell.row} × ${cell.col}`);
+    expect(summary()).toHaveTextContent(`freigegeben: Mittelwert ${fmtNum(cell.mean)}`);
+    expect(summary()).toHaveTextContent(`n = ${fmtInt(cell.n)}`);
+    await user.unhover(table('nach'));
+    expectHighlight(null);
+  });
+
+  it.each([
+    ['primary', 'primär unterdrückt (n < k)'],
+    ['secondary', 'sekundär unterdrückt (Schutz vor Rückrechnung)'],
+  ])('explains a %s suppression with the values before the gate', async (status, reason) => {
+    const user = open();
+    const cell = first(status);
+    const before = gate.before.find((c) => c.row === cell.row && c.col === cell.col)!;
+    await user.click(button('nach', cell));
+    expect(summary()).toHaveTextContent(
+      `Mittelwert ${fmtNum(before.mean)}, n = ${fmtInt(before.n)}`,
+    );
+    expect(summary()).toHaveTextContent(reason);
+  });
+
+  it('pins on click, ignores other hovers and unpins on a second click or Escape', async () => {
+    const user = open();
+    const cell = first('primary');
+    const other = first('published');
+    await user.click(button('vor', cell));
+    expect(button('vor', cell)).toHaveAttribute('aria-pressed', 'true');
+    expect(button('nach', cell)).toHaveAttribute('aria-pressed', 'true');
+    await user.hover(button('nach', other));
+    expectHighlight(cell);
+    await user.click(button('vor', cell));
+    expect(button('vor', cell)).toHaveAttribute('aria-pressed', 'false');
+    expectHighlight(null);
+    await user.click(button('nach', other));
+    await user.keyboard('{Escape}');
+    expectHighlight(null);
+  });
+
+  it('pins and unpins by tapping', async () => {
+    const user = open();
+    const cell = first('secondary');
+    const tap = () => user.pointer({ keys: '[TouchA]', target: button('nach', cell) });
+    await tap();
+    expectHighlight(cell);
+    await tap();
+    expectHighlight(null);
+  });
+
+  it('works with the keyboard', async () => {
+    const user = open();
+    const [row, nextRow] = gate.rows;
+    const [col, nextCol] = gate.cols;
+    act(() => button('vor', { row, col }).focus());
+    expectHighlight({ row, col });
+    await user.keyboard('{ArrowRight}{ArrowDown}');
+    const target = { row: nextRow, col: nextCol };
+    expect(button('vor', target)).toHaveFocus();
+    expectHighlight(target);
+    await user.keyboard('{Enter}');
+    expect(button('nach', target)).toHaveAttribute('aria-pressed', 'true');
+    await user.keyboard(' ');
+    expect(button('nach', target)).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('leaves the zone D tables static', () => {
+    render(<App data={demoData} />);
+    go('#/zone/d');
+    for (const t of screen.getAllByRole('table'))
+      expect(within(t).queryByRole('button')).not.toBeInTheDocument();
   });
 });

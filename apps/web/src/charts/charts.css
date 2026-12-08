@@ -177,6 +177,40 @@
 .heat-wrap {
   overflow-x: auto;
 }
+/* Operable cells: the button fills the cell, highlight is mirrored across tables. */
+.heat td.is-interactive {
+  padding: 0;
+}
+.heat__btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  /* Keeps a focused cell clear of the sticky comparison bar. */
+  scroll-margin-block: 120px 160px;
+}
+.heat__btn:focus-visible {
+  outline-offset: -5px;
+}
+.heat td.is-active {
+  outline: 3px dashed var(--color-focus);
+}
+.heat td.is-pinned {
+  outline-style: solid;
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heat td {
+    transition: none;
+  }
+}
 
 /* ---------- Architecture diagram (home) ---------- */
 .arch {

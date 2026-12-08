@@ -478,6 +478,50 @@
 .heat-legend {
   margin-top: var(--space-3);
 }
+.gate-sync {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+/* Sticks to the bottom so it stays visible while the tables are stacked and scrolled. */
+.gate-detail {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.gate-detail p,
+.gate-detail dd {
+  margin: 0;
+}
+.gate-detail__segment {
+  display: flex;
+  flex-direction: column;
+}
+.gate-detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin: 0;
+}
+.gate-detail dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+.shell--mobile .gate-detail {
+  bottom: calc(68px + env(safe-area-inset-bottom));
+}
 @media (max-width: 560px) {
   .gate-controls__switch {
     margin-left: 0;
