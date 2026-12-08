@@ -32,6 +32,7 @@ Frühe Projektphase. Die Weboberfläche ([apps/web](apps/web/README.md)) ist als
 | `apps/web/` | Frontend (React, TypeScript, Vite) |
 | `services/platform/` | Plattform-Service (Spring Boot) |
 | `services/methods/` | Methoden-Service, Simulator und Evaluation (Python) |
+| `notebooks/` | Ausgeführte Jupyter Notebooks zur Methodik, z. B. [warum ein naiver Join scheitert](notebooks/warum-naiver-join-scheitert.ipynb) |
 | `contracts/` | Verträge: Datenpaket des Frontends (JSON-Schema), API-Verträge (folgt) |
 | `infra/` | Infrastruktur (Datenbank-Initialisierung, Reverse Proxy) |
 | `docs/` | Dokumentation |
