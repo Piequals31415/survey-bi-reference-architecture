@@ -21,6 +21,8 @@ Ohne Installation, direkt im Browser:
 
 Die [Kurzanleitung](docs/KURZANLEITUNG.md) beschreibt die Bedienung auf einer Seite.
 
+Warum es nicht genügt, Befragungs- und CRM-Daten einfach zu verknüpfen, zeigt das Notebook „Woran naives Verknüpfen scheitert“: [auf GitHub](notebooks/warum-naiver-join-scheitert.ipynb) oder als [HTML-Seite](https://piequals31415.github.io/survey-bi-reference-architecture/notebooks/warum-naiver-join-scheitert.html).
+
 ## Status
 
 Frühe Projektphase. Die Weboberfläche ([apps/web](apps/web/README.md)) ist als statischer Prototyp mit Beispieldaten nutzbar; die Datenbasis folgt aus der Demo-Pipeline.

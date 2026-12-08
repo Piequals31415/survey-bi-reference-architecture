@@ -19,6 +19,15 @@ const ESTIMANDS = [
   { value: 'θ2', label: 'θ₂ Top-2-Box' },
 ] as const;
 
+// The single-file build ships without public/, so it has to point to the hosted copy.
+const NOTEBOOK_HTML = `${
+  import.meta.env.MODE === 'singlefile'
+    ? 'https://piequals31415.github.io/survey-bi-reference-architecture/'
+    : './'
+}notebooks/warum-naiver-join-scheitert.html`;
+const NOTEBOOK_SOURCE =
+  'https://github.com/Piequals31415/survey-bi-reference-architecture/blob/main/notebooks/warum-naiver-join-scheitert.ipynb';
+
 export function Evaluation() {
   const { data } = useAppState();
   const ev = data.evaluation;
@@ -178,6 +187,21 @@ export function Evaluation() {
           />
         </Card>
       </div>
+
+      <Callout title="Woran naives Verknüpfen scheitert">
+        <p>
+          Vier durchgerechnete Szenarien: Direkt-Join, Selektionsbias, Re-Identifikation und
+          Massenimputation. Ohne Python-Installation lesbar.
+        </p>
+        <p className="row">
+          <a href={NOTEBOOK_HTML} target="_blank" rel="noopener">
+            Notebook öffnen
+          </a>
+          <a href={NOTEBOOK_SOURCE} target="_blank" rel="noopener">
+            Quelle auf GitHub
+          </a>
+        </p>
+      </Callout>
     </div>
   );
 }
