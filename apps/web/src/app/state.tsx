@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { availableKs, availableModes, findRun, findTenant } from '../data/load';
 import type { DemoData, Mode, Run, Tenant } from '../data/types';
-import { useLocation } from '../lib/router';
+import { buildHash, parseHash, useLocation } from '../lib/router';
 
 // The selected tenant, mode and k live in the URL query, so every view is shareable.
 interface AppState {
@@ -57,11 +57,13 @@ export function useAppState() {
   return value;
 }
 
-/** Link target that keeps the current configuration. */
+/** Link target that keeps the current configuration. A query in `target` overrides it. */
 export function useHref() {
   const { params } = useAppState();
-  return (path: string) => {
-    const q = params.toString();
-    return `#${path}${q ? `?${q}` : ''}`;
+  return (target: string) => {
+    const { path, params: own } = parseHash(target);
+    const merged = new URLSearchParams(params);
+    own.forEach((value, key) => merged.set(key, value));
+    return buildHash(path, merged);
   };
 }
