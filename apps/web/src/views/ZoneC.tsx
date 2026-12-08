@@ -1,5 +1,5 @@
-import { Badge, Callout, Card, DataTable, KpiTile, Tabs } from '../design/components';
-import { useAppState } from '../app/state';
+import { Badge, Callout, Card, DataTable, KpiTile, LinkButton, Tabs } from '../design/components';
+import { useAppState, useHref } from '../app/state';
 import type { MissingItem } from '../data/types';
 import { Legend } from '../charts/Legend';
 import { fmtDate, fmtInt, fmtNum, fmtPct, fmtTime } from '../lib/format';
@@ -48,8 +48,24 @@ function MissingBars({ items, base }: { items: MissingItem[]; base: number }) {
   );
 }
 
+const TAB_IDS = ['consent', 'linkage', 'missing', 'methods', 'audit', 'requests'] as const;
+type TabId = (typeof TAB_IDS)[number];
+
+/** Cross-link to the pipeline stage that produces the content of a tab. */
+function StageLink({ stage }: { stage: string }) {
+  const href = useHref();
+  return (
+    <div className="row">
+      <LinkButton size="sm" href={href(`/pipeline?s=${stage}`)} iconEnd="arrowRight">
+        Pipeline-Stufe {stage}
+      </LinkButton>
+    </div>
+  );
+}
+
 export function ZoneC() {
-  const { run } = useAppState();
+  const { run, params, navigate, path } = useAppState();
+  const tab: TabId = TAB_IDS.find((id) => id === params.get('tab')) ?? 'consent';
   const c = run.zoneC;
   const m2 = run.config.mode !== 'M1';
 
@@ -94,6 +110,8 @@ export function ZoneC() {
       <Card data-tour="zoneC.tabs">
         <Tabs
           label="Bereiche des Treuhänders"
+          value={tab}
+          onChange={(id) => navigate(path, { tab: id })}
           items={[
             {
               id: 'consent',
@@ -120,13 +138,16 @@ export function ZoneC() {
                       },
                     ]}
                   />
-                  <Callout tone="info" title="Consent-Gate (Stufe 4)">
-                    <p>
-                      {m2
-                        ? `Nur Fälle mit Verknüpfungseinwilligung (${fmtInt(c.consentRegister.linkageConsent)}).`
-                        : 'Befragungseinwilligung genügt.'}
-                    </p>
-                  </Callout>
+                  <div className="stack">
+                    <Callout tone="info" title="Consent-Gate (Stufe 4)">
+                      <p>
+                        {m2
+                          ? `Nur Fälle mit Verknüpfungseinwilligung (${fmtInt(c.consentRegister.linkageConsent)}).`
+                          : 'Befragungseinwilligung genügt.'}
+                      </p>
+                    </Callout>
+                    <StageLink stage="4" />
+                  </div>
                 </div>
               ),
             },
@@ -147,6 +168,26 @@ export function ZoneC() {
                     <dt>Match-Rate</dt>
                     <dd>{fmtPct(c.linkage.matchRate)}</dd>
                   </dl>
+                  <div className="stack">
+                    {m2 ? (
+                      <Callout tone="violet" title="M2 · Pseudonymisierter HMAC-Abgleich">
+                        <p>
+                          Der Treuhänder gleicht Befragung und Unternehmensdaten je Person über
+                          schlüsselbasierte Pseudonyme (HMAC) ab. Dafür ist eine ausdrückliche
+                          Einwilligung in die Verknüpfung nötig; nach außen gehen nur Aggregate.
+                        </p>
+                      </Callout>
+                    ) : (
+                      <Callout tone="info" title="M1 · Aggregat-Join">
+                        <p>
+                          Befragung und Unternehmensdaten werden nur über gemeinsame Dimensionen wie
+                          Region, Produkt, Segment oder Zeitraum zusammengeführt – ohne
+                          Personenbezug. Die reguläre Befragungseinwilligung genügt.
+                        </p>
+                      </Callout>
+                    )}
+                    <StageLink stage="5" />
+                  </div>
                 </div>
               ),
             },
@@ -166,6 +207,7 @@ export function ZoneC() {
                         Annahme: <strong>{c.missing.assumption}</strong>.
                       </p>
                     </Callout>
+                    <StageLink stage="6a" />
                   </div>
                 </div>
               ),
@@ -198,6 +240,7 @@ export function ZoneC() {
                     <p className="text-2" style={{ fontSize: 'var(--text-sm)' }}>
                       {m2 ? 'Violett = CRM-Variable (nur M2)' : 'Nur Befragungsvariablen'}
                     </p>
+                    <StageLink stage="6b" />
                   </div>
                   <div className="stack">
                     <h4>Gewichtung (6c)</h4>
@@ -224,6 +267,7 @@ export function ZoneC() {
                       <dt>Effektive Fallzahl</dt>
                       <dd>{fmtInt(c.weighting.effectiveN)}</dd>
                     </dl>
+                    <StageLink stage="6c" />
                   </div>
                 </div>
               ),
