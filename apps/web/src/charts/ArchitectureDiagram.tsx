@@ -93,32 +93,62 @@ function Shape({ kind }: { kind: SourceKind }) {
   }
 }
 
-function Lane({ id, href, children }: { id: ZoneId; href: Props['href']; children: ReactNode }) {
+function Lane({
+  id,
+  href,
+  children,
+  targets,
+}: {
+  id: ZoneId;
+  href: Props['href'];
+  children?: ReactNode;
+  /** Individually linked blocks, rendered as siblings of the zone link (links must not nest). */
+  targets?: ReactNode;
+}) {
   const l = LANES[id];
   const z = ZONES[id];
   return (
-    <a
-      href={href(`/zone/${id}`)}
-      className={`arch__lane arch__lane--${id}`}
-      aria-label={`Zone ${z.letter}: ${z.title}. Ansicht öffnen`}
-    >
-      <rect x={l.x} y={l.y} width={l.w} height={l.h} rx="14" className="arch__lane-bg" />
-      <rect x={l.x + 16} y={l.y + 16} width="28" height="28" rx="7" className="arch__badge" />
-      <text x={l.x + 30} y={l.y + 35} className="arch__badge-text" textAnchor="middle">
-        {z.letter}
-      </text>
-      <text x={l.x + 54} y={z.role === z.title ? l.y + 35 : l.y + 29} className="arch__lane-title">
-        {z.title}
-      </text>
-      {z.role !== z.title && (
-        <text x={l.x + 54} y={l.y + 44} className="arch__lane-role">
-          {z.role}
+    <g className={`arch__lane arch__lane--${id}`}>
+      <a
+        href={href(`/zone/${id}`)}
+        className="arch__lane-link"
+        aria-label={`Zone ${z.letter}: ${z.title}. Ansicht öffnen`}
+      >
+        <rect x={l.x} y={l.y} width={l.w} height={l.h} rx="14" className="arch__lane-bg" />
+        <rect x={l.x + 16} y={l.y + 16} width="28" height="28" rx="7" className="arch__badge" />
+        <text x={l.x + 30} y={l.y + 35} className="arch__badge-text" textAnchor="middle">
+          {z.letter}
         </text>
-      )}
-      {children}
-    </a>
+        <text
+          x={l.x + 54}
+          y={z.role === z.title ? l.y + 35 : l.y + 29}
+          className="arch__lane-title"
+        >
+          {z.title}
+        </text>
+        {z.role !== z.title && (
+          <text x={l.x + 54} y={l.y + 44} className="arch__lane-role">
+            {z.role}
+          </text>
+        )}
+        {children}
+      </a>
+      {targets}
+    </g>
   );
 }
+
+/** Processing steps of zone C and the Zone C tab each one opens (#51, tab parameter from #52). */
+export const STAGES_C = [
+  { label: 'Consent-Gate', tab: 'consent' },
+  { label: 'Linkage', tab: 'linkage' },
+  { label: 'Imputation', tab: 'methods' },
+  { label: 'Gewichtung', tab: 'methods' },
+] as const;
+
+const stageHref = (href: Props['href'], tab: string) => href(`/zone/c?tab=${tab}`);
+const stageLabel = (label: string) => `${label}: Reiter in Zone C öffnen`;
+const GATE_LABEL = 'Privacy Gate: Ansicht öffnen';
 
 /** Lays out source shapes in a grid inside a lane. */
 function Sources({ zone, items }: { zone: 'a' | 'b'; items: ArchSource[] }) {
@@ -158,15 +188,29 @@ function Sources({ zone, items }: { zone: 'a' | 'b'; items: ArchSource[] }) {
   );
 }
 
-function Hex({ x, y, label, icon }: { x: number; y: number; label: string; icon: ReactNode }) {
+function Hex({
+  x,
+  y,
+  label,
+  icon,
+  to,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  icon: ReactNode;
+  to: string;
+}) {
   return (
-    <g className="arch__hex" transform={`translate(${x} ${y})`}>
-      <polygon points={hexPoints(36)} />
-      <g className="arch__hex-icon">{icon}</g>
-      <text y="56" textAnchor="middle" className="arch__label">
-        {label}
-      </text>
-    </g>
+    <a href={to} className="arch__target" aria-label={stageLabel(label)}>
+      <g className="arch__hex" transform={`translate(${x} ${y})`}>
+        <polygon points={hexPoints(36)} />
+        <g className="arch__hex-icon">{icon}</g>
+        <text y="56" textAnchor="middle" className="arch__label">
+          {label}
+        </text>
+      </g>
+    </a>
   );
 }
 
@@ -182,7 +226,8 @@ function Pipe({ d, zone }: { d: string; zone: ZoneId }) {
 /**
  * Architecture of the platform on the home page: every component type has its own shape
  * (cylinders for storage, hexagons for processing, a funnel for the Privacy Gate) and the
- * data flow is drawn as pipes. Each zone links to its role view.
+ * data flow is drawn as pipes. Each zone links to its role view; the processing steps link to
+ * their Zone C tab and the Privacy Gate to its own view (#51).
  */
 export function ArchitectureDiagram({
   href,
@@ -202,39 +247,61 @@ export function ArchitectureDiagram({
             <Sources zone="b" items={sourcesB} />
           </Lane>
 
-          <Lane id="c" href={href}>
+          <Lane
+            id="c"
+            href={href}
+            targets={
+              <>
+                <Hex
+                  x={580}
+                  y={190}
+                  label="Consent-Gate"
+                  to={stageHref(href, 'consent')}
+                  icon={<path d="M-10 0l6 6 12-13" />}
+                />
+                <Hex
+                  x={710}
+                  y={190}
+                  label="Linkage"
+                  to={stageHref(href, 'linkage')}
+                  icon={
+                    <path d="M-3 3a6 6 0 0 0 8.5 0l4.5-4.5a6 6 0 0 0-8.5-8.5l-1.5 1.5M3-3a6 6 0 0 0-8.5 0L-10 1.5a6 6 0 0 0 8.5 8.5l1.5-1.5" />
+                  }
+                />
+                <Hex
+                  x={580}
+                  y={360}
+                  label="Imputation"
+                  to={stageHref(href, 'methods')}
+                  icon={
+                    <path d="M-11-6h6v6h-6zM-3-6h6v6h-6zM5-6h6v6h-6zM-11 2h6v6h-6zM5 2h6v6h-6z" />
+                  }
+                />
+                <Hex
+                  x={710}
+                  y={360}
+                  label="Gewichtung"
+                  to={stageHref(href, 'methods')}
+                  icon={<path d="M0-11v22M-11-4h22M-11-4l-4 8h8zM11-4l-4 8h8z" />}
+                />
+                <a href={href('/gate')} className="arch__target" aria-label={GATE_LABEL}>
+                  <g className="arch__gate" transform="translate(795 300)">
+                    {/* Transparent hit area so the label and the funnel form one target. */}
+                    <rect x="-46" y="-62" width="92" height="104" className="arch__hit" />
+                    <path d="M-30-34L6-10H30V10H6L-30 34Z" />
+                    <text y="-46" textAnchor="middle" className="arch__label arch__label--strong">
+                      Privacy Gate
+                    </text>
+                  </g>
+                </a>
+              </>
+            }
+          >
             <g className="arch__links">
               <path d="M616 190H674" />
               <path d="M690 222L600 328" />
               <path d="M616 360H674" />
               <path d="M746 352L770 318" />
-            </g>
-            <Hex x={580} y={190} label="Consent-Gate" icon={<path d="M-10 0l6 6 12-13" />} />
-            <Hex
-              x={710}
-              y={190}
-              label="Linkage"
-              icon={
-                <path d="M-3 3a6 6 0 0 0 8.5 0l4.5-4.5a6 6 0 0 0-8.5-8.5l-1.5 1.5M3-3a6 6 0 0 0-8.5 0L-10 1.5a6 6 0 0 0 8.5 8.5l1.5-1.5" />
-              }
-            />
-            <Hex
-              x={580}
-              y={360}
-              label="Imputation"
-              icon={<path d="M-11-6h6v6h-6zM-3-6h6v6h-6zM5-6h6v6h-6zM-11 2h6v6h-6zM5 2h6v6h-6z" />}
-            />
-            <Hex
-              x={710}
-              y={360}
-              label="Gewichtung"
-              icon={<path d="M0-11v22M-11-4h22M-11-4l-4 8h8zM11-4l-4 8h8z" />}
-            />
-            <g className="arch__gate" transform="translate(795 300)">
-              <path d="M-30-34L6-10H30V10H6L-30 34Z" />
-              <text y="-46" textAnchor="middle" className="arch__label arch__label--strong">
-                Privacy Gate
-              </text>
             </g>
             <text x="660" y="540" textAnchor="middle" className="arch__note">
               Audit-Log · Lineage · Löschfristen
@@ -310,28 +377,29 @@ export function ArchitectureDiagram({
   );
 }
 
-const STAGES_C = ['Consent-Gate', 'Linkage', 'Imputation', 'Gewichtung'];
 const OUT_D = ['Data Mart', 'Semantic Layer', 'Dashboards'];
 
 /** Phone version (#45): the zones stacked vertically, flow from top to bottom. */
 function ArchitectureStack({ href, sourcesA, sourcesB }: Required<Props>) {
+  // The zone link covers the whole card via a stretched ::after; linked chips sit above it as
+  // sibling links, so no link is nested inside another.
   const zone = (id: ZoneId, items: ReactNode) => {
     const z = ZONES[id];
     return (
-      <a
-        href={href(`/zone/${id}`)}
-        className={`arch-stack__zone arch-stack__zone--${id}`}
-        aria-label={`Zone ${z.letter}: ${z.title}. Ansicht öffnen`}
-      >
-        <span className="arch-stack__head">
+      <div className={`arch-stack__zone arch-stack__zone--${id}`}>
+        <a
+          href={href(`/zone/${id}`)}
+          className="arch-stack__head"
+          aria-label={`Zone ${z.letter}: ${z.title}. Ansicht öffnen`}
+        >
           <span className="arch-stack__badge">{z.letter}</span>
           <span>
             <span className="arch-stack__title">{z.title}</span>
             {z.role !== z.title && <span className="arch-stack__role">{z.role}</span>}
           </span>
-        </span>
+        </a>
         <span className="arch-stack__items">{items}</span>
-      </a>
+      </div>
     );
   };
   const chips = (list: ArchSource[]) =>
@@ -355,8 +423,23 @@ function ArchitectureStack({ href, sourcesA, sourcesB }: Required<Props>) {
       {zone(
         'c',
         <>
-          {plain(STAGES_C)}
-          <span className="arch-stack__chip arch-stack__chip--gate">Privacy Gate</span>
+          {STAGES_C.map((s) => (
+            <a
+              key={s.label}
+              href={stageHref(href, s.tab)}
+              className="arch-stack__chip arch-stack__chip--link"
+              aria-label={stageLabel(s.label)}
+            >
+              {s.label}
+            </a>
+          ))}
+          <a
+            href={href('/gate')}
+            className="arch-stack__chip arch-stack__chip--link arch-stack__chip--gate"
+            aria-label={GATE_LABEL}
+          >
+            Privacy Gate
+          </a>
         </>,
       )}
       <p className="arch-stack__flow">
