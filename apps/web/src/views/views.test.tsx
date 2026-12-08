@@ -125,6 +125,15 @@ describe('views', () => {
     }
   });
 
+  it('links the notebook on the evaluation page', () => {
+    render(<App data={demoData} />);
+    go('#/evaluation');
+    const link = screen.getByRole('link', { name: 'Notebook öffnen' });
+    expect(link).toHaveAttribute('href', './notebooks/warum-naiver-join-scheitert.html');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener');
+  });
+
   it('shows a not-found page for unknown routes', () => {
     render(<App data={demoData} />);
     go('#/gibt-es-nicht');
