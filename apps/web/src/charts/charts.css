@@ -199,6 +199,9 @@
 .arch__lane {
   --z: var(--zone-g);
   --zs: var(--zone-g-subtle);
+}
+.arch__lane-link,
+.arch__target {
   cursor: pointer;
   outline: none;
 }
@@ -226,11 +229,11 @@
     stroke var(--duration) var(--ease),
     stroke-width var(--duration) var(--ease);
 }
-.arch__lane:hover .arch__lane-bg {
+.arch__lane-link:hover .arch__lane-bg {
   stroke: var(--z);
   stroke-width: 2;
 }
-.arch__lane:focus-visible .arch__lane-bg {
+.arch__lane-link:focus-visible .arch__lane-bg {
   stroke: var(--color-focus, var(--z));
   stroke-width: 3;
 }
@@ -336,6 +339,34 @@
   stroke: var(--z);
   stroke-width: 5;
   stroke-linecap: round;
+}
+/* Individually linked blocks (#51): hex steps and the Privacy Gate. */
+.arch__hit {
+  fill: transparent;
+  stroke: none;
+}
+.arch__hex polygon,
+.arch__gate path {
+  transition:
+    stroke-width var(--duration) var(--ease),
+    fill var(--duration) var(--ease);
+}
+.arch__target:hover .arch__hex polygon,
+.arch__target:hover .arch__gate path {
+  stroke-width: 3;
+  fill: color-mix(in srgb, var(--z) 28%, var(--color-surface));
+}
+.arch__target:hover .arch__gate path {
+  fill: color-mix(in srgb, var(--z) 45%, var(--color-surface));
+}
+.arch__target:focus-visible .arch__hex polygon,
+.arch__target:focus-visible .arch__gate path {
+  stroke: var(--color-focus, var(--z));
+  stroke-width: 4;
+}
+.arch__target:hover .arch__label,
+.arch__target:focus-visible .arch__label {
+  text-decoration: underline;
 }
 .arch__links path {
   fill: none;
@@ -501,6 +532,7 @@
 }
 .arch-stack__zone {
   --z: var(--zone-g);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -527,6 +559,23 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+/* Stretched zone link: the whole card stays clickable; linked chips sit above it. */
+.arch-stack__head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.arch-stack__zone:has(> .arch-stack__head:hover) {
+  border-color: var(--z);
+}
+.arch-stack__zone:has(> .arch-stack__head:focus-visible) {
+  outline: 3px solid var(--color-focus, var(--z));
+  outline-offset: 2px;
 }
 .arch-stack__head > span:last-child {
   display: flex;
@@ -566,6 +615,24 @@
   border-radius: 999px;
   background: var(--color-surface);
   font-size: var(--text-xs);
+}
+.arch-stack__chip--link {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transition:
+    border-color var(--duration) var(--ease),
+    background var(--duration) var(--ease);
+}
+.arch-stack__chip--link:hover {
+  border-color: var(--z);
+  background: color-mix(in srgb, var(--z) 14%, var(--color-surface));
+}
+.arch-stack__chip--link:focus-visible {
+  outline: 2px solid var(--color-focus, var(--z));
+  outline-offset: 2px;
 }
 .arch-stack__chip.arch__source--demo {
   border-style: dashed;

@@ -102,7 +102,7 @@ describe('views', () => {
       for (const id of ids) {
         expect(screen.getByRole('link', { name: `Pipeline-Stufe ${id}` })).toHaveAttribute(
           'href',
-          `#/pipeline?m=M2&tab=${tab}&s=${id}`,
+          `#/pipeline?m=M2&s=${id}`,
         );
       }
     }

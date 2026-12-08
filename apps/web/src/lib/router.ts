@@ -45,7 +45,18 @@ export function useLocation() {
   return { ...location, navigate };
 }
 
-/** Keeps the current query (tenant, mode, k) when linking to another view. */
+/** Query keys that belong to a single view and are not carried over to other links. */
+const VIEW_LOCAL_PARAMS = ['tab'];
+
+/**
+ * Link target that keeps the current query (tenant, mode, k). `path` may carry its own query
+ * (e.g. "/zone/c?tab=linkage"); those keys override the current ones. View-local keys such as
+ * `tab` are only kept when the target sets them, so they never leak into other views.
+ */
 export function hrefFor(path: string, params: URLSearchParams) {
-  return buildHash(path, params);
+  const [pathPart, query = ''] = path.split('?');
+  const merged = new URLSearchParams(params);
+  for (const key of VIEW_LOCAL_PARAMS) merged.delete(key);
+  for (const [key, value] of new URLSearchParams(query)) merged.set(key, value);
+  return buildHash(pathPart, merged);
 }
