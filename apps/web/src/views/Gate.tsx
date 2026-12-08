@@ -1,13 +1,100 @@
 import { Badge, Callout, Card, KpiTile, Switch } from '../design/components';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppState } from '../app/state';
-import { fmtInt, fmtPct } from '../lib/format';
-import { HeatLegend, HeatTable, PageHeader } from './shared';
+import type { Run } from '../data/types';
+import { fmtInt, fmtNum, fmtPct } from '../lib/format';
+import { HeatLegend, HeatTable, PageHeader, type CellRef, type HeatSelection } from './shared';
+
+const SUPPRESSION = {
+  primary: 'primär unterdrückt (n < k)',
+  secondary: 'sekundär unterdrückt (Schutz vor Rückrechnung)',
+};
+
+/** Before/after summary of one cell; also the touch replacement for a tooltip. */
+function CellComparison({
+  gate,
+  cell,
+  pinned,
+}: {
+  gate: Run['gate'];
+  cell: CellRef | null;
+  pinned: boolean;
+}) {
+  const match = (c: CellRef) => c.row === cell?.row && c.col === cell.col;
+  const before = gate.before.find(match);
+  const after = gate.after.find(match);
+  return (
+    <div className="gate-detail" role="status" aria-label="Zellenvergleich">
+      {cell && before && after ? (
+        <>
+          <p className="gate-detail__segment">
+            <strong>
+              {cell.row} × {cell.col}
+            </strong>
+            {pinned && <span className="text-2">fixiert · erneut wählen oder Esc zum Lösen</span>}
+          </p>
+          <dl>
+            <div>
+              <dt>Vorher</dt>
+              <dd>
+                Mittelwert {fmtNum(before.mean)}, n = {fmtInt(before.n)}
+              </dd>
+            </div>
+            <div>
+              <dt>Nachher</dt>
+              <dd>
+                {after.status === 'published'
+                  ? `freigegeben: Mittelwert ${fmtNum(after.mean)}, n = ${fmtInt(after.n)}`
+                  : SUPPRESSION[after.status]}
+              </dd>
+            </div>
+          </dl>
+        </>
+      ) : (
+        <p className="text-2">
+          Zelle überfahren oder antippen, um Vorher und Nachher zu vergleichen.
+        </p>
+      )}
+    </div>
+  );
+}
 
 export function Gate() {
   const { run, ks, setK } = useAppState();
   const g = run.gate;
   const [showMeans, setShowMeans] = useState(true);
+  const [pinnedChoice, setPinned] = useState<CellRef | null>(null);
+  const [hovered, setHovered] = useState<CellRef | null>(null);
+  const [focused, setFocused] = useState<CellRef | null>(null);
+  // Switching the tenant changes the categories; ignore cells that no longer exist.
+  const known = (c: CellRef | null) =>
+    c && g.rows.includes(c.row) && g.cols.includes(c.col) ? c : null;
+  const pinned = known(pinnedChoice);
+  const active = pinned ?? known(hovered) ?? known(focused);
+  const selection: HeatSelection = {
+    active,
+    pinned,
+    onHover: setHovered,
+    onFocus: setFocused,
+    onToggle: (cell) => {
+      if (pinned?.row !== cell.row || pinned.col !== cell.col) return setPinned(cell);
+      // Unpinning also drops the preview, otherwise the cell would stay highlighted.
+      setPinned(null);
+      setHovered(null);
+      setFocused(null);
+    },
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setPinned(null);
+      setHovered(null);
+      setFocused(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const primary = g.after.filter((c) => c.status === 'primary').length;
   const secondary = g.after.filter((c) => c.status === 'secondary').length;
   const affected = g.before
@@ -72,42 +159,47 @@ export function Gate() {
         </span>
       </div>
 
-      <div className="grid grid--2 gate-compare">
-        <Card
-          title="Vor dem Gate"
-          subtitle="nur Zone C"
-          actions={<Badge tone="warning">intern</Badge>}
-          accent="c"
-        >
-          <HeatTable
-            rows={g.rows}
-            cols={g.cols}
-            rowLabel={rowLabel}
-            showValues={showMeans}
-            caption="Tabelle vor dem Privacy Gate"
-            cells={g.before.map((c) => ({ ...c, status: 'published' as const }))}
-          />
-        </Card>
-        <Card
-          title="Nach dem Gate"
-          subtitle="an Zone D"
-          actions={
-            <Badge tone="success" dot>
-              freigegeben
-            </Badge>
-          }
-          accent="d"
-        >
-          <HeatTable
-            rows={g.rows}
-            cols={g.cols}
-            rowLabel={rowLabel}
-            showValues={showMeans}
-            caption="Tabelle nach dem Privacy Gate"
-            cells={g.after}
-          />
-          <HeatLegend />
-        </Card>
+      <div className="gate-sync">
+        <div className="grid grid--2 gate-compare">
+          <Card
+            title="Vor dem Gate"
+            subtitle="nur Zone C"
+            actions={<Badge tone="warning">intern</Badge>}
+            accent="c"
+          >
+            <HeatTable
+              rows={g.rows}
+              cols={g.cols}
+              rowLabel={rowLabel}
+              showValues={showMeans}
+              caption="Tabelle vor dem Privacy Gate"
+              cells={g.before.map((c) => ({ ...c, status: 'published' as const }))}
+              selection={selection}
+            />
+          </Card>
+          <Card
+            title="Nach dem Gate"
+            subtitle="an Zone D"
+            actions={
+              <Badge tone="success" dot>
+                freigegeben
+              </Badge>
+            }
+            accent="d"
+          >
+            <HeatTable
+              rows={g.rows}
+              cols={g.cols}
+              rowLabel={rowLabel}
+              showValues={showMeans}
+              caption="Tabelle nach dem Privacy Gate"
+              cells={g.after}
+              selection={selection}
+            />
+            <HeatLegend />
+          </Card>
+        </div>
+        <CellComparison gate={g} cell={active} pinned={pinned != null} />
       </div>
     </div>
   );
