@@ -945,5 +945,309 @@
       "test": "Anteil unterdrückter Zellen, Block B",
       "verdict": "supported"
     }
+  ],
+  "dataSource": {
+    "id": "simulator",
+    "label": "Simulator (Stadtwerke Musterstadt)",
+    "kind": "synthetic",
+    "description": "Fiktiver Mandant Stadtwerke Musterstadt mit 10 000 Kund:innen aus dem eigenen Simulator. Alle Werte, auch die Zusammenhänge, folgen einem angenommenen Modell.",
+    "population": 10000,
+    "invited": 5000,
+    "target": {
+      "variable": "satisfaction_overall",
+      "label": "Gesamtzufriedenheit",
+      "scaleMin": 1,
+      "scaleMax": 5,
+      "topBox": "Top-2-Box: Bewertung 4 oder 5"
+    },
+    "roles": [
+      {
+        "role": "Segmente (θ₃)",
+        "value": "Region (5) × Tarif (4) = 20 Segmente"
+      },
+      {
+        "role": "Merkmale aus dem Fragebogen (M1)",
+        "value": "Region, Tarif, Altersgruppe, Vertragslaufzeit-Klasse"
+      },
+      {
+        "role": "CRM-Merkmale (nur M2)",
+        "value": "Alter, Vertragslaufzeit in Monaten, Verbrauch"
+      },
+      {
+        "role": "Raking",
+        "value": "Region, Tarif, Altersgruppe"
+      },
+      {
+        "role": "weitere Antworten",
+        "value": "NPS, fünf Likert-Items"
+      }
+    ]
+  },
+  "walkthrough": [
+    {
+      "rep": 1,
+      "seed": 20260,
+      "population": 10000,
+      "invited": 4959,
+      "responded": 1237,
+      "analysed": 1088,
+      "targetMissing": 60,
+      "linked": 656,
+      "truth": 3.004,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 3.1342
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 3.0572
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 3.1369
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 3.0559
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 3.1372
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 3.0573
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 3.2912
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 3.2242
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "seed": 20261,
+      "population": 10000,
+      "invited": 5022,
+      "responded": 1266,
+      "analysed": 1131,
+      "targetMissing": 55,
+      "linked": 666,
+      "truth": 2.996,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 3.1143
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 3.0648
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 3.1247
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 3.0758
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 3.1162
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 3.0668
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 3.2663
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 3.2074
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "seed": 20262,
+      "population": 10000,
+      "invited": 5019,
+      "responded": 1242,
+      "analysed": 1079,
+      "targetMissing": 48,
+      "linked": 666,
+      "truth": 3.0112,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 3.1756
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 3.1398
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 3.1705
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 3.1344
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 3.1731
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 3.1361
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 3.313
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 3.274
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "seed": 20263,
+      "population": 10000,
+      "invited": 4977,
+      "responded": 1223,
+      "analysed": 1091,
+      "targetMissing": 65,
+      "linked": 643,
+      "truth": 2.9978,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 3.0838
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 3.0195
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 3.0733
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 3.0101
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 3.0862
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 3.0202
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 3.2365
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 3.1635
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "seed": 20264,
+      "population": 10000,
+      "invited": 5008,
+      "responded": 1208,
+      "analysed": 1071,
+      "targetMissing": 57,
+      "linked": 648,
+      "truth": 3.0027,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 3.0976
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 3.0243
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 3.0868
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 3.0138
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 3.1004
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 3.0225
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 3.2322
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 3.1585
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,1257 @@
+{
+  "tenant": "gss_1972_2024",
+  "replications": {
+    "blockA": 1000,
+    "blockB": 200
+  },
+  "blockA": [
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.0039,
+      "rmse": 0.0234,
+      "coverage": 0.956,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0065
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0015,
+      "rmse": 0.014,
+      "coverage": 0.953,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.0067
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0054,
+      "rmse": 0.1338,
+      "coverage": 0.9511,
+      "mcseBias": 0.0042,
+      "mcseCoverage": 0.0068
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.0039,
+      "rmse": 0.0239,
+      "coverage": 0.94,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0075
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0015,
+      "rmse": 0.0144,
+      "coverage": 0.947,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0071
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0059,
+      "rmse": 0.1371,
+      "coverage": 0.9407,
+      "mcseBias": 0.0043,
+      "mcseCoverage": 0.0075
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.004,
+      "rmse": 0.0233,
+      "coverage": 0.953,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0067
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0016,
+      "rmse": 0.014,
+      "coverage": 0.953,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.0067
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0052,
+      "rmse": 0.1296,
+      "coverage": 0.9577,
+      "mcseBias": 0.0041,
+      "mcseCoverage": 0.0064
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.1208,
+      "rmse": 0.1244,
+      "coverage": 0.011,
+      "mcseBias": 0.0009,
+      "mcseCoverage": 0.0033
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0595,
+      "rmse": 0.0625,
+      "coverage": 0.106,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0097
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.1125,
+      "rmse": 0.201,
+      "coverage": 0.8597,
+      "mcseBias": 0.0053,
+      "mcseCoverage": 0.0106
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.0018,
+      "rmse": 0.0224,
+      "coverage": 0.962,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.006
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0004,
+      "rmse": 0.0136,
+      "coverage": 0.962,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.006
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.005,
+      "rmse": 0.134,
+      "coverage": 0.9527,
+      "mcseBias": 0.0042,
+      "mcseCoverage": 0.0067
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.0019,
+      "rmse": 0.0229,
+      "coverage": 0.947,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0071
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0004,
+      "rmse": 0.0139,
+      "coverage": 0.954,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.0066
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.0055,
+      "rmse": 0.1373,
+      "coverage": 0.9406,
+      "mcseBias": 0.0043,
+      "mcseCoverage": 0.0075
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.0019,
+      "rmse": 0.0223,
+      "coverage": 0.963,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.006
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0005,
+      "rmse": 0.0135,
+      "coverage": 0.962,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.006
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.0048,
+      "rmse": 0.1297,
+      "coverage": 0.9592,
+      "mcseBias": 0.0041,
+      "mcseCoverage": 0.0062
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.112,
+      "rmse": 0.1157,
+      "coverage": 0.03,
+      "mcseBias": 0.0009,
+      "mcseCoverage": 0.0054
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0544,
+      "rmse": 0.0574,
+      "coverage": 0.158,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0115
+    },
+    {
+      "mechanism": "MCAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.1082,
+      "rmse": 0.1988,
+      "coverage": 0.8681,
+      "mcseBias": 0.0053,
+      "mcseCoverage": 0.0104
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.1077,
+      "rmse": 0.1102,
+      "coverage": 0.001,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.001
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0576,
+      "rmse": 0.0594,
+      "coverage": 0.025,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0049
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0802,
+      "rmse": 0.1549,
+      "coverage": 0.8617,
+      "mcseBias": 0.0042,
+      "mcseCoverage": 0.0107
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.1079,
+      "rmse": 0.1105,
+      "coverage": 0.003,
+      "mcseBias": 0.0008,
+      "mcseCoverage": 0.0017
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0578,
+      "rmse": 0.0596,
+      "coverage": 0.021,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0045
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0804,
+      "rmse": 0.1574,
+      "coverage": 0.8444,
+      "mcseBias": 0.0042,
+      "mcseCoverage": 0.0112
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.1102,
+      "rmse": 0.1126,
+      "coverage": 0.001,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.001
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.0591,
+      "rmse": 0.0608,
+      "coverage": 0.017,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0041
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.0825,
+      "rmse": 0.1524,
+      "coverage": 0.8619,
+      "mcseBias": 0.004,
+      "mcseCoverage": 0.0106
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.2261,
+      "rmse": 0.2279,
+      "coverage": 0.0,
+      "mcseBias": 0.0009,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.122,
+      "rmse": 0.1235,
+      "coverage": 0.0,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.1924,
+      "rmse": 0.2538,
+      "coverage": 0.6799,
+      "mcseBias": 0.0052,
+      "mcseCoverage": 0.0133
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.044,
+      "rmse": 0.0501,
+      "coverage": 0.577,
+      "mcseBias": 0.0008,
+      "mcseCoverage": 0.0156
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0205,
+      "rmse": 0.0249,
+      "coverage": 0.751,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0137
+    },
+    {
+      "mechanism": "MAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.0418,
+      "rmse": 0.1447,
+      "coverage": 0.9222,
+      "mcseBias": 0.0044,
+      "mcseCoverage": 0.0085
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.0438,
+      "rmse": 0.0503,
+      "coverage": 0.558,
+      "mcseBias": 0.0008,
+      "mcseCoverage": 0.0157
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0204,
+      "rmse": 0.0251,
+      "coverage": 0.718,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0142
+    },
+    {
+      "mechanism": "MAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.0417,
+      "rmse": 0.1472,
+      "coverage": 0.9132,
+      "mcseBias": 0.0045,
+      "mcseCoverage": 0.0089
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.044,
+      "rmse": 0.0501,
+      "coverage": 0.575,
+      "mcseBias": 0.0008,
+      "mcseCoverage": 0.0156
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0205,
+      "rmse": 0.0249,
+      "coverage": 0.748,
+      "mcseBias": 0.0004,
+      "mcseCoverage": 0.0137
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.0418,
+      "rmse": 0.1411,
+      "coverage": 0.927,
+      "mcseBias": 0.0043,
+      "mcseCoverage": 0.0082
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.1557,
+      "rmse": 0.1587,
+      "coverage": 0.0,
+      "mcseBias": 0.001,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.0776,
+      "rmse": 0.0801,
+      "coverage": 0.03,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0054
+    },
+    {
+      "mechanism": "MAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.1504,
+      "rmse": 0.2319,
+      "coverage": 0.7934,
+      "mcseBias": 0.0056,
+      "mcseCoverage": 0.0123
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.4754,
+      "rmse": 0.4757,
+      "coverage": 0.0,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.2758,
+      "rmse": 0.2762,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.4308,
+      "rmse": 0.4508,
+      "coverage": 0.1026,
+      "mcseBias": 0.0036,
+      "mcseCoverage": 0.0085
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.475,
+      "rmse": 0.4754,
+      "coverage": 0.0,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.2755,
+      "rmse": 0.276,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.4309,
+      "rmse": 0.4516,
+      "coverage": 0.0972,
+      "mcseBias": 0.0037,
+      "mcseCoverage": 0.0084
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.4731,
+      "rmse": 0.4734,
+      "coverage": 0.0,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.2743,
+      "rmse": 0.2747,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.4288,
+      "rmse": 0.4481,
+      "coverage": 0.1052,
+      "mcseBias": 0.0035,
+      "mcseCoverage": 0.0085
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ1",
+      "bias": 0.5565,
+      "rmse": 0.5571,
+      "coverage": 0.0,
+      "mcseBias": 0.0008,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ2",
+      "bias": 0.3349,
+      "rmse": 0.3355,
+      "coverage": 0.0,
+      "mcseBias": 0.0006,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": false,
+      "estimand": "θ3",
+      "bias": 0.5095,
+      "rmse": 0.5337,
+      "coverage": 0.1369,
+      "mcseBias": 0.0044,
+      "mcseCoverage": 0.0092
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.4285,
+      "rmse": 0.4291,
+      "coverage": 0.0,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.2411,
+      "rmse": 0.2416,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "CC",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.4041,
+      "rmse": 0.4276,
+      "coverage": 0.1548,
+      "mcseBias": 0.0039,
+      "mcseCoverage": 0.0102
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.4287,
+      "rmse": 0.4293,
+      "coverage": 0.0,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.2412,
+      "rmse": 0.2418,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "Hot-Deck",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.4044,
+      "rmse": 0.4286,
+      "coverage": 0.1474,
+      "mcseBias": 0.004,
+      "mcseCoverage": 0.01
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.4255,
+      "rmse": 0.4261,
+      "coverage": 0.0,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.2391,
+      "rmse": 0.2397,
+      "coverage": 0.0,
+      "mcseBias": 0.0005,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE ohne CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.4013,
+      "rmse": 0.4241,
+      "coverage": 0.157,
+      "mcseBias": 0.0038,
+      "mcseCoverage": 0.0101
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ1",
+      "bias": 0.5128,
+      "rmse": 0.5136,
+      "coverage": 0.0,
+      "mcseBias": 0.0009,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ2",
+      "bias": 0.3006,
+      "rmse": 0.3015,
+      "coverage": 0.0,
+      "mcseBias": 0.0007,
+      "mcseCoverage": 0.0
+    },
+    {
+      "mechanism": "MNAR",
+      "method": "MICE mit CRM",
+      "weighting": true,
+      "estimand": "θ3",
+      "bias": 0.4845,
+      "rmse": 0.5136,
+      "coverage": 0.1886,
+      "mcseBias": 0.0048,
+      "mcseCoverage": 0.0106
+    }
+  ],
+  "blockB": [
+    {
+      "mode": "M1",
+      "k": 3,
+      "method": "CC",
+      "suppressedShare": 0.7138,
+      "informationLoss": 0.0017,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.051
+    },
+    {
+      "mode": "M1",
+      "k": 5,
+      "method": "CC",
+      "suppressedShare": 0.7522,
+      "informationLoss": 0.0036,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.051
+    },
+    {
+      "mode": "M1",
+      "k": 10,
+      "method": "CC",
+      "suppressedShare": 0.8431,
+      "informationLoss": 0.0614,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.051
+    },
+    {
+      "mode": "M1",
+      "k": 3,
+      "method": "MICE ohne CRM",
+      "suppressedShare": 0.7065,
+      "informationLoss": 0.0015,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0455
+    },
+    {
+      "mode": "M1",
+      "k": 5,
+      "method": "MICE ohne CRM",
+      "suppressedShare": 0.7454,
+      "informationLoss": 0.0026,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0455
+    },
+    {
+      "mode": "M1",
+      "k": 10,
+      "method": "MICE ohne CRM",
+      "suppressedShare": 0.8358,
+      "informationLoss": 0.052,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0455
+    },
+    {
+      "mode": "M2",
+      "k": 3,
+      "method": "CC",
+      "suppressedShare": 0.7596,
+      "informationLoss": 0.016,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0903
+    },
+    {
+      "mode": "M2",
+      "k": 5,
+      "method": "CC",
+      "suppressedShare": 0.8068,
+      "informationLoss": 0.0483,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0903
+    },
+    {
+      "mode": "M2",
+      "k": 10,
+      "method": "CC",
+      "suppressedShare": 0.8965,
+      "informationLoss": 0.1365,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.0903
+    },
+    {
+      "mode": "M2",
+      "k": 3,
+      "method": "MICE mit CRM",
+      "suppressedShare": 0.7521,
+      "informationLoss": 0.012,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.082
+    },
+    {
+      "mode": "M2",
+      "k": 5,
+      "method": "MICE mit CRM",
+      "suppressedShare": 0.8019,
+      "informationLoss": 0.043,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.082
+    },
+    {
+      "mode": "M2",
+      "k": 10,
+      "method": "MICE mit CRM",
+      "suppressedShare": 0.892,
+      "informationLoss": 0.1294,
+      "disclosureWithGate": 0.0,
+      "disclosureWithoutGate": 0.082
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Unter MAR reduziert MICE mit CRM-Hilfsvariablen den Bias gegenüber CC und gegenüber MICE ohne CRM.",
+      "test": "Bias θ₁, θ₂, θ₃ in Block A, MAR",
+      "verdict": "rejected"
+    },
+    {
+      "id": "H2",
+      "statement": "Unter MCAR sind alle Verfahren annähernd unverzerrt; CRM-gestützte Imputation verbessert vor allem den RMSE.",
+      "test": "Bias und RMSE, MCAR",
+      "verdict": "rejected"
+    },
+    {
+      "id": "H3",
+      "statement": "Unter MNAR verringert CRM-gestützte Imputation den Bias nur teilweise; keine Methode erreicht die nominale Abdeckung.",
+      "test": "Bias und Abdeckung, MNAR",
+      "verdict": "partially"
+    },
+    {
+      "id": "H4",
+      "statement": "Raking allein reduziert den Bias unter MAR deutlich, aber weniger als MICE mit CRM, weil nur Randverteilungen genutzt werden.",
+      "test": "Bias, MAR, Gewichtung ja/nein",
+      "verdict": "partially"
+    },
+    {
+      "id": "H5",
+      "statement": "Mit Privacy Gate bleibt die Offenlegungsrate für k ≥ 5 bei null – auch nach CRM-gestützter Imputation. Ohne Gate ist sie deutlich größer als null.",
+      "test": "Offenlegungsrate, Block B",
+      "verdict": "supported"
+    },
+    {
+      "id": "H6",
+      "statement": "Der Anteil unterdrückter Zellen steigt mit k und ist in M2 höher als in M1, weil nur Teilnehmende mit Einwilligung verknüpft werden.",
+      "test": "Anteil unterdrückter Zellen, Block B",
+      "verdict": "supported"
+    }
+  ],
+  "dataSource": {
+    "id": "gss",
+    "label": "General Social Survey 1972–2024 (echte Daten)",
+    "kind": "real",
+    "description": "Echte Befragte des General Social Survey (USA) 1972–2024. Sie bilden die Grundgesamtheit: Ihre echten Antworten sind die Wahrheit. Simuliert werden nur Einladung, Teilnahme, Einwilligung und Lücken.",
+    "population": 60852,
+    "invited": 5000,
+    "target": {
+      "variable": "satfin",
+      "label": "Zufriedenheit mit der finanziellen Lage",
+      "scaleMin": 1,
+      "scaleMax": 3,
+      "topBox": "Top-Box: „pretty well satisfied“ (3)"
+    },
+    "roles": [
+      {
+        "role": "Segmente (θ₃)",
+        "value": "Region (4 Census-Regionen) × Bildungsabschluss (5) = 20 Segmente"
+      },
+      {
+        "role": "Merkmale aus dem Fragebogen (M1)",
+        "value": "Region, Bildungsabschluss, Altersgruppe, Einkommensklasse, Geschlecht"
+      },
+      {
+        "role": "CRM-Merkmale (nur M2)",
+        "value": "Alter, Schuljahre, Familieneinkommen (konstante Dollar)"
+      },
+      {
+        "role": "Raking",
+        "value": "Region, Bildungsabschluss, Altersgruppe, Geschlecht"
+      },
+      {
+        "role": "weitere Antworten",
+        "value": "happy, finrela, finalter, class (echte GSS-Antworten)"
+      }
+    ],
+    "citation": "Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan, Stephen L. General Social Survey 1972–2024. [Machine-readable data file]. Principal Investigator, Michael Davern; Co-Principal Investigators, Rene Bautista, Jeremy Freese, Pamela Herd and Stephen L. Morgan. NORC ed. Chicago, 2026. 1 datafile and 1 codebook (2024 Release 3a).",
+    "url": "https://gss.norc.org/get-the-data",
+    "release": "GSS 1972–2024 Cross-Sectional Cumulative Data, Release 3a (Juli 2026)",
+    "license": "Frei herunterladbar nach den Nutzungsbedingungen von NORC; keine offene Lizenz für die Weitergabe. Die Rohdaten liegen deshalb nicht im Repository."
+  },
+  "walkthrough": [
+    {
+      "rep": 1,
+      "seed": 20260,
+      "population": 60852,
+      "invited": 4948,
+      "responded": 1234,
+      "analysed": 1067,
+      "targetMissing": 51,
+      "linked": 636,
+      "truth": 2.016,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 2.123
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 2.0532
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 2.1256
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 2.0561
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 2.1186
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 2.0488
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 2.2369
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 2.1616
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "seed": 20261,
+      "population": 60852,
+      "invited": 5053,
+      "responded": 1319,
+      "analysed": 1156,
+      "targetMissing": 69,
+      "linked": 710,
+      "truth": 2.016,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 2.1297
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 2.0723
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 2.128
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 2.0707
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 2.1347
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 2.0753
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 2.2535
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 2.1901
+        }
+      ]
+    },
+    {
+      "rep": 3,
+      "seed": 20262,
+      "population": 60852,
+      "invited": 5053,
+      "responded": 1263,
+      "analysed": 1114,
+      "targetMissing": 54,
+      "linked": 698,
+      "truth": 2.016,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 2.0764
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 2.0244
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 2.0844
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 2.0379
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 2.0744
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 2.0232
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 2.169
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 2.1028
+        }
+      ]
+    },
+    {
+      "rep": 4,
+      "seed": 20263,
+      "population": 60852,
+      "invited": 5085,
+      "responded": 1262,
+      "analysed": 1096,
+      "targetMissing": 40,
+      "linked": 645,
+      "truth": 2.016,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 2.1468
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 2.0794
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 2.1505
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 2.0844
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 2.1469
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 2.0774
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 2.2704
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 2.1958
+        }
+      ]
+    },
+    {
+      "rep": 5,
+      "seed": 20264,
+      "population": 60852,
+      "invited": 5031,
+      "responded": 1243,
+      "analysed": 1068,
+      "targetMissing": 51,
+      "linked": 641,
+      "truth": 2.016,
+      "estimates": [
+        {
+          "method": "CC",
+          "weighting": false,
+          "estimate": 2.1101
+        },
+        {
+          "method": "CC",
+          "weighting": true,
+          "estimate": 2.0336
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": false,
+          "estimate": 2.1199
+        },
+        {
+          "method": "Hot-Deck",
+          "weighting": true,
+          "estimate": 2.0405
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": false,
+          "estimate": 2.1154
+        },
+        {
+          "method": "MICE ohne CRM",
+          "weighting": true,
+          "estimate": 2.0355
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": false,
+          "estimate": 2.2546
+        },
+        {
+          "method": "MICE mit CRM",
+          "weighting": true,
+          "estimate": 2.1553
+        }
+      ]
+    }
+  ]
+}

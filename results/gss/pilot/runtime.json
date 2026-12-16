@@ -1,0 +1,14 @@
+{
+  "block-a": {
+    "unit_seconds_mean": 5.431,
+    "full_units": 3000,
+    "full_hours_one_core": 4.53,
+    "full_hours_8_workers": 0.57
+  },
+  "block-b": {
+    "unit_seconds_mean": 6.133,
+    "full_units": 200,
+    "full_hours_one_core": 0.34,
+    "full_hours_8_workers": 0.04
+  }
+}
