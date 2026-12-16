@@ -99,3 +99,35 @@ def test_export_writes_valid_package(built, monkeypatch, tmp_path):
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["meta"]["schemaVersion"].startswith("1.")
     assert path.stat().st_size < 5 * 1024 * 1024
+
+
+def test_real_data_evaluation_comes_first(tmp_path):
+    example = repo_root() / "contracts" / "demo-data" / "example" / "demo-data.json"
+    real = copy.deepcopy(json.loads(example.read_text(encoding="utf-8"))["evaluation"])
+    real["tenant"] = "gss_1972_2024"
+    real["dataSource"] = {
+        "id": "gss",
+        "label": "General Social Survey 1972–2024",
+        "kind": "real",
+        "description": "Echte Befragte als Grundgesamtheit.",
+        "population": 60_000,
+        "invited": 5_000,
+        "target": {
+            "variable": "satfin",
+            "label": "Zufriedenheit mit der finanziellen Lage",
+            "scaleMin": 1,
+            "scaleMax": 3,
+            "topBox": "Top-Box",
+        },
+        "roles": [{"role": "Segmente", "value": "Region × Bildung"}],
+        "url": "https://gss.norc.org/get-the-data",
+    }
+    path = tmp_path / "evaluation.json"
+    path.write_text(json.dumps(real), encoding="utf-8")
+    package, _ = build_package(
+        FAST, tenants=["stadtwerke_musterstadt"], evaluation=None, evaluation_real=path
+    )
+    validate_schema(package, SCHEMA)
+    assert [e["tenant"] for e in package["evaluations"]][0] == "gss_1972_2024"
+    assert package["evaluations"][1] == package["evaluation"]
+    assert package["meta"]["schemaVersion"] == "1.2.0"

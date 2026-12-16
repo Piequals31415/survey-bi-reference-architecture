@@ -13,7 +13,7 @@ from demo_export.checks import check_release, check_size, validate_schema
 from demo_export.pipeline import Settings, build_tenant
 from demo_export.tenants import PROFILES
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 FILE_NAME = "demo-data.json"
 
 
@@ -40,11 +40,20 @@ def load_evaluation(path: Path | None, root: Path) -> tuple[dict, str]:
     return json.loads(example.read_text(encoding="utf-8"))["evaluation"], "example"
 
 
+def load_real_evaluation(path: Path | None) -> dict | None:
+    """Evaluation on the real GSS population (#64), if it was run."""
+    if path is None or not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("evaluation", data)
+
+
 def build_package(
     settings: Settings,
     tenants: list[str] | None = None,
     evaluation: Path | None = None,
     root: Path | None = None,
+    evaluation_real: Path | None = None,
 ) -> tuple[dict, set[str]]:
     root = root or repo_root()
     config_dir = simulator_configs()
@@ -54,6 +63,7 @@ def build_package(
         entries.append(entry)
         forbidden |= ids
     eval_block, eval_source = load_evaluation(evaluation, root)
+    real = load_real_evaluation(evaluation_real)
     package = {
         "meta": {
             "schemaVersion": SCHEMA_VERSION,
@@ -65,6 +75,9 @@ def build_package(
         "tenants": entries,
         "evaluation": eval_block,
     }
+    if real is not None:
+        # Real data first: it is the default view of the web frontend.
+        package["evaluations"] = [real, eval_block]
     return package, forbidden
 
 
@@ -73,12 +86,17 @@ def export(
     settings: Settings | None = None,
     tenants: list[str] | None = None,
     evaluation: Path | None = None,
+    evaluation_real: Path | None = None,
 ) -> Path:
     """Build the package, check it (schema, R1) and write it. Nothing is written on failure."""
     root = repo_root()
     if evaluation is None:
         evaluation = root / "results" / "web" / "evaluation.json"
-    package, forbidden = build_package(settings or Settings(), tenants, evaluation, root)
+    if evaluation_real is None:
+        evaluation_real = root / "results" / "gss" / "web" / "evaluation.json"
+    package, forbidden = build_package(
+        settings or Settings(), tenants, evaluation, root, evaluation_real
+    )
     schema_path = root / "contracts" / "demo-data" / "demo-data.schema.json"
     validate_schema(package, schema_path)
     check_release(package, forbidden)

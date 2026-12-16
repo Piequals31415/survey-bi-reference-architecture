@@ -37,6 +37,23 @@ def _work(block: str, mechanism: str, rep: int, settings: RunSettings, parts: st
     return time.perf_counter() - start
 
 
+def source_info(settings: RunSettings) -> dict:
+    """Data source of the run; for the GSS release, checksum and content hash of the data."""
+    info = {"name": settings.source, "label": settings.spec.label}
+    if settings.source == "gss":
+        from evaluation import gss
+
+        population, digest = gss.load_population()
+        info |= {
+            "release": gss.RELEASE,
+            "url": gss.URL,
+            "zip_sha256": gss.ZIP_SHA256,
+            "population": len(population.customers),
+            "population_sha256": digest,
+        }
+    return info
+
+
 def git_commit() -> dict:
     def git(*args: str) -> str:
         return subprocess.run(
@@ -62,6 +79,7 @@ def run_block(
         raise SystemExit(f"{parts} belongs to a run with other settings; remove it first")
     stamp.write_text(json.dumps(settings.to_dict(), indent=2))
 
+    source = source_info(settings)  # fails early if the GSS data are missing
     units = tasks(block, settings.reps)
     todo = [u for u in units if not _part_path(parts, u[1], u[2]).exists()]
     log(f"{block}: {len(units)} units, {len(units) - len(todo)} done, {len(todo)} to run")
@@ -87,6 +105,7 @@ def run_block(
     raw.to_parquet(out / "raw.parquet", index=False)
     meta = {
         "block": block,
+        "source": source,
         "settings": settings.to_dict(),
         "seeds": {"base": BASE_SEED, "first": BASE_SEED, "last": BASE_SEED + settings.reps - 1},
         "units": len(units),

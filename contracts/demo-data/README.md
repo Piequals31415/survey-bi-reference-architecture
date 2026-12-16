@@ -4,7 +4,7 @@ Das Web-Frontend ([apps/web](../../apps/web/README.md)) liest genau ein JSON-Dok
 
 | Datei | Inhalt |
 |---|---|
-| `demo-data.schema.json` | Schema, Version 1.x (aktuell 1.1.0) |
+| `demo-data.schema.json` | Schema, Version 1.x (aktuell 1.2.0) |
 | `example/demo-data.json` | Beispieldaten nach dem Schema |
 | `scripts/generate-example.mjs` | Erzeugt die Beispieldaten deterministisch (`node scripts/generate-example.mjs`) |
 
@@ -19,6 +19,7 @@ tenants[]   Mandant mit Dimensionen (z. B. Region × Tarif), Zone A und B (laufu
     pipeline  Stufen 1–8 (6a–6d) mit Protokoll und Lineage
     gate      Erklärbeispiel vor/nach dem Privacy Gate (synthetisch)
 evaluation  Block A (Schätzgüte), Block B (Geheimhaltung), Hypothesen H1–H6
+evaluations dieselbe Auswertung je Datenquelle (echte GSS-Daten, Simulator), optional
 ```
 
 ## Regeln
@@ -33,6 +34,7 @@ evaluation  Block A (Schätzgüte), Block B (Geheimhaltung), Hypothesen H1–H6
 |---|---|
 | 1.0.0 | Erste Fassung (#19) |
 | 1.1.0 | Optional `meta.evaluationSource` (Herkunft des Evaluationsblocks) und `tenant.dimensions.detail` (dritte Dimension der Detailtabelle, `cell.ageGroup` trägt deren Wert; fehlt sie, gilt die Altersgruppe). Abwärtskompatibel (#18) |
+| 1.2.0 | Optional `evaluations[]` (Evaluation je Datenquelle, erster Eintrag = Standardansicht), in `evaluation` optional `dataSource` (Herkunft, Zitation, Rollen der Variablen) und `walkthrough` (einzelne Replikationen Schritt für Schritt). Abwärtskompatibel (#64) |
 
 ## Beispieldaten und echter Export
 

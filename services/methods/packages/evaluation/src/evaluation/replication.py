@@ -21,50 +21,53 @@ from methods_core import (
 )
 
 from evaluation.design import (
-    ANSWERS,
     BLOCK_B_MECHANISM,
     BLOCK_B_METHODS,
-    CRM_PREDICTORS,
-    DOMAIN,
     K_VALUES,
     MECHANISMS,
     METHODS,
     MODES,
-    PUBLISHED_TABLES,
-    QUASI_IDENTIFIERS,
-    TARGET,
-    TOP2_THRESHOLD,
     WEIGHTING,
     RunSettings,
+    Source,
 )
 from evaluation.prepare import (
-    SELF_REPORTED,
     Prepared,
     cell_key,
     method_rng,
     prepare,
-    simulate_replication,
+    replication_data,
 )
 
-M1_PREDICTORS = ("duration_seconds", *SELF_REPORTED)
-M2_PREDICTORS = (*M1_PREDICTORS, *CRM_PREDICTORS)
+
+def m1_predictors(source: Source) -> tuple[str, ...]:
+    """Paradata and self-reported attributes: available without linkage."""
+    return ("duration_seconds", *source.self_reported)
+
+
+def m2_predictors(source: Source) -> tuple[str, ...]:
+    """Additionally the exact CRM attributes of zone A (linkage consent only)."""
+    return (*m1_predictors(source), *source.crm_predictors)
 
 
 def impute(
     data: Prepared, method: str, rng: np.random.Generator, settings: RunSettings
 ) -> list[pd.DataFrame]:
     """Completed datasets of a method: one for CC and hot-deck, m for MICE."""
+    src = data.source
     if method == "cc":
-        return [complete_case(data.m1, [TARGET])]
+        return [complete_case(data.m1, [src.target])]
     if method == "hot_deck":
-        return hot_deck(data.m1, list(ANSWERS), list(DOMAIN), rng).datasets
+        return hot_deck(data.m1, list(src.answers), list(src.domain), rng).datasets
     if method == "mice":
-        frame, predictors = data.m1, M1_PREDICTORS
+        frame, predictors = data.m1, m1_predictors(src)
     elif method == "mice_crm":
-        frame, predictors = data.m2, M2_PREDICTORS
+        frame, predictors = data.m2, m2_predictors(src)
     else:
         raise ValueError(f"unknown method '{method}'")
-    result = mice(frame, list(ANSWERS), list(predictors), rng, m=settings.m, n_iter=settings.n_iter)
+    result = mice(
+        frame, list(src.answers), list(predictors), rng, m=settings.m, n_iter=settings.n_iter
+    )
     return result.datasets
 
 
@@ -90,15 +93,16 @@ def _row(estimand: str, cell: str, est: Estimate, truth: float, n: int) -> dict:
 
 def estimate_all(datasets: list[pd.DataFrame], weights: pd.Series | None, data: Prepared):
     """θ1, θ2 and θ3 (pooled with Rubin's rules over the datasets)."""
+    src = data.source
     n = len(datasets[0])
     t1, t2 = [], []
     cells: dict[str, list[Estimate]] = {}
     cell_n: dict[str, int] = {}
     for d in datasets:
-        y = d[TARGET]
+        y = d[src.target]
         t1.append(mean(y, weights))
-        t2.append(proportion(y >= TOP2_THRESHOLD, weights))
-        keys = cell_key(d)
+        t2.append(proportion(y >= src.top_threshold, weights))
+        keys = cell_key(d, src.domain)
         for key, idx in d.groupby(keys, sort=True).indices.items():
             cell_n[key] = len(idx)
             if len(idx) >= 2:
@@ -119,7 +123,7 @@ def estimate_all(datasets: list[pd.DataFrame], weights: pd.Series | None, data: 
 
 def block_a(mechanism: str, rep: int, settings: RunSettings) -> pd.DataFrame:
     """All 4 × 2 conditions of block A on the dataset of (mechanism, rep)."""
-    data = prepare(simulate_replication(mechanism, rep, settings.fixed))
+    data = load(mechanism, rep, settings)
     rows = []
     for method in METHODS:
         datasets = impute(data, method, method_rng(rep, mechanism, method), settings)
@@ -134,20 +138,27 @@ def block_a(mechanism: str, rep: int, settings: RunSettings) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def load(mechanism: str, rep: int, settings: RunSettings) -> Prepared:
+    """Dataset of (mechanism, rep) from the configured source, prepared as on the platform."""
+    tenant = replication_data(settings.source, mechanism, rep, settings.fixed)
+    return prepare(tenant, settings.spec)
+
+
 def _person_values(data: Prepared, mode: str, method: str, rng, settings) -> pd.DataFrame:
     """Analysis set with one value per person (mean over imputations) and the QIs."""
+    target, qis = data.source.target, list(data.source.quasi_identifiers)
     if method == "cc":
         frame = data.m1 if mode == "M1" else data.m2
-        out = complete_case(frame, [TARGET]).copy()
-        return out.set_index("pseudonym")[[*QUASI_IDENTIFIERS, TARGET]]
+        out = complete_case(frame, [target]).copy()
+        return out.set_index("pseudonym")[[*qis, target]]
     datasets = impute(data, method, rng, settings)
     out = datasets[0].copy()
-    out[TARGET] = np.mean([d[TARGET].to_numpy(float) for d in datasets], axis=0)
-    return out.set_index("pseudonym")[[*QUASI_IDENTIFIERS, TARGET]]
+    out[target] = np.mean([d[target].to_numpy(float) for d in datasets], axis=0)
+    return out.set_index("pseudonym")[[*qis, target]]
 
 
-def _disclosed(published, people: pd.DataFrame, truth: pd.Series) -> int:
-    found = disclose(published, people, TARGET)
+def _disclosed(published, people: pd.DataFrame, truth: pd.Series, target: str) -> int:
+    found = disclose(published, people, target)
     if found.empty:
         return 0
     return int((found.astype(float) == truth.loc[found.index].to_numpy()).sum())
@@ -156,7 +167,8 @@ def _disclosed(published, people: pd.DataFrame, truth: pd.Series) -> int:
 def block_b(rep: int, settings: RunSettings) -> pd.DataFrame:
     """All 2 × 3 × 2 conditions of block B on the MAR dataset of replication `rep`."""
     mechanism = BLOCK_B_MECHANISM
-    data = prepare(simulate_replication(mechanism, rep, settings.fixed))
+    data = load(mechanism, rep, settings)
+    target = data.source.target
     population = data.truth.domain_size.sum()
     rows = []
     for mode in MODES:
@@ -164,9 +176,9 @@ def block_b(rep: int, settings: RunSettings) -> pd.DataFrame:
             rng = method_rng(rep, mechanism, f"{mode}-{method}", block="B")
             people = _person_values(data, mode, method, rng, settings)
             truth = data.truth_by_pseudonym.loc[people.index]
-            working = [tabulate(people, list(by), TARGET) for by in PUBLISHED_TABLES]
+            working = [tabulate(people, list(by), target) for by in data.source.published_tables]
             open_tables = [w[["n", "mean"]] for w in working]
-            disclosed_open = _disclosed(open_tables, people, truth)
+            disclosed_open = _disclosed(open_tables, people, truth, target)
             for k in K_VALUES:
                 gated = [apply_gate(w, k).table for w in working]
                 occupied = sum(int((w["n"] > 0).sum()) for w in working)
@@ -192,7 +204,7 @@ def block_b(rep: int, settings: RunSettings) -> pd.DataFrame:
                         "theta3_rmse": float(np.sqrt((err**2).mean())) if len(err) else np.nan,
                         "theta3_cells_published": len(err),
                         "population_share_suppressed": float(size[hidden].sum() / population),
-                        "disclosed_with_gate": _disclosed(gated, people, truth),
+                        "disclosed_with_gate": _disclosed(gated, people, truth, target),
                         "disclosed_without_gate": disclosed_open,
                     }
                 )

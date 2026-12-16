@@ -14,6 +14,7 @@ uv run --project services/methods demo-export --out apps/web/public/data
 |---|---|
 | `--out` | Zielverzeichnis, geschrieben wird `demo-data.json` |
 | `--evaluation` | Evaluationsergebnisse (Standard `results/web/evaluation.json` aus #16) |
+| `--evaluation-real` | Evaluation auf echten Daten (Standard `results/gss/web/evaluation.json` aus #64) |
 | `--tenant` | Nur diesen Mandanten exportieren (mehrfach möglich) |
 | `--m` | Anzahl Imputationen (Standard 20) |
 
@@ -48,4 +49,4 @@ Der Export bricht mit Exit-Code 1 ab und schreibt nichts, wenn
 
 ## Evaluation
 
-Liegt `results/web/evaluation.json` vor (#16), wird es übernommen (`meta.evaluationSource = "pipeline"`). Sonst übernimmt der Export die Beispielwerte aus `contracts/demo-data/example` und setzt `evaluationSource = "example"`; die Evaluationsansicht weist dann auf vorläufige Werte hin.
+Liegt `results/web/evaluation.json` vor (#16), wird es übernommen (`meta.evaluationSource = "pipeline"`). Sonst übernimmt der Export die Beispielwerte aus `contracts/demo-data/example` und setzt `evaluationSource = "example"`; die Evaluationsansicht weist dann auf vorläufige Werte hin. Liegt zusätzlich `results/gss/web/evaluation.json` vor (#64), enthält das Paket `evaluations` mit beiden Quellen, die echten Daten zuerst (Schema 1.2).
