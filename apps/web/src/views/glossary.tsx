@@ -1,45 +1,26 @@
 import { useId, type KeyboardEvent, type ReactNode } from 'react';
 
+/** Short explanations for the tooltips; one sentence each. */
 export const GLOSSARY = {
   bias: {
     term: 'Verzerrung',
-    text: 'Wie weit das Ergebnis im Mittel über alle Wiederholungen neben der Wahrheit liegt. 0 heißt: Es trifft im Mittel genau.',
+    text: 'Wie weit das Ergebnis im Mittel aller Wiederholungen neben der Wahrheit liegt.',
   },
   imputation: {
     term: 'Imputation',
-    text: 'Fehlende Antworten werden geschätzt und aufgefüllt. Hot-Deck übernimmt die Antwort einer ähnlichen Person, MICE schätzt sie mehrmals aus den übrigen Angaben.',
+    text: 'Fehlende Antworten werden geschätzt und aufgefüllt.',
   },
   raking: {
     term: 'Gewichtung (Raking)',
-    text: 'Gruppen, die unter den Teilnehmenden zu selten sind, zählen stärker – bis Region, Alter usw. wieder zur Grundgesamtheit passen.',
+    text: 'Seltene Gruppen zählen stärker, bis Region, Alter usw. zur Grundgesamtheit passen.',
   },
   k: {
     term: 'k-Schwelle',
-    text: 'Eine Tabellenzelle wird nur veröffentlicht, wenn mindestens k Personen darin stecken. Kleinere Zellen blendet das Privacy Gate aus.',
-  },
-  mcar: {
-    term: 'MCAR',
-    text: 'Völlig zufällige Lücken: Wer fehlt, unterscheidet sich nicht von den anderen.',
+    text: 'Eine Tabellenzelle erscheint nur, wenn mindestens k Personen darin stecken.',
   },
   mar: {
     term: 'MAR',
-    text: 'Lücken hängen von bekannten Merkmalen ab, z. B. antworten Ältere öfter. Mit diesen Merkmalen lässt sich das ausgleichen.',
-  },
-  mnar: {
-    term: 'MNAR',
-    text: 'Lücken hängen von der Antwort selbst ab, z. B. antworten Unzufriedene seltener. Das lässt sich kaum ausgleichen.',
-  },
-  cc: {
-    term: 'CC',
-    text: 'Complete Case: Nur vollständige Antworten werden ausgewertet, Lücken werden weggelassen.',
-  },
-  crm: {
-    term: 'CRM-Merkmale',
-    text: 'Genaue Angaben aus den Unternehmensdaten, z. B. Alter oder Einkommen. Nur nutzbar, wenn die Person der Verknüpfung zugestimmt hat (Modus M2).',
-  },
-  disclosure: {
-    term: 'Enttarnung',
-    text: 'Ein Angreifer kennt Merkmale wie Region und Altersgruppe und liest aus den veröffentlichten Tabellen die genaue Antwort einer Person ab.',
+    text: 'Lücken hängen von bekannten Merkmalen ab, z. B. antworten Ältere öfter.',
   },
 } as const;
 
@@ -61,19 +42,5 @@ export function Term({ id, children }: { id: GlossaryId; children?: ReactNode })
         <strong>{entry.term}:</strong> {entry.text}
       </span>
     </span>
-  );
-}
-
-/** All terms as a definition list (also readable without hovering). */
-export function GlossaryList() {
-  return (
-    <dl className="glossary">
-      {Object.entries(GLOSSARY).map(([id, e]) => (
-        <div key={id} className="glossary__entry">
-          <dt>{e.term}</dt>
-          <dd>{e.text}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

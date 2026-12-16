@@ -18,6 +18,8 @@ interface GroupedBarChartProps {
   valueFormat: (v: number) => string;
   height?: number;
   yMax?: number;
+  /** Axis label lines per category (default: the category itself on one line). */
+  labelLines?: (category: string) => string[];
 }
 
 export function GroupedBarChart({
@@ -28,11 +30,13 @@ export function GroupedBarChart({
   valueFormat,
   height = 240,
   yMax,
+  labelLines = (c) => [c],
 }: GroupedBarChartProps) {
   const { ref: tipRef, show, showAt, hide, node: tipNode } = useTooltip();
   const id = useId();
   const W = useWidth(tipRef, 560);
-  const m = { t: 22, r: 8, b: 30, l: 52 };
+  const lines = Math.max(...categories.map((c) => labelLines(c).length));
+  const m = { t: 22, r: 8, b: 30 + (lines - 1) * 14, l: 52 };
   const all = categories.flatMap((c) => series.map((s) => value(c, s.key)));
   const ticks = niceTicks(0, yMax ?? Math.max(...all, 1e-6) * 1.12, 4);
   const top = ticks[ticks.length - 1];
@@ -109,7 +113,11 @@ export function GroupedBarChart({
                 textAnchor="middle"
                 className="chart__axis"
               >
-                {c}
+                {labelLines(c).map((line, li) => (
+                  <tspan key={li} x={gx + groupW / 2} dy={li === 0 ? 0 : 14}>
+                    {line}
+                  </tspan>
+                ))}
               </text>
             </g>
           );
