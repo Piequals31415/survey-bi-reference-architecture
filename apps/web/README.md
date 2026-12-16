@@ -18,15 +18,15 @@ npm run demo-data      # Beispieldaten neu erzeugen
 
 ## Ansichten
 
-| Route                   | Inhalt                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `#/`                    | Überblick mit Architekturdiagramm und Verknüpfungsmodi                                                                               |
-| `#/zone/a` … `#/zone/d` | Rollenansichten nach [ARCHITEKTUR.md §9.1](../../docs/ARCHITEKTUR.md#91-mandanten-und-rollen), jeweils mit „Diese Rolle sieht nicht“ |
-| `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                 |
-| `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                 |
-| `#/evaluation`          | Ergebnisse der Simulation (Schätzgüte, Geheimhaltung)                                                                                |
-| `#/connect/erp`         | Demo: Anbindung einer ERP-/CRM-Quelle (SAP, Salesforce, Dynamics, Odoo) – ohne echte Verbindung                                      |
-| `#/connect/survey`      | Demo: Anbindung eines Umfrage-Tools (Qualtrics, LimeSurvey, Google Forms, SurveyMonkey) mit Fragen-Mapping                           |
+| Route                   | Inhalt                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `#/`                    | Überblick mit Architekturdiagramm und Verknüpfungsmodi                                                                                                                    |
+| `#/zone/a` … `#/zone/d` | Rollenansichten nach [ARCHITEKTUR.md §9.1](../../docs/ARCHITEKTUR.md#91-mandanten-und-rollen), jeweils mit „Diese Rolle sieht nicht“                                      |
+| `#/pipeline`            | Stufen 1–8 mit Protokoll und Lineage                                                                                                                                      |
+| `#/gate`                | Tabelle vor und nach dem Privacy Gate (synthetisches Erklärbeispiel)                                                                                                      |
+| `#/evaluation`          | Experiment in einfacher Sprache: zwei Leitfragen, Ablauf mit durchklickbarer Wiederholung, Ergebnisse; Datenquelle echte Daten (GSS) oder Simulator (`?quelle=simulator`) |
+| `#/connect/erp`         | Demo: Anbindung einer ERP-/CRM-Quelle (SAP, Salesforce, Dynamics, Odoo) – ohne echte Verbindung                                                                           |
+| `#/connect/survey`      | Demo: Anbindung eines Umfrage-Tools (Qualtrics, LimeSurvey, Google Forms, SurveyMonkey) mit Fragen-Mapping                                                                |
 
 Mandant, Modus und k stehen in der URL (`#/zone/d?t=online_shop&m=M2&k=10`), jede Ansicht ist damit verlinkbar.
 

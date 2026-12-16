@@ -207,6 +207,46 @@ export interface Hypothesis {
   verdict: 'supported' | 'partially' | 'rejected' | 'open';
 }
 
+/** Since 1.2: origin of the data the experiment ran on. */
+export interface DataSource {
+  id: string;
+  label: string;
+  kind: 'real' | 'synthetic';
+  description: string;
+  population: number;
+  invited: number;
+  target: { variable: string; label: string; scaleMin: number; scaleMax: number; topBox: string };
+  roles: { role: string; value: string }[];
+  citation?: string;
+  url?: string;
+  release?: string;
+  license?: string;
+}
+
+/** Since 1.2: one replication under MAR, step by step. */
+export interface WalkthroughStep {
+  rep: number;
+  seed: number;
+  population: number;
+  invited: number;
+  responded: number;
+  analysed: number;
+  targetMissing: number;
+  linked: number;
+  truth: number;
+  estimates: { method: EvalMethod; weighting: boolean; estimate: number }[];
+}
+
+export interface Evaluation {
+  tenant: string;
+  replications: { blockA: number; blockB: number };
+  blockA: BlockARow[];
+  blockB: BlockBRow[];
+  hypotheses: Hypothesis[];
+  dataSource?: DataSource;
+  walkthrough?: WalkthroughStep[];
+}
+
 export interface DemoData {
   meta: {
     schemaVersion: string;
@@ -217,11 +257,7 @@ export interface DemoData {
     evaluationSource?: 'example' | 'pipeline';
   };
   tenants: Tenant[];
-  evaluation: {
-    tenant: string;
-    replications: { blockA: number; blockB: number };
-    blockA: BlockARow[];
-    blockB: BlockBRow[];
-    hypotheses: Hypothesis[];
-  };
+  evaluation: Evaluation;
+  /** Since 1.2: evaluation per data source; the first entry is the default view. */
+  evaluations?: Evaluation[];
 }

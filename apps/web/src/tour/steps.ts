@@ -143,14 +143,14 @@ export const STEPS: TourStep[] = [
   {
     path: '/evaluation',
     target: 'eval.blockA',
-    title: 'Schätzgüte',
-    text: 'Simulierte Wiederholungen mit bekannter Wahrheit: Bias und Abdeckung der Intervalle.',
+    title: 'Stimmen die Ergebnisse?',
+    text: 'Viele Wiederholungen mit bekannter Wahrheit, auf echten Daten oder im Simulator: Wie weit liegt jedes Verfahren im Mittel daneben? Kürzere Balken sind besser.',
   },
   {
     path: '/evaluation',
     target: 'eval.blockB',
-    title: 'Geheimhaltung',
-    text: 'Wie viele Zellen das Gate unterdrückt und wie oft ein Angreifer mit und ohne Gate eine Person aufdecken könnte.',
+    title: 'Schützt die Plattform?',
+    text: 'Wie oft ein Angreifer mit und ohne Privacy Gate die Antwort einer Person ablesen könnte. 0 % heißt: niemand enttarnt.',
   },
   {
     path: '/connect/erp',
