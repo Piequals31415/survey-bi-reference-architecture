@@ -374,81 +374,80 @@ describe('evaluation', () => {
   };
   const data: DemoData = { ...demoData, evaluations: [real, { ...sim, dataSource: undefined }] };
 
-  it('asks the two guiding questions and explains the procedure step by step', () => {
+  it('asks the two guiding questions and shows the procedure in five steps', () => {
     render(<App data={data} />);
     go('#/evaluation');
-    expect(screen.getByRole('heading', { name: 'Schützt die Plattform die Befragten?' }));
-    expect(screen.getByRole('heading', { name: 'Stimmen die Ergebnisse trotzdem?' }));
-    const steps = screen.getByRole('heading', { name: 'So läuft das Experiment ab' });
-    const list = steps.closest('section')!.querySelector('ol')!;
+    expect(screen.getByText(/Kann jemand einzelne Antworten ablesen\?/)).toBeInTheDocument();
+    expect(screen.getByText(/Stimmt das Ergebnis trotzdem\?/)).toBeInTheDocument();
+    const steps = screen.getByRole('heading', { name: 'Ablauf' }).closest('section')!;
     expect(
-      within(list)
-        .getAllByRole('heading', { level: 3 })
-        .map((h) => h.textContent),
+      within(steps)
+        .getAllByRole('listitem')
+        .map((li) => li.querySelector('strong')!.textContent),
     ).toEqual([
-      'Echte Daten laden',
-      'Einladung, Teilnahme und Einwilligung ziehen',
-      'Lücken entstehen lassen',
-      'Vier Verfahren anwenden',
+      'Echte Daten',
+      'Befragung nachspielen',
+      'Durch die Plattform',
       'Mit der Wahrheit vergleichen',
       'Wiederholen',
     ]);
-    expect(screen.getByText(/Davern, Michael/)).toBeInTheDocument();
+    expect(within(steps).getByText(/1\.000-mal \(Frage 2\), 200-mal \(Frage 1\)/));
+    expect(screen.getByRole('link', { name: 'General Social Survey' })).toHaveAttribute(
+      'href',
+      'https://gss.norc.org/get-the-data',
+    );
+    expect(screen.getByText(/rund 61\.000 Befragte/)).toBeInTheDocument();
+  });
+
+  it('shows both results in plain words and keeps the rest collapsed', () => {
+    render(<App data={data} />);
+    go('#/evaluation');
+    const privacy = screen.getByRole('heading', { name: 'Frage 1: Antworten ablesbar?' });
+    const card = privacy.closest('section')!;
     expect(
-      screen.getAllByRole('link', { name: /gss\.norc\.org|General Social Survey/ }).length,
-    ).toBeGreaterThan(0);
-    expect(screen.getByText(/Kürzere Balken sind besser/)).toBeInTheDocument();
-    expect(screen.getByText(/0 % heißt: niemand wurde enttarnt/)).toBeInTheDocument();
+      within(card).getByText('ablesbar mit Privacy Gate').parentElement!.parentElement,
+    ).toHaveTextContent('0 %');
+    expect(within(card).getByText(/Mit Gate ist niemand ablesbar/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Frage 2: Wie weit daneben?' }));
+    expect(screen.getByText(/kürzer ist besser/)).toBeInTheDocument();
+    expect(screen.getByText(/Gewichtung/, { selector: '.term__trigger' })).toBeInTheDocument();
+    expect(screen.queryByText(/Zufallsstartwert/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Begriffe kurz erklärt' }),
+    ).not.toBeInTheDocument();
+    const details = screen.getByText('Details').closest('details')!;
+    expect(details).not.toHaveAttribute('open');
+    expect(within(details).getByText(/Davern, Michael/)).toBeInTheDocument();
   });
 
-  it('clicks through single replications', async () => {
+  it('switches the data source unobtrusively and keeps it in the URL', async () => {
     const user = userEvent.setup();
     render(<App data={data} />);
     go('#/evaluation');
-    expect(screen.getByText(/Zufallsstartwert 20260/)).toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: 'Nr. 2' }));
-    expect(screen.getByText(/Zufallsstartwert 20261/)).toBeInTheDocument();
-    expect(screen.getByText(fmtNum(2.111, 3))).toBeInTheDocument();
-  });
-
-  it('switches the data source and keeps it in the URL', async () => {
-    const user = userEvent.setup();
-    render(<App data={data} />);
-    go('#/evaluation');
-    const source = screen.getByRole('radiogroup', { name: 'Datenquelle' });
-    expect(within(source).getByRole('radio', { checked: true })).toHaveTextContent('Echte Daten');
-    await user.click(within(source).getByRole('radio', { name: 'Simulator' }));
+    expect(screen.queryByRole('radiogroup', { name: 'Datenquelle' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Simulator zeigen' }));
     expect(window.location.hash).toContain('quelle=simulator');
-    expect(screen.getByRole('heading', { name: 'Daten erzeugen' })).toBeInTheDocument();
+    expect(screen.getByText(/Ein Simulator erzeugt/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Echte Daten und Simulator im Vergleich/ }));
-    go('#/evaluation');
-    expect(screen.getByRole('heading', { name: 'Echte Daten laden' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Echte Daten zeigen' }));
+    expect(window.location.hash).not.toContain('quelle=');
+    expect(screen.getByText(/rund 61\.000 Befragte/)).toBeInTheDocument();
   });
 
-  it('explains technical terms in tooltips and a glossary', () => {
+  it('explains technical terms in one-sentence tooltips', () => {
     render(<App data={data} />);
     go('#/evaluation');
-    const term = screen.getAllByRole('button', { name: 'MNAR' })[0];
-    expect(term).toHaveAccessibleDescription(/Antwort selbst/);
-    const glossary = screen
-      .getByRole('heading', { name: 'Begriffe kurz erklärt' })
-      .closest('section')!;
-    for (const t of [
-      'Verzerrung',
-      'Imputation',
-      'Gewichtung (Raking)',
-      'k-Schwelle',
-      'MCAR',
-      'MAR',
-      'MNAR',
-    ])
-      expect(within(glossary).getByText(t, { selector: 'dt' })).toBeInTheDocument();
+    const term = screen.getAllByRole('button', { name: 'MAR' })[0];
+    expect(term).toHaveAccessibleDescription(/bekannten Merkmalen/);
+    // One sentence: no sentence end followed by a new sentence ("z. B." is fine).
+    for (const tip of screen.getAllByRole('tooltip', { hidden: true }))
+      expect(tip.textContent!.replaceAll('z. B.', '')).not.toMatch(/[.!?]\s+[A-ZÄÖÜ]/);
   });
 
   it('still works with a package without data sources', () => {
     render(<App data={{ ...demoData, evaluations: undefined }} />);
     go('#/evaluation');
-    expect(screen.queryByRole('radiogroup', { name: 'Datenquelle' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Schützt die Plattform die Befragten?' }));
+    expect(screen.queryByRole('button', { name: /zeigen$/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Frage 1: Antworten ablesbar?' }));
   });
 });
