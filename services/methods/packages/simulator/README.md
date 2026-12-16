@@ -111,3 +111,10 @@ Befragungsteil (Schritte 4–7) wie beim Stadtwerk; abweichend:
 2. **Latente Zufriedenheit** η = Kundengruppen- und Ländereffekt + Bestellhäufigkeit + Warenkorbwert − Retourenquote + Rauschen, standardisiert.
 3. **Abwanderung** ~ logit⁻¹(−1,5 − 0,9 η + 0,4 · Neukunde).
 4. **Teilnahme** unter MAR abhängig von Bestellhäufigkeit, Warenkorbwert und Premium-Kundengruppe; **Item-Nonresponse** unter MAR abhängig von der Retourenquote.
+
+## Plasmode: echte Daten als Grundgesamtheit
+
+`simulator.plasmode.simulate_survey(population, config)` zieht den Befragungsprozess auf einem **echten** Datensatz: Einladung, Teilnahme (MCAR/MAR/MNAR), Speeder und Straightliner, Item-Nonresponse, Bearbeitungszeit und Verknüpfungseinwilligung folgen denselben Regeln wie beim Stadtwerk, die Antworten aber sind die echten. Die Ground Truth enthält die echten Antworten aller Personen. Die Ausgabe hat die Struktur von `SimulatedTenant` (`zone_a["customers"]`, `zone_b`, `ground_truth["satisfaction"]`).
+
+`PlasmodePopulation` beschreibt den Datensatz: Merkmale je Person, vollständige Antworten, Zielvariable, Skalen, Items sowie die Treiber für MAR-Teilnahme und Item-Nonresponse. Genutzt wird das für den General Social Survey im Paket `evaluation` ([DATENQUELLE.md](../../../../docs/DATENQUELLE.md)).
+

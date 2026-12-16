@@ -2,6 +2,13 @@
 
 Experiment-Runner für das Simulationsexperiment aus [EVALUATIONSDESIGN.md](../../../../docs/EVALUATIONSDESIGN.md). Er nutzt ausschließlich `methods-core` und den `simulator` – evaluierter Code ist ausgelieferter Code. Ergebnisse: [docs/ERGEBNISSE.md](../../../../docs/ERGEBNISSE.md).
 
+Zwei Datenquellen (`--source`):
+
+| Quelle | Daten | Ergebnisse |
+|---|---|---|
+| `simulator` (Standard) | fiktiver Mandant Stadtwerke Musterstadt aus dem Simulator | `results/` |
+| `gss` | echte Befragte des General Social Survey 1972–2024 als Grundgesamtheit, Ausfälle simuliert (Plasmode, [DATENQUELLE.md](../../../../docs/DATENQUELLE.md)) | `results/gss/` |
+
 ## Aufruf
 
 Aus dem Projektwurzelverzeichnis:
@@ -13,11 +20,20 @@ uv run --project services/methods evaluate block-b --workers 8 --out results   #
 uv run --project services/methods evaluate report  --out results                # Tabellen, Grafiken, JSON neu bauen
 ```
 
-Optionen: `--reps R` (Replikationen), `--workers N` (Prozesse), `--m` (Imputationen, Standard 20).
+Echte Daten (GSS): einmalig herunterladen und aufbereiten, dann dieselben Befehle mit `--source gss`:
+
+```bash
+uv run --project services/methods evaluate gss-data                                        # lädt nach data/gss/, prüft SHA-256
+uv run --project services/methods evaluate pilot   --source gss --workers 8 --out results  # → results/gss/pilot
+uv run --project services/methods evaluate block-a --source gss --workers 8 --out results  # → results/gss/block-a
+uv run --project services/methods evaluate block-b --source gss --workers 8 --out results  # → results/gss/block-b
+```
+
+Optionen: `--source simulator|gss`, `--reps R` (Replikationen), `--workers N` (Prozesse), `--m` (Imputationen, Standard 20). Die Rohdaten des GSS liegen nicht im Repository; `GSS_DATA_DIR` wählt einen anderen Ablageort als `data/gss/`.
 
 ## Ablauf je Replikation
 
-1. **Daten:** Simulator mit den festen Parametern aus §2, Seed `20260 + r`. Je Mechanismus und Replikation entsteht genau ein Datensatz, auf den alle Methoden angewendet werden (Common Random Numbers). Da der Seed nicht vom Mechanismus abhängt, sind auch die Kund:innen in MCAR, MAR und MNAR identisch. Block B verwendet die MAR-Datensätze.
+1. **Daten:** Simulator mit den festen Parametern aus §2, Seed `20260 + r`. Bei `--source gss` zieht `simulator.plasmode` mit demselben Seed Einladung, Teilnahme, Lücken und Einwilligung auf der GSS-Grundgesamtheit (`evaluation.gss`); die Rollen der Variablen legt `evaluation.design.GSS` fest. Je Mechanismus und Replikation entsteht genau ein Datensatz, auf den alle Methoden angewendet werden (Common Random Numbers). Da der Seed nicht vom Mechanismus abhängt, sind auch die Kund:innen in MCAR, MAR und MNAR identisch. Block B verwendet die MAR-Datensätze.
 2. **Aufbereitung wie in der Plattform** (`prepare.py`):
    - Pseudonyme an der Quelle: HMAC-SHA256 über die Kundennummer mit dem Schlüssel des Treuhänders; Klar-IDs erreichen die Analysedaten nie.
    - Stufe 2: Speeder und Straightliner (`flag_quality`) werden ausgeschlossen. Stufe 4: Befragungseinwilligung.
@@ -43,10 +59,11 @@ results/
 ├── block-b/  raw.parquet  metrics.csv  meta.json  figures/suppression_vs_disclosure.png
 ├── pilot/    wie oben mit R = 20, dazu runtime.json (Hochrechnung)
 ├── hypotheses.json        Prüfregeln H1–H6 mit Einzelergebnissen
-└── web/evaluation.json    Export für das Web-Frontend
+├── web/evaluation.json    Export für das Web-Frontend
+└── gss/                   dieselbe Struktur für die echten Daten (--source gss)
 ```
 
-- `meta.json`: Einstellungen, Seeds, Laufzeit, Paketversionen, Git-Commit.
+- `meta.json`: Datenquelle (bei GSS mit Release, Prüfsumme des Archivs und Inhalts-Hash der Grundgesamtheit), Einstellungen, Seeds, Laufzeit, Paketversionen, Git-Commit.
 - `metrics.csv` (Block A): je Mechanismus × Methode × Gewichtung × Schätzziel Bias, EmpSE, RMSE, Abdeckung und relative Effizienz (RMSE relativ zu CC ohne Gewichtung), jeweils mit MCSE nach Morris et al. (2019); relative Effizienz mit gepaartem Jackknife. θ₃ ist zusammengefasst (mittlerer |Bias| der 20 Zellen, RMSE über die Zellen, mittlere Abdeckung; MCSE als quadratisches Mittel der Zell-MCSE); Einzelzellen in `metrics_cells.csv`.
 - `metrics.csv` (Block B): Mittelwerte über Replikationen mit MCSE für Anteil unterdrückter (besetzter) Zellen, RMSE von θ₃ über die veröffentlichten Zellen, Populationsanteil in unterdrückten θ₃-Zellen und Offenlegungsrate mit bzw. ohne Gate.
 
@@ -61,6 +78,10 @@ results/
 | `blockB[].informationLoss` | Populationsanteil in unterdrückten θ₃-Zellen |
 | `blockB[].disclosureWithGate`, `disclosureWithoutGate` | Offenlegungsrate mit bzw. ohne Gate |
 | `hypotheses[].verdict` | Prüfregeln in `report.py` (siehe [ERGEBNISSE.md](../../../../docs/ERGEBNISSE.md)) |
+| `dataSource` | Herkunft, Zielgröße, Rollen der Variablen, bei GSS Zitation und Link (`report.DATA_SOURCES`) |
+| `walkthrough[]` | die ersten fünf Replikationen unter MAR: Fallzahlen von Einladung bis Analyse und θ₁ je Verfahren neben der Wahrheit (aus den Daten der Replikation neu berechnet, Schätzer aus `raw.parquet`) |
+
+Der Demo-Export übernimmt `results/web/evaluation.json` als `evaluation` und – falls vorhanden – beide Quellen als `evaluations` (echte Daten zuerst).
 
 Ein Test validiert den Export gegen das Schema.
 
