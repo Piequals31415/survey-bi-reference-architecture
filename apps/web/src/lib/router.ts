@@ -46,7 +46,7 @@ export function useLocation() {
 }
 
 /** Query keys that belong to a single view and are not carried over to other links. */
-const VIEW_LOCAL_PARAMS = ['tab'];
+const VIEW_LOCAL_PARAMS = ['tab', 'quelle'];
 
 /**
  * Link target that keeps the current query (tenant, mode, k). `path` may carry its own query

@@ -19,6 +19,11 @@ def main(argv: list[str] | None = None) -> None:
         "--evaluation", type=Path, help="evaluation results (default: results/web/evaluation.json)"
     )
     parser.add_argument(
+        "--evaluation-real",
+        type=Path,
+        help="evaluation on real data (default: results/gss/web/evaluation.json)",
+    )
+    parser.add_argument(
         "--tenant", action="append", choices=sorted(PROFILES), help="only this tenant"
     )
     parser.add_argument("--m", type=int, default=20, help="number of imputations")
@@ -29,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
             Settings(m=args.m, ks=KS, modes=MODES),
             args.tenant,
             args.evaluation,
+            args.evaluation_real,
         )
     except ExportError as exc:
         print(f"demo-export aborted: {exc}", file=sys.stderr)

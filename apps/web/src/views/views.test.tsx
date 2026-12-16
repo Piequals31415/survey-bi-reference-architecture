@@ -6,6 +6,7 @@ import { NAV } from '../app/routes';
 import { demoData } from '../data/demoData';
 import { availableModes, findRun, findTenant } from '../data/load';
 import { fmtInt, fmtNum } from '../lib/format';
+import type { DemoData } from '../data/types';
 
 beforeAll(() => {
   window.matchMedia ??= ((query: string) => ({
@@ -328,5 +329,126 @@ describe('privacy gate comparison', () => {
     go('#/zone/d');
     for (const t of screen.getAllByRole('table'))
       expect(within(t).queryByRole('button')).not.toBeInTheDocument();
+  });
+});
+
+describe('evaluation', () => {
+  const sim = demoData.evaluation;
+  const step = (rep: number, truth: number) => ({
+    rep,
+    seed: 20259 + rep,
+    population: 60852,
+    invited: 4948,
+    responded: 1234,
+    analysed: 1067,
+    targetMissing: 51,
+    linked: 636,
+    truth,
+    estimates: (['CC', 'Hot-Deck', 'MICE ohne CRM', 'MICE mit CRM'] as const).flatMap((method) =>
+      [false, true].map((weighting) => ({ method, weighting, estimate: truth + 0.1 })),
+    ),
+  });
+  const real: DemoData['evaluation'] = {
+    ...sim,
+    tenant: 'gss_1972_2024',
+    dataSource: {
+      id: 'gss',
+      label: 'General Social Survey 1972–2024 (echte Daten)',
+      kind: 'real',
+      description: 'Echte Befragte bilden die Grundgesamtheit.',
+      population: 60852,
+      invited: 5000,
+      target: {
+        variable: 'satfin',
+        label: 'Zufriedenheit mit der finanziellen Lage',
+        scaleMin: 1,
+        scaleMax: 3,
+        topBox: 'Top-Box: „pretty well satisfied“ (3)',
+      },
+      roles: [{ role: 'Segmente (θ₃)', value: 'Region × Bildungsabschluss' }],
+      citation:
+        'Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan, Stephen L.',
+      url: 'https://gss.norc.org/get-the-data',
+    },
+    walkthrough: [step(1, 2.016), step(2, 2.111)],
+  };
+  const data: DemoData = { ...demoData, evaluations: [real, { ...sim, dataSource: undefined }] };
+
+  it('asks the two guiding questions and explains the procedure step by step', () => {
+    render(<App data={data} />);
+    go('#/evaluation');
+    expect(screen.getByRole('heading', { name: 'Schützt die Plattform die Befragten?' }));
+    expect(screen.getByRole('heading', { name: 'Stimmen die Ergebnisse trotzdem?' }));
+    const steps = screen.getByRole('heading', { name: 'So läuft das Experiment ab' });
+    const list = steps.closest('section')!.querySelector('ol')!;
+    expect(
+      within(list)
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => h.textContent),
+    ).toEqual([
+      'Echte Daten laden',
+      'Einladung, Teilnahme und Einwilligung ziehen',
+      'Lücken entstehen lassen',
+      'Vier Verfahren anwenden',
+      'Mit der Wahrheit vergleichen',
+      'Wiederholen',
+    ]);
+    expect(screen.getByText(/Davern, Michael/)).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('link', { name: /gss\.norc\.org|General Social Survey/ }).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getByText(/Kürzere Balken sind besser/)).toBeInTheDocument();
+    expect(screen.getByText(/0 % heißt: niemand wurde enttarnt/)).toBeInTheDocument();
+  });
+
+  it('clicks through single replications', async () => {
+    const user = userEvent.setup();
+    render(<App data={data} />);
+    go('#/evaluation');
+    expect(screen.getByText(/Zufallsstartwert 20260/)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'Nr. 2' }));
+    expect(screen.getByText(/Zufallsstartwert 20261/)).toBeInTheDocument();
+    expect(screen.getByText(fmtNum(2.111, 3))).toBeInTheDocument();
+  });
+
+  it('switches the data source and keeps it in the URL', async () => {
+    const user = userEvent.setup();
+    render(<App data={data} />);
+    go('#/evaluation');
+    const source = screen.getByRole('radiogroup', { name: 'Datenquelle' });
+    expect(within(source).getByRole('radio', { checked: true })).toHaveTextContent('Echte Daten');
+    await user.click(within(source).getByRole('radio', { name: 'Simulator' }));
+    expect(window.location.hash).toContain('quelle=simulator');
+    expect(screen.getByRole('heading', { name: 'Daten erzeugen' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Echte Daten und Simulator im Vergleich/ }));
+    go('#/evaluation');
+    expect(screen.getByRole('heading', { name: 'Echte Daten laden' })).toBeInTheDocument();
+  });
+
+  it('explains technical terms in tooltips and a glossary', () => {
+    render(<App data={data} />);
+    go('#/evaluation');
+    const term = screen.getAllByRole('button', { name: 'MNAR' })[0];
+    expect(term).toHaveAccessibleDescription(/Antwort selbst/);
+    const glossary = screen
+      .getByRole('heading', { name: 'Begriffe kurz erklärt' })
+      .closest('section')!;
+    for (const t of [
+      'Verzerrung',
+      'Imputation',
+      'Gewichtung (Raking)',
+      'k-Schwelle',
+      'MCAR',
+      'MAR',
+      'MNAR',
+    ])
+      expect(within(glossary).getByText(t, { selector: 'dt' })).toBeInTheDocument();
+  });
+
+  it('still works with a package without data sources', () => {
+    render(<App data={{ ...demoData, evaluations: undefined }} />);
+    go('#/evaluation');
+    expect(screen.queryByRole('radiogroup', { name: 'Datenquelle' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Schützt die Plattform die Befragten?' }));
   });
 });

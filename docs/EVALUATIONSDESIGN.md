@@ -27,6 +27,25 @@ Daten erzeugt der Simulator ([services/methods/packages/simulator](../services/m
 
 **Variierter Faktor der Datenerzeugung:** Missing-Mechanismus (MCAR / MAR / MNAR). Er gilt gemeinsam für Unit- und Item-Nonresponse.
 
+### 2.1 Zweite Datenquelle: echte Daten als Grundgesamtheit (Plasmode)
+
+Das Strukturmodell des Simulators ist eine Annahme (§9). Deshalb läuft dasselbe Experiment zusätzlich auf echten Personendaten: dem **General Social Survey (GSS) 1972–2024**, Release 3a, von NORC an der University of Chicago. Herkunft, Lizenz, Filter und Variablen-Mapping beschreibt [DATENQUELLE.md](DATENQUELLE.md).
+
+Für Nichtteilnehmende gibt es in keinem echten Datensatz Antworten. Darum dienen die **60 852 GSS-Befragten mit vollständigen Angaben als bekannte Grundgesamtheit** („Plasmode-Simulation“): Ihre echten Antworten sind die Wahrheit, Verteilungen und Zusammenhänge sind echt. Simuliert werden nur Einladung, Teilnahme, Einwilligung und Lücken (`simulator.plasmode`), nach denselben Regeln wie im Simulator.
+
+| Parameter | Simulator | GSS |
+|---|---|---|
+| Grundgesamtheit | 10 000 fiktive Kund:innen | 60 852 echte Befragte |
+| Einladungen | Anteil 0,5 (≈ 5 000) | ≈ 5 000 (Anteil 5 000 / 60 852) |
+| Rücklauf, Item-Nonresponse, Speeder/Straightliner, Verknüpfungseinwilligung, MNAR-Stärke | wie oben | wie oben |
+| Zielgröße | Gesamtzufriedenheit 1–5 | Zufriedenheit mit der finanziellen Lage (`satfin`) 1–3 |
+| Segmente θ₃ | Region (5) × Tarif (4) | Region (4) × Bildungsabschluss (5) |
+| Kreuztabelle Block B | Region × Tarif × Altersgruppe × Laufzeitklasse (240 Zellen) | Region × Abschluss × Altersgruppe × Einkommensklasse (240 Zellen) |
+| CRM-Merkmale (M2) | Alter, Vertragslaufzeit, Verbrauch | Alter, Schuljahre, Einkommen |
+| MAR-Treiber der Teilnahme | Alter, Vertragslaufzeit, Öko-Tarif | Alter, Einkommen, Bachelor oder höher |
+
+Die Stichprobe hat damit in beiden Quellen dieselbe Größe (≈ 1 250 Teilnehmende) und die veröffentlichten Tabellen dieselbe Zellenzahl. Der Runner wählt die Quelle mit `--source simulator|gss`; die Ergebnisse der GSS-Quelle liegen unter `results/gss/`.
+
 ## 3. Schätzziele (Estimands)
 
 Die Ground Truth enthält für **alle** Kund:innen die potenzielle Gesamtbewertung (`true_satisfaction_overall`, Skala 1–5). Daraus ergeben sich die wahren Werte:
@@ -97,6 +116,8 @@ Zu jeder Messgröße wird der Monte-Carlo-Standardfehler (MCSE) angegeben.
 
 **Begründung von R:** Bei einer nominalen Abdeckung von 95 % beträgt der MCSE der Abdeckung √(0,95 · 0,05 / R) ≈ 0,7 Prozentpunkte für R = 1 000; damit sind Unterdeckungen ab etwa 1,5 Prozentpunkten erkennbar. Für Block B genügen 200 Replikationen, weil Anteile unterdrückter Zellen kaum zwischen Replikationen schwanken.
 
+**Echte Daten (§2.1):** Für die GSS-Quelle gelten dieselben Replikationszahlen (R = 1 000 bzw. 200) und Seeds. Der Pilotlauf (R = 20, m = 20, 8 Prozesse) ergab 5,4 s je Arbeitseinheit in Block A und 6,1 s in Block B, hochgerechnet rund 35 bzw. 3 Minuten; R und m mussten nicht gesenkt werden (`results/gss/pilot/runtime.json`).
+
 **Seeds und Common Random Numbers:** Replikation r verwendet den Seed `20260 + r`. Je Mechanismus und Replikation wird **ein** Datensatz erzeugt, auf den alle Methoden angewendet werden. Unterschiede zwischen Methoden beruhen damit nicht auf unterschiedlichen Stichproben, was die Vergleiche präziser macht. Block B verwendet die MAR-Datensätze aus Block A wieder.
 
 **Rechenaufwand:** Es werden 3 × 1 000 = 3 000 Datensätze erzeugt. Der aufwendigste Schritt ist MICE mit m = 20 auf rund 1 250 Fällen. Bei angenommenen 2 Sekunden je MICE-Lauf ergeben sich für die 2 × 2 × 3 000 MICE-Analysen von Block A rund 7 Stunden auf einem Kern bzw. unter einer Stunde parallel auf 8 Kernen. Die Annahme wird mit einem Pilotlauf (R = 20) geprüft; liegt die Laufzeit deutlich höher, wird zuerst m auf 10 gesenkt, dann R in Block A auf 500 (MCSE der Abdeckung ≈ 1 Prozentpunkt).
@@ -123,7 +144,7 @@ H1 und H5 zusammen entsprechen der Kernaussage der Arbeit: *CRM-gestützte Imput
 
 ## 9. Grenzen
 
-- Das Strukturmodell des Simulators ist eine Annahme. Die Ergebnisse gelten für Daten, die diesem Modell ähneln; insbesondere die Stärke von MNAR ist frei gewählt.
+- Das Strukturmodell des Simulators ist eine Annahme. Die Ergebnisse gelten für Daten, die diesem Modell ähneln; insbesondere die Stärke von MNAR ist frei gewählt. Die zweite Quelle (§2.1) ersetzt das Modell der Antworten durch echte Daten; der Ausfallprozess bleibt aber auch dort angenommen.
 - Die Verknüpfung ist im Simulator fehlerfrei (exakte Pseudonyme). Linkage-Fehler, z. B. bei Bloom-Filtern, werden nicht untersucht.
 - Der Angreifer ist bewusst einfach modelliert; stärkere Angriffe (z. B. über viele Abfragen hinweg) liegen außerhalb des Experiments.
 

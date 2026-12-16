@@ -31,7 +31,15 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/tenant" }
     },
-    "evaluation": { "$ref": "#/$defs/evaluation" }
+    "evaluation": { "$ref": "#/$defs/evaluation" },
+    "evaluations": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Since 1.2: evaluation per data source (e.g. real GSS data and simulator), each with dataSource. The first entry is the default view.",
+      "items": {
+        "$ref": "#/$defs/evaluation"
+      }
+    }
   },
   "$defs": {
     "count": { "type": "integer", "minimum": 0 },
@@ -596,6 +604,182 @@
               "informationLoss": { "$ref": "#/$defs/share" },
               "disclosureWithGate": { "$ref": "#/$defs/share" },
               "disclosureWithoutGate": { "$ref": "#/$defs/share" }
+            }
+          }
+        },
+        "dataSource": {
+          "type": "object",
+          "description": "Since 1.2: origin of the data the experiment ran on and roles of its variables.",
+          "required": [
+            "id",
+            "label",
+            "kind",
+            "description",
+            "population",
+            "invited",
+            "target",
+            "roles"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "real",
+                "synthetic"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "population": {
+              "$ref": "#/$defs/count"
+            },
+            "invited": {
+              "$ref": "#/$defs/count"
+            },
+            "target": {
+              "type": "object",
+              "required": [
+                "variable",
+                "label",
+                "scaleMin",
+                "scaleMax",
+                "topBox"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "variable": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "scaleMin": {
+                  "type": "integer"
+                },
+                "scaleMax": {
+                  "type": "integer"
+                },
+                "topBox": {
+                  "type": "string"
+                }
+              }
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "role": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "citation": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "release": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            }
+          }
+        },
+        "walkthrough": {
+          "type": "array",
+          "description": "Since 1.2: single replications under MAR step by step (case counts, θ1 per method vs. truth).",
+          "items": {
+            "type": "object",
+            "required": [
+              "rep",
+              "seed",
+              "population",
+              "invited",
+              "responded",
+              "analysed",
+              "targetMissing",
+              "linked",
+              "truth",
+              "estimates"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rep": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "population": {
+                "$ref": "#/$defs/count"
+              },
+              "invited": {
+                "$ref": "#/$defs/count"
+              },
+              "responded": {
+                "$ref": "#/$defs/count"
+              },
+              "analysed": {
+                "$ref": "#/$defs/count"
+              },
+              "targetMissing": {
+                "$ref": "#/$defs/count"
+              },
+              "linked": {
+                "$ref": "#/$defs/count"
+              },
+              "truth": {
+                "type": "number"
+              },
+              "estimates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "method",
+                    "weighting",
+                    "estimate"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {
+                      "enum": [
+                        "CC",
+                        "Hot-Deck",
+                        "MICE ohne CRM",
+                        "MICE mit CRM"
+                      ]
+                    },
+                    "weighting": {
+                      "type": "boolean"
+                    },
+                    "estimate": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
             }
           }
         },

@@ -13,18 +13,95 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from evaluation.design import (  # noqa: E402
+    BASE_SEED,
     ESTIMAND_LABELS,
     K_VALUES,
     MECHANISMS,
     METHOD_LABELS,
     METHODS,
     MODES,
+    SIMULATOR,
+    SOURCES,
+    FixedParameters,
+    PlasmodeParameters,
+    RunSettings,
+    Source,
 )
 from evaluation.metrics import block_a_metrics, block_b_metrics, summarise_theta3  # noqa: E402
 
-TENANT = "stadtwerke_musterstadt"
+TENANT = SIMULATOR.tenant
 WEB_EXPORT = Path("web") / "evaluation.json"
 """Path of the frontend export relative to the results directory (used by the demo export)."""
+WALKTHROUGH_REPS = 5
+"""Replications (MAR) shown step by step in the web view."""
+
+DATA_SOURCES = {
+    "simulator": {
+        "kind": "synthetic",
+        "description": (
+            "Fiktiver Mandant Stadtwerke Musterstadt mit 10 000 Kund:innen aus dem eigenen "
+            "Simulator. Alle Werte, auch die Zusammenhänge, folgen einem angenommenen Modell."
+        ),
+        "target": {
+            "variable": "satisfaction_overall",
+            "label": "Gesamtzufriedenheit",
+            "scaleMin": 1,
+            "scaleMax": 5,
+            "topBox": "Top-2-Box: Bewertung 4 oder 5",
+        },
+        "roles": [
+            {"role": "Segmente (θ₃)", "value": "Region (5) × Tarif (4) = 20 Segmente"},
+            {
+                "role": "Merkmale aus dem Fragebogen (M1)",
+                "value": "Region, Tarif, Altersgruppe, Vertragslaufzeit-Klasse",
+            },
+            {
+                "role": "CRM-Merkmale (nur M2)",
+                "value": "Alter, Vertragslaufzeit in Monaten, Verbrauch",
+            },
+            {"role": "Raking", "value": "Region, Tarif, Altersgruppe"},
+            {"role": "weitere Antworten", "value": "NPS, fünf Likert-Items"},
+        ],
+    },
+    "gss": {
+        "kind": "real",
+        "description": (
+            "Echte Befragte des General Social Survey (USA) 1972–2024. Sie bilden die "
+            "Grundgesamtheit: Ihre echten Antworten sind die Wahrheit. Simuliert werden nur "
+            "Einladung, Teilnahme, Einwilligung und Lücken."
+        ),
+        "target": {
+            "variable": "satfin",
+            "label": "Zufriedenheit mit der finanziellen Lage",
+            "scaleMin": 1,
+            "scaleMax": 3,
+            "topBox": "Top-Box: „pretty well satisfied“ (3)",
+        },
+        "roles": [
+            {
+                "role": "Segmente (θ₃)",
+                "value": "Region (4 Census-Regionen) × Bildungsabschluss (5) = 20 Segmente",
+            },
+            {
+                "role": "Merkmale aus dem Fragebogen (M1)",
+                "value": "Region, Bildungsabschluss, Altersgruppe, Einkommensklasse, Geschlecht",
+            },
+            {
+                "role": "CRM-Merkmale (nur M2)",
+                "value": "Alter, Schuljahre, Familieneinkommen (konstante Dollar)",
+            },
+            {"role": "Raking", "value": "Region, Bildungsabschluss, Altersgruppe, Geschlecht"},
+            {
+                "role": "weitere Antworten",
+                "value": "happy, finrela, finalter, class (echte GSS-Antworten)",
+            },
+        ],
+        "license": (
+            "Frei herunterladbar nach den Nutzungsbedingungen von NORC; keine offene Lizenz "
+            "für die Weitergabe. Die Rohdaten liegen deshalb nicht im Repository."
+        ),
+    },
+}
 
 STATEMENTS = {
     "H1": (
@@ -172,7 +249,7 @@ def check_hypotheses_a(summary: pd.DataFrame) -> dict[str, dict]:
     return out
 
 
-def nested_loop_plot(summary: pd.DataFrame, path: Path) -> None:
+def nested_loop_plot(summary: pd.DataFrame, path: Path, source: Source = SIMULATOR) -> None:
     """Nested loop plot (Rücker & Schwarzer 2014): mechanism > weighting > method."""
     order = [(mech, w, m) for mech in MECHANISMS for w in (False, True) for m in METHODS]
     x = np.arange(len(order))
@@ -182,7 +259,7 @@ def nested_loop_plot(summary: pd.DataFrame, path: Path) -> None:
     colors = {"theta1": "#2b6cb0", "theta2": "#c05621", "theta3": "#2f855a"}
     labels = {
         "theta1": "θ₁ Mittelwert",
-        "theta2": "θ₂ Top-2-Box",
+        "theta2": f"θ₂ {source.top_label}",
         "theta3": "θ₃ Segmente (mittl. |Bias|)",
     }
     for e in ("theta1", "theta2", "theta3"):
@@ -214,7 +291,9 @@ def nested_loop_plot(summary: pd.DataFrame, path: Path) -> None:
     ax.set_xticklabels([METHOD_LABELS[o[2]] for o in order], rotation=90, fontsize=7)
     for spine in ("left", "right", "top"):
         ax.spines[spine].set_visible(False)
-    fig.suptitle("Block A: Bias und Abdeckung über alle 24 Bedingungen (Nested-Loop-Plot)")
+    fig.suptitle(
+        f"Block A: Bias und Abdeckung über alle 24 Bedingungen – {source.label}", fontsize=11
+    )
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -256,7 +335,7 @@ def check_hypotheses_b(metrics: pd.DataFrame) -> dict[str, dict]:
     return out
 
 
-def suppression_plot(metrics: pd.DataFrame, path: Path) -> None:
+def suppression_plot(metrics: pd.DataFrame, path: Path, source: Source = SIMULATOR) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 5))
     markers = {"M1": "o", "M2": "s"}
     colors = {3: "#c05621", 5: "#2b6cb0", 10: "#2f855a"}
@@ -285,7 +364,7 @@ def suppression_plot(metrics: pd.DataFrame, path: Path) -> None:
     ax.set_ylabel("Offenlegungsrate")
     ax.set_xlim(-0.03, 1)
     ax.legend(fontsize=8)
-    ax.set_title("Block B: Unterdrückung vs. Offenlegung (MAR)")
+    ax.set_title(f"Block B: Unterdrückung vs. Offenlegung (MAR)\n{source.label}", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -294,21 +373,21 @@ def suppression_plot(metrics: pd.DataFrame, path: Path) -> None:
 # --------------------------------------------------------------------------- output
 
 
-def report_block_a(raw: pd.DataFrame, out: Path) -> pd.DataFrame:
+def report_block_a(raw: pd.DataFrame, out: Path, source: Source = SIMULATOR) -> pd.DataFrame:
     metrics = block_a_metrics(raw)
     summary = summary_a(metrics)
     metrics[metrics.estimand == "theta3"].to_csv(out / "metrics_cells.csv", index=False)
     summary.to_csv(out / "metrics.csv", index=False)
     (out / "figures").mkdir(exist_ok=True)
-    nested_loop_plot(summary, out / "figures" / "nested_loop.png")
+    nested_loop_plot(summary, out / "figures" / "nested_loop.png", source)
     return summary
 
 
-def report_block_b(raw: pd.DataFrame, out: Path) -> pd.DataFrame:
+def report_block_b(raw: pd.DataFrame, out: Path, source: Source = SIMULATOR) -> pd.DataFrame:
     metrics = block_b_metrics(raw)
     metrics.to_csv(out / "metrics.csv", index=False)
     (out / "figures").mkdir(exist_ok=True)
-    suppression_plot(metrics, out / "figures" / "suppression_vs_disclosure.png")
+    suppression_plot(metrics, out / "figures" / "suppression_vs_disclosure.png", source)
     return metrics
 
 
@@ -316,7 +395,96 @@ def _r(x: float, digits: int = 4) -> float:
     return round(float(x), digits)
 
 
-def web_export(summary_a: pd.DataFrame, metrics_b: pd.DataFrame, reps: dict[str, int]) -> dict:
+def settings_from_meta(meta: dict) -> RunSettings:
+    """Run settings as recorded in meta.json (runs before #64 have no source: simulator)."""
+    recorded = meta["settings"]
+    source = recorded.get("source", "simulator")
+    fixed_type = PlasmodeParameters if source == "gss" else FixedParameters
+    return RunSettings(
+        reps=recorded["reps"],
+        m=recorded["m"],
+        n_iter=recorded["n_iter"],
+        fixed=fixed_type(**recorded["fixed"]),
+        source=source,
+    )
+
+
+def data_available(settings: RunSettings) -> bool:
+    if settings.source != "gss":
+        return True
+    from evaluation import gss
+
+    return (gss.data_dir() / gss.POPULATION).exists()
+
+
+def walkthrough(raw_a: pd.DataFrame, settings: RunSettings, reps: int = WALKTHROUGH_REPS):
+    """Some replications under MAR step by step: case counts and θ1 per method vs. truth.
+
+    The counts are recomputed from the (deterministic) data of the replication; the
+    estimates come from the raw results. Returns None if the source data are missing.
+    """
+    if not data_available(settings):
+        return None
+    from evaluation.replication import load
+
+    out = []
+    for rep in range(min(reps, settings.reps)):
+        data = load("MAR", rep, settings)
+        rows = raw_a[(raw_a.mechanism == "MAR") & (raw_a.rep == rep) & (raw_a.estimand == "theta1")]
+        out.append(
+            {
+                "rep": rep + 1,
+                "seed": BASE_SEED + rep,
+                **data.funnel,
+                "truth": _r(data.truth.theta1),
+                "estimates": [
+                    {
+                        "method": METHOD_LABELS[r.method],
+                        "weighting": bool(r.weighting),
+                        "estimate": _r(r.estimate),
+                    }
+                    for r in rows.itertuples()
+                ],
+            }
+        )
+    return out
+
+
+def data_source(settings: RunSettings, meta: dict) -> dict:
+    """`dataSource` object of the web export (origin, roles of the variables)."""
+    spec = settings.spec
+    info = DATA_SOURCES[spec.name]
+    out = {
+        "id": spec.name,
+        "label": spec.label,
+        "kind": info["kind"],
+        "description": info["description"],
+        "population": int(meta.get("source", {}).get("population", 0))
+        or int(getattr(settings.fixed, "n_customers", 0)),
+        "invited": int(getattr(settings.fixed, "invited", 0))
+        or round(settings.fixed.n_customers * settings.fixed.invitation_share),
+        "target": info["target"],
+        "roles": info["roles"],
+    }
+    if spec.name == "gss":
+        from evaluation import gss
+
+        out |= {
+            "citation": gss.CITATION,
+            "url": gss.LANDING_PAGE,
+            "release": gss.RELEASE,
+            "license": info["license"],
+        }
+    return out
+
+
+def web_export(
+    summary_a: pd.DataFrame,
+    metrics_b: pd.DataFrame,
+    reps: dict[str, int],
+    source: Source = SIMULATOR,
+    extra: dict | None = None,
+) -> dict:
     """`evaluation` object of contracts/demo-data/demo-data.schema.json."""
     block_a = [
         {
@@ -350,11 +518,12 @@ def web_export(summary_a: pd.DataFrame, metrics_b: pd.DataFrame, reps: dict[str,
         for h, (s, t) in STATEMENTS.items()
     ]
     return {
-        "tenant": TENANT,
+        "tenant": source.tenant,
         "replications": {"blockA": int(reps["block-a"]), "blockB": int(reps["block-b"])},
         "blockA": block_a,
         "blockB": block_b,
         "hypotheses": hypotheses,
+        **(extra or {}),
     }
 
 
@@ -379,19 +548,33 @@ def markdown_table(df: pd.DataFrame, cols: dict[str, str], digits: int = 3) -> s
 def write_report(results: Path) -> dict | None:
     """Rebuild tables, figures, hypothesis checks and the web export from raw results."""
     a_dir, b_dir = results / "block-a", results / "block-b"
-    summary, metrics_b = None, None
+    metas = {
+        b: json.loads((results / b / "meta.json").read_text())
+        for b in ("block-a", "block-b")
+        if (results / b / "meta.json").exists()
+    }
+    settings = {b: settings_from_meta(m) for b, m in metas.items()}
+    sources = {s.source for s in settings.values()}
+    if len(sources) > 1:
+        raise SystemExit(f"{results} mixes data sources {sorted(sources)}")
+    source = SOURCES[sources.pop()] if sources else SIMULATOR
+    summary, metrics_b, raw_a = None, None, None
     if (a_dir / "raw.parquet").exists():
-        summary = report_block_a(pd.read_parquet(a_dir / "raw.parquet"), a_dir)
+        raw_a = pd.read_parquet(a_dir / "raw.parquet")
+        summary = report_block_a(raw_a, a_dir, source)
     if (b_dir / "raw.parquet").exists():
-        metrics_b = report_block_b(pd.read_parquet(b_dir / "raw.parquet"), b_dir)
+        metrics_b = report_block_b(pd.read_parquet(b_dir / "raw.parquet"), b_dir, source)
     if summary is None or metrics_b is None:
         return None
-    reps = {
-        b: json.loads((results / b / "meta.json").read_text())["settings"]["reps"]
-        for b in ("block-a", "block-b")
-    }
-    export = web_export(summary, metrics_b, reps)
+    reps = {b: s.reps for b, s in settings.items()}
+    extra = {"dataSource": data_source(settings["block-a"], metas["block-a"])}
+    steps = walkthrough(raw_a, settings["block-a"])
     target = results / WEB_EXPORT
+    if steps is None and target.exists():  # source data missing: keep the previous steps
+        steps = json.loads(target.read_text()).get("walkthrough")
+    if steps:
+        extra["walkthrough"] = steps
+    export = web_export(summary, metrics_b, reps, source, extra)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(export, indent=2, ensure_ascii=False) + "\n")
     checks = check_hypotheses_a(summary) | check_hypotheses_b(metrics_b)
